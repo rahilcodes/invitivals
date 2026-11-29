@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Jasneet & Tejal Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jasneet & Tejal · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20270207T110000-anand-karaj@tejal-jasneet.invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270207T110000
+SUMMARY:Anand Karaj – Jasneet Singh Kakkar & Tejal Sareen
+LOCATION:Gurudwara Sri Guru Singh Sabha\, Ashok Vihar Phase-1\, Delhi - 110
+ 052
+DESCRIPTION:Jasneet Singh Kakkar & Tejal Sareen · Wedding\nGurudwara Sri G
+ uru Singh Sabha\, Ashok Vihar Phase-1\, Delhi - 110052\nMap: https://maps.
+ google.com/maps/place//data=!4m2!3m1!1s0x390d023fd1acd531:0xc224d4edc79b37
+ 52?entry=s&sa=X&ved=2ahUKEwj98Jb0yKyYAxVPDzQIHbeGNcYQ4kB6BAgEEAA&hl=en\nht
+ tps://invitivals.com/tejal-jasneet-wedding/
+URL:https://invitivals.com/tejal-jasneet-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj – Jasneet Singh Kakkar & Tejal Sareen
+END:VALARM
+END:VEVENT
+END:VCALENDAR
