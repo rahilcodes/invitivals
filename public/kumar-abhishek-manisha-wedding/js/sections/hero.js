@@ -1,0 +1,32 @@
+/* HeroSection — the arch the doors opened onto: temple across the lake, names written in its sky,
+   the couple walking towards it. Same framing as the last frame of the intro film.
+   Kumar Abhishek & Manisha: the Devanagari blessing on top, the four days and both places under the names. */
+import { Kalasha, GoldDivider, GoldBell, WeddingCouple, PetalShower } from '../decor.js';
+
+export const HeroSection = (cfg) => `
+<section class="hero" id="top" aria-labelledby="hero-names">
+  <div class="hero-stage">
+    <img class="hero-arch" src="assets/hero-arch.webp" alt="" fetchpriority="high" decoding="async" data-parallax="-0.06">
+    ${GoldBell({ side: 'l', cls: 'hero-bell' })}
+    ${GoldBell({ side: 'r', cls: 'hero-bell' })}
+    ${PetalShower(8)}
+    <div class="hero-copy">
+      <div class="h-in" style="--h:0">${Kalasha()}</div>
+      <p class="regional regional--deva h-in" style="--h:1" lang="${cfg.regional.lang}" title="${cfg.regional.meaning}">${cfg.regional.text}</p>
+      <p class="eyebrow h-in" style="--h:2">The Wedding of</p>
+      <h1 class="names" id="hero-names">
+        <span class="name name-long h-in" style="--h:3">${cfg.groomName}</span>
+        <span class="amp h-in" style="--h:4">&amp;</span>
+        <span class="name h-in" style="--h:5">${cfg.brideName}</span>
+      </h1>
+      <div class="h-in" style="--h:7">${GoldDivider('lotus', 'hero-divider')}</div>
+      <p class="hero-date h-in" style="--h:8">
+        <span>${cfg.dateLine.top}</span>
+        <b>${cfg.dateLine.main}</b>
+        <em>${cfg.dateLine.place}</em>
+      </p>
+    </div>
+    <div class="hero-couple-wrap" data-parallax="0.05">${WeddingCouple({ cls: 'hero-couple', eager: true })}</div>
+    <a class="scroll-cue" href="#welcome" aria-label="Scroll down to the invitation"><span>Scroll</span><i></i></a>
+  </div>
+</section>`;

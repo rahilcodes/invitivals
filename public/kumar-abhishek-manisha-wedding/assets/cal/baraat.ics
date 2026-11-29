@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-baraat@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270225T180000
+SUMMARY:Royal Baraat (departure) · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Royal Baraat (departure) — the wedding celebrations of Kuma
+ r Abhishek & Manisha\nTime: 6:00 PM\nVenue: Departure: Destin Farms\, Se
+ ctor 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7E
+ A?g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Royal Baraat (departure)
+END:VALARM
+END:VEVENT
+END:VCALENDAR

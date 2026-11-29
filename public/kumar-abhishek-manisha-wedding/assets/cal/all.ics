@@ -1,0 +1,208 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-sunderkand@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270222T100000
+SUMMARY:Shri Sunderkand Path · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Shri Sunderkand Path — the wedding celebrations of Kumar Ab
+ hishek & Manisha\nTime: 10:00 AM\nDress theme: Banarasi Heritage & Brass
+  (Marigold\, Mustard\, Rust)\nVenue: Destin Farms\, Sector 135\, Noida (
+ 201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps
+ ://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shri Sunderkand Path
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-tilak@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270222T190000
+SUMMARY:Royal Tilak & Tika · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Royal Tilak & Tika — the wedding celebrations of Kumar Abhi
+ shek & Manisha\nTime: 7:00 PM onwards\nDress theme: Rajwada Darbar (Midn
+ ight Navy\, Charcoal\, Antique Gold)\nVenue: Destin Farms\, Sector 135\,
+  Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\
+ n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Royal Tilak & Tika
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-matkor@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270223T110000
+SUMMARY:Matkor & Bihari Folk Rituals · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Matkor & Bihari Folk Rituals — the wedding celebrations of 
+ Kumar Abhishek & Manisha\nTime: 11:00 AM onwards\nDress theme: Mithila F
+ olk & Botanical (Vermilion\, Turmeric\, Tan)\nVenue: Destin Farms\, Sect
+ or 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7EA?
+ g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Matkor & Bihari Folk Rituals
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-janev-sanskar@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T090000
+SUMMARY:Sacred Janev Sanskar · Kumar Abhishek & Manisha
+LOCATION:The Lawns\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 20
+ 1304
+DESCRIPTION:Sacred Janev Sanskar — the wedding celebrations of Kumar Ab
+ hishek & Manisha\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 1:0
+ 0 PM\nDress theme: Vedic Saffron & Silk (Kesari\, Sandalwood\, Peach)\nV
+ enue: The Lawns\, Destin Farms\, Sector 135\, Noida (201304)\nMap: https
+ ://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps://invitivals.com/k
+ umar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sacred Janev Sanskar
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-traditional-feast@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T130000
+SUMMARY:Grand Traditional Feast · Kumar Abhishek & Manisha
+LOCATION:The Lawns\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 20
+ 1304
+DESCRIPTION:Grand Traditional Feast — the wedding celebrations of Kumar
+  Abhishek & Manisha\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 
+ 1:00 PM\nDress theme: Vedic Saffron & Silk (Kesari\, Sandalwood\, Peach)
+ \nVenue: The Lawns\, Destin Farms\, Sector 135\, Noida (201304)\nMap: ht
+ tps://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps://invitivals.co
+ m/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Grand Traditional Feast
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-mehendi@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T170000
+SUMMARY:Sunset Mehendi · Kumar Abhishek & Manisha
+LOCATION:The Lawn Area\, Aarunya Club & Convention by Tivoli\, Plot R3\, 
+ Knowledge Park II\, Greater Noida\, Uttar Pradesh 201310
+DESCRIPTION:Sunset Mehendi — the wedding celebrations of Kumar Abhishek
+  & Manisha\nTime: 5:00 PM\nDress theme: Bollywood Glamour & Cocktail Noi
+ r (Tuxedos\, Emerald\, Champagne Shimmer)\nVenue: The Lawn Area\, Aaruny
+ a by Tivoli\, R3\, Knowledge Park II\, Greater Noida (201310)\nMap: http
+ s://maps.app.goo.gl/SZWm45y1d4equoMG6?g_st=ic\n\nhttps://invitivals.com/
+ kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sunset Mehendi
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-sangeet@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T200000
+SUMMARY:Sangeet & Engagement · Kumar Abhishek & Manisha
+LOCATION:Regalia Hall\, Aarunya Club & Convention by Tivoli\, Plot R3\, K
+ nowledge Park II\, Greater Noida\, Uttar Pradesh 201310
+DESCRIPTION:Sangeet & Engagement — the wedding celebrations of Kumar Ab
+ hishek & Manisha\nTime: 8:00 PM onwards\nDress theme: Bollywood Glamour 
+ & Cocktail Noir (Tuxedos\, Emerald\, Champagne Shimmer)\nVenue: Regalia 
+ Hall\, Aarunya by Tivoli\, R3\, Knowledge Park II\, Greater Noida (20131
+ 0)\nMap: https://maps.app.goo.gl/SZWm45y1d4equoMG6?g_st=ic\n\nhttps://in
+ vitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sangeet & Engagement
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-haldi@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270225T110000
+SUMMARY:Poolside Haldi Utsav · Kumar Abhishek & Manisha
+LOCATION:The Poolside\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh
+  201304
+DESCRIPTION:Poolside Haldi Utsav — the wedding celebrations of Kumar Ab
+ hishek & Manisha\nTime: 11:00 AM onwards\nDress theme: Amalfi Citrus (Su
+ nshine Yellow\, Coral\, Fuchsia)\nVenue: The Poolside\, Destin Farms\, S
+ ector 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7
+ EA?g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Poolside Haldi Utsav
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-baraat@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270225T180000
+SUMMARY:Royal Baraat (departure) · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Royal Baraat (departure) — the wedding celebrations of Kuma
+ r Abhishek & Manisha\nTime: 6:00 PM\nVenue: Departure: Destin Farms\, Se
+ ctor 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7E
+ A?g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Royal Baraat (departure)
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-wedding@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270225T200000
+SUMMARY:Swagat\, Jai Mala & Grand Wedding Celebrations · Kumar Abhishek 
+ & Manisha
+LOCATION:The Glass House\, Aarunya Club & Convention by Tivoli\, Plot R3\
+ , Knowledge Park II\, Greater Noida\, Uttar Pradesh 201310
+DESCRIPTION:Swagat\, Jai Mala & Grand Wedding Celebrations — the weddin
+ g celebrations of Kumar Abhishek & Manisha\nTime: 8:00 PM onwards\nDress
+  theme: Old-World Royal Couture (Deep Ruby\, Wine Maroon\, Vintage Rose)
+ \nVenue: The Glass House\, Aarunya by Tivoli\, R3\, Knowledge Park II\, 
+ Greater Noida (201310)\nMap: https://maps.app.goo.gl/SZWm45y1d4equoMG6?g
+ _st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Swagat\, Jai Mala & Grand Wedding Celebrations
+END:VALARM
+END:VEVENT
+END:VCALENDAR

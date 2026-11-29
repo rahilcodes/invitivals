@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-matkor@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270223T110000
+SUMMARY:Matkor & Bihari Folk Rituals · Kumar Abhishek & Manisha
+LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
+DESCRIPTION:Matkor & Bihari Folk Rituals — the wedding celebrations of 
+ Kumar Abhishek & Manisha\nTime: 11:00 AM onwards\nDress theme: Mithila F
+ olk & Botanical (Vermilion\, Turmeric\, Tan)\nVenue: Destin Farms\, Sect
+ or 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7EA?
+ g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Matkor & Bihari Folk Rituals
+END:VALARM
+END:VEVENT
+END:VCALENDAR

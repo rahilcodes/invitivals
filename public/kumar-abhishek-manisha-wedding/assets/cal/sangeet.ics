@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kumar-abhishek-manisha-wedding-sangeet@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270224T200000
+SUMMARY:Sangeet & Engagement · Kumar Abhishek & Manisha
+LOCATION:Regalia Hall\, Aarunya Club & Convention by Tivoli\, Plot R3\, K
+ nowledge Park II\, Greater Noida\, Uttar Pradesh 201310
+DESCRIPTION:Sangeet & Engagement — the wedding celebrations of Kumar Ab
+ hishek & Manisha\nTime: 8:00 PM onwards\nDress theme: Bollywood Glamour 
+ & Cocktail Noir (Tuxedos\, Emerald\, Champagne Shimmer)\nVenue: Regalia 
+ Hall\, Aarunya by Tivoli\, R3\, Knowledge Park II\, Greater Noida (20131
+ 0)\nMap: https://maps.app.goo.gl/SZWm45y1d4equoMG6?g_st=ic\n\nhttps://in
+ vitivals.com/kumar-abhishek-manisha-wedding/
+URL:https://invitivals.com/kumar-abhishek-manisha-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sangeet & Engagement
+END:VALARM
+END:VEVENT
+END:VCALENDAR
