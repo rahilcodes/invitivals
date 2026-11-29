@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+PRODID:-//Invitivals//Manisha & Kumar Abhishek Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-CALNAME:Manisha & Kumar Abhishek · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -18,10 +18,10 @@ BEGIN:VEVENT
 UID:kumar-abhishek-manisha-wedding-sunderkand@invitivals.com
 DTSTAMP:20261129T000000Z
 DTSTART;TZID=Asia/Kolkata:20270222T100000
-SUMMARY:Shri Sunderkand Path · Kumar Abhishek & Manisha
+SUMMARY:Shri Sunderkand Path · Manisha & Kumar Abhishek
 LOCATION:Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 201304
-DESCRIPTION:Shri Sunderkand Path — the wedding celebrations of Kumar Ab
- hishek & Manisha\nTime: 10:00 AM\nDress theme: Banarasi Heritage & Brass
+DESCRIPTION:Shri Sunderkand Path — the wedding celebrations of Manisha 
+ & Kumar Abhishek\nTime: 10:00 AM\nDress theme: Banarasi Heritage & Brass
   (Marigold\, Mustard\, Rust)\nVenue: Destin Farms\, Sector 135\, Noida (
  201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps
  ://invitivals.com/kumar-abhishek-manisha-wedding/

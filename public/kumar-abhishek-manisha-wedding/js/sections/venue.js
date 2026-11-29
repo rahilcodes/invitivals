@@ -1,10 +1,13 @@
 /* VenueSection — the two venues, each with its address, the celebrations held there and the family's own map link.
-   No venue photographs were supplied, so each is marked with the design's kolam seal and pin. */
+   A venue with the client's photograph shows it in the design's arched frame (whole, never cropped);
+   one without is marked with the design's kolam seal and pin. */
 import { Heading, Button, FloralVine, Kolam, Icon, GoldDivider } from '../decor.js';
 
 const Venue = (cfg, v) => `
     <div class="venue-card" data-reveal>
-      <div class="venue-seal">${Kolam('venue-kolam')}${Icon('pin', 'ico venue-pin')}</div>
+      ${v.photo ? `<figure class="venue-photo">
+        <img src="${v.photo.src}" srcset="${v.photo.srcset}" sizes="(min-width: 600px) 380px, calc(100vw - 72px)" width="${v.photo.w}" height="${v.photo.h}" alt="${v.photo.alt}" loading="lazy" decoding="async">
+      </figure>` : `<div class="venue-seal">${Kolam('venue-kolam')}${Icon('pin', 'ico venue-pin')}</div>`}
       <p class="venue-name">${v.name}</p>
       <p class="venue-addr">${v.address}</p>
       <p class="venue-for-k">Celebrations here</p>

@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+PRODID:-//Invitivals//Manisha & Kumar Abhishek Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-CALNAME:Manisha & Kumar Abhishek · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -18,11 +18,11 @@ BEGIN:VEVENT
 UID:kumar-abhishek-manisha-wedding-haldi@invitivals.com
 DTSTAMP:20261129T000000Z
 DTSTART;TZID=Asia/Kolkata:20270225T110000
-SUMMARY:Poolside Haldi Utsav · Kumar Abhishek & Manisha
+SUMMARY:Poolside Haldi Utsav · Manisha & Kumar Abhishek
 LOCATION:The Poolside\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh
   201304
-DESCRIPTION:Poolside Haldi Utsav — the wedding celebrations of Kumar Ab
- hishek & Manisha\nTime: 11:00 AM onwards\nDress theme: Amalfi Citrus (Su
+DESCRIPTION:Poolside Haldi Utsav — the wedding celebrations of Manisha 
+ & Kumar Abhishek\nTime: 11:00 AM onwards\nDress theme: Amalfi Citrus (Su
  nshine Yellow\, Coral\, Fuchsia)\nVenue: The Poolside\, Destin Farms\, S
  ector 135\, Noida (201304)\nMap: https://maps.app.goo.gl/pg7wjrX76jp51z7
  EA?g_st=ic\n\nhttps://invitivals.com/kumar-abhishek-manisha-wedding/

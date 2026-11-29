@@ -15,9 +15,9 @@ export const HeroSection = (cfg) => `
       <p class="regional regional--deva h-in" style="--h:1" lang="${cfg.regional.lang}" title="${cfg.regional.meaning}">${cfg.regional.text}</p>
       <p class="eyebrow h-in" style="--h:2">The Wedding of</p>
       <h1 class="names" id="hero-names">
-        <span class="name name-long h-in" style="--h:3">${cfg.groomName}</span>
+        <span class="name h-in" style="--h:3">${cfg.brideName}</span>
         <span class="amp h-in" style="--h:4">&amp;</span>
-        <span class="name h-in" style="--h:5">${cfg.brideName}</span>
+        <span class="name name-long h-in" style="--h:5">${cfg.groomName}</span>
       </h1>
       <div class="h-in" style="--h:7">${GoldDivider('lotus', 'hero-divider')}</div>
       <p class="hero-date h-in" style="--h:8">

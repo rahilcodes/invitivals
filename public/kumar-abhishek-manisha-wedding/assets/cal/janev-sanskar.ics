@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+PRODID:-//Invitivals//Manisha & Kumar Abhishek Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-CALNAME:Manisha & Kumar Abhishek · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -18,11 +18,11 @@ BEGIN:VEVENT
 UID:kumar-abhishek-manisha-wedding-janev-sanskar@invitivals.com
 DTSTAMP:20261129T000000Z
 DTSTART;TZID=Asia/Kolkata:20270224T090000
-SUMMARY:Sacred Janev Sanskar · Kumar Abhishek & Manisha
+SUMMARY:Sacred Janev Sanskar · Manisha & Kumar Abhishek
 LOCATION:The Lawns\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 20
  1304
-DESCRIPTION:Sacred Janev Sanskar — the wedding celebrations of Kumar Ab
- hishek & Manisha\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 1:0
+DESCRIPTION:Sacred Janev Sanskar — the wedding celebrations of Manisha 
+ & Kumar Abhishek\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 1:0
  0 PM\nDress theme: Vedic Saffron & Silk (Kesari\, Sandalwood\, Peach)\nV
  enue: The Lawns\, Destin Farms\, Sector 135\, Noida (201304)\nMap: https
  ://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps://invitivals.com/k

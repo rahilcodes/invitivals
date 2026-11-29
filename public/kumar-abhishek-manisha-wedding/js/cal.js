@@ -10,7 +10,7 @@ const stamp = (iso) => {
 };
 
 export const calDetails = (cfg, ev, entry) => [
-  `${entry.title} — the wedding celebrations of ${cfg.groomName} & ${cfg.brideName}`,
+  `${entry.title} — the wedding celebrations of ${cfg.brideName} & ${cfg.groomName}`,
   ...ev.times.map(([k, v]) => `${k}: ${v}`),
   ev.theme ? `Dress theme: ${ev.theme}${ev.colours ? ` (${ev.colours.map((c) => c[0]).join(', ')})` : ''}` : '',
   `Venue: ${ev.where}`,
@@ -26,7 +26,7 @@ export const googleCalendarUrl = (cfg, ev, entry) => {
   const s = stamp(entry.start);
   return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
     action: 'TEMPLATE',
-    text: `${entry.title} · ${cfg.groomName} & ${cfg.brideName}`,
+    text: `${entry.title} · ${cfg.brideName} & ${cfg.groomName}`,
     dates: `${s}/${s}`,
     ctz: 'Asia/Kolkata',
     location: calLocation(ev),

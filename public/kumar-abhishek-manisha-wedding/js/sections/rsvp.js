@@ -68,11 +68,11 @@ export function initRSVP(cfg, guest) {
     const stay = form.elements.stay.value === 'yes' ? 'Yes — please help with arrival / stay' : 'No stay needed';
     const diet = form.elements.diet.value.trim();
     const msg = yes
-      ? [`Namaste! RSVP for the wedding of ${cfg.groomName} & ${cfg.brideName}`, '',
+      ? [`Namaste! RSVP for the wedding of ${cfg.brideName} & ${cfg.groomName}`, '',
         `Name: ${who}`, `Number of guests: ${out.value}`, '',
         'Attending:', ...chosen.map((e) => `• ${e.name} (${weekdayShort(e.date)} ${day(e.date)} ${monthShort(e.date)})`), '',
         `Arrival / stay: ${stay}`, `Dietary notes: ${diet || 'None'}`].join('\n')
-      : `Namaste! ${who} is unable to attend the wedding of ${cfg.groomName} & ${cfg.brideName}, but sends warm blessings.`;
+      : `Namaste! ${who} is unable to attend the wedding of ${cfg.brideName} & ${cfg.groomName}, but sends warm blessings.`;
     const url = whatsappLink(cfg.rsvp.whatsapp, msg);
     const w = window.open(url, '_blank', 'noopener');
     if (!w) location.href = url;   // pop-ups blocked (some in-app browsers): open WhatsApp in this tab

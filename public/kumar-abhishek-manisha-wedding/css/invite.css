@@ -834,3 +834,8 @@ fieldset.field { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .venue-pin { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); stroke: var(--maroon); }
 /* from 600px the invitation is a 480px column: the names follow the column, not the window, so they stay between the bells */
 @media (min-width: 600px) { .names .name { font-size: min(40px, 6svh); } }
+/* the client's venue photograph (29 Nov): the whole picture at its own 4:5 shape, in a soft version of the design's
+   arched frame (a shallow arch, so the sky corners round off and no part of the building is cut), gold inner line */
+.venue-photo { position: relative; margin: 0 auto 16px; padding: 0; width: 100%; aspect-ratio: 1000 / 1249; border-radius: 48% 48% 6px 6px / 21% 21% 6px 6px; overflow: hidden; background: #3a2418; box-shadow: 0 20px 32px -20px rgba(74, 14, 24, .6); }
+.venue-photo::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(240, 214, 160, .85); border-radius: 48% 48% 3px 3px / 20.5% 20.5% 3px 3px; pointer-events: none; }
+.venue-photo img { display: block; width: 100%; height: 100%; }

@@ -32,7 +32,7 @@ const page = document.getElementById('invitation');
 page.innerHTML = GoldDefs() + SECTIONS.map((S, i) => S(cfg, guest) + (NO_THREAD_AFTER.has(S) ? '' : GoldThread(i % 3 === 1))).join('');
 document.body.insertAdjacentHTML('afterbegin', IntroExperience(cfg, guest));
 document.getElementById('boot')?.remove(); // static poster that covered the page while modules loaded
-document.title = `${cfg.groomName} & ${cfg.brideName} · Wedding Invitation`;
+document.title = `${cfg.brideName} & ${cfg.groomName} · Wedding Invitation`;
 
 /* the Devanagari blessing: load only the glyphs it needs from Google Fonts */
 if (cfg.regional) {

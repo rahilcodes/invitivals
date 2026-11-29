@@ -23,6 +23,9 @@ const AARUNYA = {
   id: 'aarunya', name: 'Aarunya by Tivoli', place: 'Knowledge Park II, Greater Noida',
   address: 'Aarunya Club & Convention by Tivoli, Plot R3, Knowledge Park II, Greater Noida, Uttar Pradesh 201310',
   maps: 'https://maps.app.goo.gl/SZWm45y1d4equoMG6?g_st=ic',
+  /* the client's own photograph of the venue (29 Nov), whole and at its own 4:5 proportions */
+  photo: { src: 'assets/venue-aarunya-640.webp', srcset: 'assets/venue-aarunya-640.webp 640w, assets/venue-aarunya-1000.webp 1000w', w: 1000, h: 1249,
+    alt: 'Aarunya by Tivoli at sunset — the glass hall under its lit, ringed canopy' },
 };
 
 export const weddingConfig = {
@@ -35,7 +38,7 @@ export const weddingConfig = {
   blessing: 'With the heavenly blessings of Lord Ganesha & Maa Kamakhya',
   /* ?to=Name in the link greets each guest personally; this is used when there is none */
   guestFallback: 'You & Your Family',
-  shareText: 'The wedding celebrations of Kumar Abhishek & Manisha · 22 – 25 February 2027 · Noida & Greater Noida',
+  shareText: 'The wedding celebrations of Manisha & Kumar Abhishek · 22 – 25 February 2027 · Noida & Greater Noida',
 
   /* the grand finale everything counts down to: Swagat, Jai Mala & Grand Wedding Celebrations */
   weddingDate: '2027-02-25T20:00:00+05:30',
@@ -52,12 +55,12 @@ export const weddingConfig = {
     ],
   },
 
-  /* groom's family first — this invitation is from the groom's side; wording exactly as supplied */
+  /* the bride and her family first, then the groom's (client's request, 29 Nov) — wording exactly as supplied */
   families: {
     groom: { label: "Groom's Family", person: 'Kumar Abhishek', relation: 'Son of', parents: ['Smt. Nirmala Mishra', '& Shri Parshuram Mishra'], place: 'Patna, Bihar' },
     bride: { label: "Bride's Family", person: 'Manisha', relation: 'Daughter of', parents: ['Smt. Ramawati Mishra', '& Shri Kamla Pati Mishra'], place: 'Jamshedpur, Jharkhand' },
   },
-  familyOrder: ['groom', 'bride'],
+  familyOrder: ['bride', 'groom'],
 
   venues: [DESTIN, AARUNYA],
 

@@ -26,11 +26,11 @@ const local = (iso) => iso.slice(0, 19).replace(/[-:]/g, '');   // config times 
 
 const entries = cfg.events.flatMap((e) => e.cal.map((c) => ({ e, c })));
 const vevent = ({ e, c }) => ['BEGIN:VEVENT', `UID:${cfg.slug}-${c.id}@invitivals.com`, 'DTSTAMP:20261129T000000Z', `DTSTART;TZID=Asia/Kolkata:${local(c.start)}`,
-  `SUMMARY:${icsText(`${c.title} · ${cfg.groomName} & ${cfg.brideName}`)}`, `LOCATION:${icsText(calLocation(e))}`,
+  `SUMMARY:${icsText(`${c.title} · ${cfg.brideName} & ${cfg.groomName}`)}`, `LOCATION:${icsText(calLocation(e))}`,
   `DESCRIPTION:${icsText(calDetails(cfg, e, c))}`, `URL:${URL_}`,
   'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(c.title)}`, 'END:VALARM', 'END:VEVENT'];
-const ics = (list) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-  'X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding', 'X-WR-TIMEZONE:Asia/Kolkata',
+const ics = (list) => ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitivals//Manisha & Kumar Abhishek Wedding//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  'X-WR-CALNAME:Manisha & Kumar Abhishek · Wedding', 'X-WR-TIMEZONE:Asia/Kolkata',
   'BEGIN:VTIMEZONE', 'TZID:Asia/Kolkata', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0530', 'TZOFFSETTO:+0530', 'TZNAME:IST', 'END:STANDARD', 'END:VTIMEZONE',
   ...list.flatMap(vevent), 'END:VCALENDAR', ''].map(fold).join('\r\n');
 

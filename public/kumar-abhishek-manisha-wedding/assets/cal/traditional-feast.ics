@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Kumar Abhishek & Manisha Wedding//EN
+PRODID:-//Invitivals//Manisha & Kumar Abhishek Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Kumar Abhishek & Manisha · Wedding
+X-WR-CALNAME:Manisha & Kumar Abhishek · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -18,11 +18,11 @@ BEGIN:VEVENT
 UID:kumar-abhishek-manisha-wedding-traditional-feast@invitivals.com
 DTSTAMP:20261129T000000Z
 DTSTART;TZID=Asia/Kolkata:20270224T130000
-SUMMARY:Grand Traditional Feast · Kumar Abhishek & Manisha
+SUMMARY:Grand Traditional Feast · Manisha & Kumar Abhishek
 LOCATION:The Lawns\, Destin Farms\, Sector 135\, Noida\, Uttar Pradesh 20
  1304
-DESCRIPTION:Grand Traditional Feast — the wedding celebrations of Kumar
-  Abhishek & Manisha\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 
+DESCRIPTION:Grand Traditional Feast — the wedding celebrations of Manis
+ ha & Kumar Abhishek\nJanev Sanskar: 9:00 AM onwards\nTraditional Feast: 
  1:00 PM\nDress theme: Vedic Saffron & Silk (Kesari\, Sandalwood\, Peach)
  \nVenue: The Lawns\, Destin Farms\, Sector 135\, Noida (201304)\nMap: ht
  tps://maps.app.goo.gl/pg7wjrX76jp51z7EA?g_st=ic\n\nhttps://invitivals.co

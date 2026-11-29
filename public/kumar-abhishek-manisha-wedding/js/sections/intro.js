@@ -3,7 +3,7 @@
 import { $, escScript, reducedMotion } from '../util.js';
 
 export const IntroExperience = (cfg, guest) => `
-<div class="intro" id="intro" role="dialog" aria-label="Wedding invitation of ${cfg.groomName} and ${cfg.brideName}">
+<div class="intro" id="intro" role="dialog" aria-label="Wedding invitation of ${cfg.brideName} and ${cfg.groomName}">
   <video class="intro-video" id="intro-video" src="${cfg.intro.video}" poster="${cfg.intro.poster}"
          muted playsinline preload="auto" disablepictureinpicture></video>
   <span class="intro-glow" aria-hidden="true"></span>

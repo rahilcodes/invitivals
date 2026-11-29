@@ -21,7 +21,7 @@ export function createMenu(cfg) {
   sheet.innerHTML = `
     <div class="sheet-card">
       ${Kolam('sheet-kolam')}
-      <p class="eyebrow">${cfg.groomName} &amp; ${cfg.brideName}</p>
+      <p class="eyebrow">${cfg.brideName} &amp; ${cfg.groomName}</p>
       <nav class="sheet-links">${LINKS.filter(([id]) => document.getElementById(id)).map(([id, label]) => `<a href="#${id}">${label}</a>`).join('')}</nav>
       <div class="sheet-actions">
         <button type="button" class="js-share">${Icon('send', 'ico ico-xs')}Share</button>
