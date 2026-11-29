@@ -115,14 +115,14 @@
     var art = $('.art', sec);
     var fx = doc.createElement('div'); fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true');
     var topOnly = sec.hasAttribute('data-sparkle-top');
-    var i, n = +sec.getAttribute('data-sparkles') || 0;
+    var i, n = Math.ceil((+sec.getAttribute('data-sparkles') || 0) / 2);   // half the design's count: lighter on phones
     for (i = 0; i < n; i++) {
       var s = doc.createElement('i'); s.className = 'spark';
       s.style.cssText = 'left:' + rand(4, 96).toFixed(1) + '%;top:' + rand(3, topOnly ? 42 : 97).toFixed(1) + '%;--sz:' + rand(.8, 1.9).toFixed(2) +
         ';--d:' + rand(2.8, 6).toFixed(1) + 's;--dl:-' + rand(0, 6).toFixed(1) + 's';
       fx.appendChild(s);
     }
-    n = +sec.getAttribute('data-petals') || 0;
+    n = Math.ceil((+sec.getAttribute('data-petals') || 0) / 2);
     for (i = 0; i < n; i++) {
       var near = i % 3 === 0;                                // every third petal is nearer the camera: larger, softer, quicker
       var lane = doc.createElement('i'); lane.className = 'petal-lane';
@@ -321,34 +321,12 @@
       $$('.ly--temp, .tx-patch').forEach(function (n) { n.parentNode.removeChild(n); });
       hydrateFnImages();
     }
-    if (motionOK) flyButterfly();
   }
   if (!motionOK) body.classList.add('no-anim');
 
-  /* --- scroll parallax: one rAF, only for sections on screen --------- */
-  var paraQueued = false;
-  function queueParallax() { if (!paraQueued && motionOK) { paraQueued = true; requestAnimationFrame(applyParallax); } }
-  function applyParallax() {
-    paraQueued = false;
-    var vh = window.innerHeight || 1;
-    secs.forEach(function (sec) {
-      if (!sec.classList.contains('is-live')) return;
-      var r = sec.getBoundingClientRect();
-      var p = ((r.top + r.height / 2) - vh / 2) / vh;
-      sec.style.setProperty('--p', Math.max(-1.6, Math.min(1.6, p)).toFixed(3));
-    });
-  }
-  window.addEventListener('scroll', queueParallax, { passive: true });
-  window.addEventListener('resize', queueParallax);
-
-  /* --- the supplied butterfly PNG: one short, curved flight, then it lands on the painted one --- */
-  function flyButterfly() {
-    var art = $('#main .art');
-    var f = doc.createElement('div'); f.className = 'fly'; f.setAttribute('aria-hidden', 'true');
-    f.innerHTML = '<i></i>';
-    art.appendChild(f);
-    f.addEventListener('animationend', function (e) { if (e.target === f && f.parentNode) f.parentNode.removeChild(f); });
-  }
+  /* (29 Nov 2026, client: no scroll parallax and no butterfly flight across the names. Nothing runs on scroll:
+     the page only reacts through IntersectionObservers, so scrolling stays smooth on every phone.) */
+  function queueParallax() {}
 
   /* ------------------------------------------------------------
      Music + mute  (starts inside the wax-seal tap, settles near 40%, loops,
@@ -373,11 +351,9 @@
   // Qur'an ending: once 40% of the final section is on screen the music bows out over ~5s;
   // scrolling back up brings it home. Checked on scroll as well as by the observer.
   var atEnding = false, quranSec = $('#' + CONFIG.endSection);
-  function checkEnding() {
-    if (!audio || fnOpen) return;
-    var r = quranSec.getBoundingClientRect(), vh = window.innerHeight || 1;
-    var seen = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    var ending = seen / Math.max(1, r.height) >= .4;
+  function checkEnding(entries) {
+    if (!audio || fnOpen || !entries || !entries.length) return;
+    var ending = entries[entries.length - 1].intersectionRatio >= .4;   // 40% of the last section on screen
     if (ending === atEnding) return;                 // never disturbs the opening fade-in
     atEnding = ending;
     fadeTo(ending ? CONFIG.musicEndVolume : CONFIG.musicVolume, ending ? 5 : 2.5);
@@ -419,9 +395,8 @@
     } catch (e) { audio = null; }
 
     if ('IntersectionObserver' in window) {          // Qur'an ending: the music bows out; scrolling back up brings it home
-      new IntersectionObserver(checkEnding, { threshold: [0, .4] }).observe(quranSec);
+      new IntersectionObserver(checkEnding, { threshold: [0, .4, .41] }).observe(quranSec);
     }
-    window.addEventListener('scroll', checkEnding, { passive: true });
     window.__music = function () {                   // read-only status, handy when checking the page
       return { src: audio && audio.src, paused: audio && audio.paused, loop: audio && audio.loop, time: audio && audio.currentTime, volume: +vol.toFixed(2), target: volTarget, muted: muted };
     };

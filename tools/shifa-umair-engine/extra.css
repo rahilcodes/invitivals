@@ -44,9 +44,22 @@
 @media (hover: hover) {
   .maps:hover { filter: brightness(1.08); box-shadow: 0 calc(var(--s) * 6) calc(var(--s) * 18) rgba(0, 0, 0, .5), 0 0 calc(var(--s) * 18) rgba(255, 205, 130, .35); }
 }
-
-/* in-page event sections: the details and buttons fade in when the section arrives */
-.sec .info, .sec .maps { opacity: 0; transform: translate3d(0, calc(var(--u) * 2), 0); transition: opacity .9s ease .25s, transform .9s ease .25s; }
-.sec.is-in .info, .sec.is-in .maps, body.no-anim .sec .info, body.no-anim .sec .maps { opacity: 1; transform: none; }
 .art:not(.is-ready) .maps { opacity: 0; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .sec .info, .sec .maps { opacity: 1; transform: none; transition: none; } }
+
+/* ------------------------------------------------------------
+   No text moves (client, 29 Nov 2026): every word is simply there when its section is.
+   The design's lettering entrances (rise, name wipe, sheen), the curtain and prop entrances, the scroll
+   parallax and the butterfly's flight are all switched off here and never built by this invitation's
+   scenes.js; only hanging lanterns, tassels, petals and sparkles keep their gentle motion.
+   ------------------------------------------------------------ */
+.rise, .rise.on { opacity: 1 !important; animation: none !important; transform: none !important; filter: none !important; }
+.tx-patch, .tx-cut, .fly, .ly--para, .ly--curtain, .ly--settle { display: none !important; }
+.bloom { transform: none; will-change: auto; }
+
+/* Smooth scrolling (29 Nov 2026): the ambient keyframes in units of the element itself, not of the column
+   (container units in a running animation make the browser restyle the page every frame, a stutter on phones) */
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.4) translateY(0); } 50% { opacity: .95; transform: scale(1) translateY(-60%); } }
+@keyframes sway { from { transform: translateX(-170%) rotate(-40deg) rotateY(0deg); } to { transform: translateX(170%) rotate(70deg) rotateY(55deg); } }
+@keyframes flutter { 0%, 100% { transform: none; } 25% { transform: translate3d(1%, -1.5%, 0) rotate(3deg); } 55% { transform: translate3d(-.7%, -.5%, 0) rotate(-2.5deg); } 80% { transform: translate3d(.5%, .7%, 0) rotate(1.5deg); } }
+@keyframes bob { from { transform: rotate(-.5deg); } to { transform: translate3d(.4%, -.6%, 0) rotate(.6deg); } }
+@keyframes bloomFloat { from { transform: none; } to { transform: translate3d(0, -3%, 0) rotate(1.6deg); } }

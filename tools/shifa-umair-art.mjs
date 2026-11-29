@@ -10,8 +10,12 @@
      node tools/shifa-umair-art.mjs [plate …]   (default: every plate)
 
    The design's screens are paintings with their wording baked in. Each plate here starts from the design's
-   own painting, lifts the old wording (and the old couple) off it, and paints the new couple and wording in.
+   own painting and REBUILDS the ground (parchment, velvet) wherever old wording, rules, boxes or the old
+   couple stood (tools/lib/inpaint.mjs: the tone solved from the clean ground around the hole, the paper's own
+   texture re-made; ornaments the outline crosses are kept untouched). Nothing is covered with a patch, a blur
+   or a mist. The new couple and the new wording are then painted onto that clean ground.
    Dates, times, venues and buttons are NOT painted: they are live text on the pages (js/config.js).
+   (29 Nov 2026: rebuilt this way after the client found remnants of the old lettering under "Rang-e-Noor".)
 
    Sources: public/muslim-premium-red/assets/screens/*.jpg      (the design's untouched paintings)
             invites/src/shifa-umair-wedding/couple-cutout.png    (the client's couple, transparent)
@@ -19,7 +23,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { paintScreen, patch, text } from './lib/paint-screen.mjs';
+import { paintScreen, text } from './lib/paint-screen.mjs';
+import { inpaint, parchment } from './lib/inpaint.mjs';
 
 const REF = 'public/muslim-premium-red/assets/screens';
 const SRC = 'invites/src/shifa-umair-wedding';
@@ -30,40 +35,52 @@ const orig = (n) => path.join(REF, n + '.jpg');
 const COUPLE = path.join(SRC, 'couple-cutout.png');
 const CW = 1199, CH = 1312;                                    // the couple picture's own size (never distorted)
 
-/* the design's palette and lettering */
+/* the design's palette and lettering. People's names are set in Parisienne (a script whose every letter
+   reads clearly: the client found Great Vibes' U and N hard to read); headings keep the design's script. */
 const MAROON = '#5a1219', INK = '#4a0d12', DEEP = '#5c0f18';
 const GOLD = 'linear-gradient(180deg,#f4dc9c 0%,#d9ae5c 45%,#b98a3a 70%,#e8c77e 100%)';
 const caps = (px, color = MAROON, ls = .14) => `font:500 ${px}px/1.35 Cinzel,serif;letter-spacing:${ls}em;color:${color};`;
 const script = (px, color = INK) => `font:400 ${px}px/1 'Great Vibes',cursive;color:${color};white-space:nowrap;`;
+const names = (px, color = INK) => `font:400 ${px}px/1.12 Parisienne,cursive;color:${color};white-space:nowrap;`;
 const serif = (px, color = INK, w = 500) => `font:${w} ${px}px/1.42 'Cormorant Garamond',serif;color:${color};`;
 const italic = (px, color = '#6a2a1c') => `font:italic 500 ${px}px/1.3 'Cormorant Garamond',serif;color:${color};`;
 const goldText = `background:${GOLD};-webkit-background-clip:text;background-clip:text;color:transparent;`;
-const shadow = 'filter:drop-shadow(0 2px 2px rgba(30,0,4,.5));';
-/* every lettering block shrinks until it fits its box */
-const FIT = `<script>window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.t').forEach(function(el){if(!el.textContent.trim())return;var box=document.createElement('span');box.style.cssText='display:inline-flex;align-items:center;text-align:center;white-space:inherit;flex-direction:'+getComputedStyle(el).flexDirection;var wrap=getComputedStyle(el).whiteSpace==='normal';if(wrap){box.style.width='100%';box.style.display='flex';}while(el.firstChild)box.appendChild(el.firstChild);el.appendChild(box);var fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(((!wrap&&box.getBoundingClientRect().width>el.clientWidth*(/Great Vibes/.test(getComputedStyle(el).fontFamily)?.86:.98))||box.getBoundingClientRect().height>el.clientHeight*1.02)&&fs>8&&n++<200){fs-=1;el.style.fontSize=fs+'px';}});},400);});</script>`;
+const PARISIENNE = '<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=block" rel="stylesheet">';
+/* every lettering block shrinks until it fits its box (scripts overhang their box a little, so they get more room) */
+const FIT = `<script>window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.t').forEach(function(el){if(!el.textContent.trim())return;var box=document.createElement('span');box.style.cssText='display:inline-flex;align-items:center;text-align:center;white-space:inherit;flex-direction:'+getComputedStyle(el).flexDirection;var wrap=getComputedStyle(el).whiteSpace==='normal';if(wrap){box.style.width='100%';box.style.display='flex';}while(el.firstChild)box.appendChild(el.firstChild);el.appendChild(box);var fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(((!wrap&&box.getBoundingClientRect().width>el.clientWidth*(/Great Vibes|Parisienne/.test(getComputedStyle(el).fontFamily)?.9:.98))||box.getBoundingClientRect().height>el.clientHeight*1.02)&&fs>8&&n++<200){fs-=1;el.style.fontSize=fs+'px';}});},600);});</script>`;
 const rule = (x, y, w, color = '#a8783a') => `<div class="rule" style="left:${x}px;top:${y}px;width:${w}px;color:${color}"><i></i><b>❦</b><i></i></div>`;
 const RULE_CSS = `.rule{position:absolute;height:26px;display:flex;align-items:center;gap:12px;font-size:18px}
   .rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
   .t p{margin:0}`;
 
-/* SVG alpha (white = shows) for a layer placed at (ox,oy) w×h, from a polygon in artwork pixels */
-function svgMask(w, h, ox, oy, points, { blur = 9, fadeTop = 0, fadeBottom = 0 } = {}) {
-  const pts = points.map(([x, y]) => `${x - ox},${y - oy}`).join(' ');
-  const t = (fadeTop / h).toFixed(3), b = (1 - fadeBottom / h).toFixed(3);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>` +
-    `<linearGradient id="f" x1="0" y1="0" x2="0" y2="${h}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${fadeTop ? 'black' : 'white'}"/><stop offset="${t}" stop-color="white"/><stop offset="${b}" stop-color="white"/><stop offset="1" stop-color="${fadeBottom ? 'black' : 'white'}"/></linearGradient>` +
-    `<filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
-    `<rect width="${w}" height="${h}" fill="black"/><g filter="url(#b)"><polygon points="${pts}" fill="url(#f)"/></g></svg>`;
+/* ── rebuilding the ground ──
+   a hole: [x,y,w,h] (rectangle) or [[x,y],…] (polygon), in the painting's pixels */
+const lum = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
+const sat = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b);
+/* ornaments a hole's outline may cross: vivid colour (tassels, flowers) or bright gold (lanterns, frames) */
+const ORNAMENT = (r, g, b) => (sat(r, g, b) > 120 && lum(r, g, b) > 70) || ((g > r + 20 || b > r + 20) && sat(r, g, b) > 50) || (lum(r, g, b) > 170 && sat(r, g, b) > 90);
+const COLOURFUL = (r, g, b) => (sat(r, g, b) > 120 && lum(r, g, b) > 95) || ((g > r + 20 || b > r + 20) && sat(r, g, b) > 50);
+const GOLD_FRAME =(r, g, b) => sat(r, g, b) > 70 && lum(r, g, b) > 110;     // a plaque's gold rim around its dark velvet
+const DARK = (limit) => (r, g, b) => lum(r, g, b) < limit;                  // velvet as ground
+const holeSvg = (W, H, holes) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="black"/>` +
+  holes.map((h) => Array.isArray(h[0]) ? `<polygon points="${h.map((p) => p.join(',')).join(' ')}" fill="white"/>` : `<rect x="${h[0]}" y="${h[1]}" width="${h[2]}" height="${h[3]}" fill="white"/>`).join('') + '</svg>';
+/* passes: [{ holes, …inpaint options }] applied in turn; the clean painting is kept in build/ */
+async function rebuild(name, src, passes) {
+  const { width: W, height: H } = await sharp(src).metadata();
+  let buf = await sharp(src).png().toBuffer();
+  for (const p of passes) buf = await inpaint(buf, holeSvg(W, H, p.holes), p);
+  const out = path.join(TMP, name + '-clean.png');
+  fs.writeFileSync(out, buf);
+  return out;
 }
+
 const fill = (w, h, defs, paint) => sharp(Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>${defs}</defs><rect width="${w}" height="${h}" fill="${paint}"/></svg>`)).png().toBuffer();
 /* the couple at width w (height follows the picture's own proportions), warmed a touch into the painted light */
-async function couple(w, { bri = 1, sat = .97 } = {}) {
+async function couple(w, { bri = 1, sat: s = .97 } = {}) {
   const h = Math.round(CH * w / CW);
-  return { buf: await sharp(COUPLE).resize(w, h).modulate({ brightness: bri, saturation: sat }).png().toBuffer(), w, h };
+  return { buf: await sharp(COUPLE).resize(w, h).modulate({ brightness: bri, saturation: s }).png().toBuffer(), w, h };
 }
-/* a soft contact shadow under the couple, so they stand in the scene rather than float on it */
-const groundShadow = (w, h) => fill(w, h, '<radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3a1408" stop-opacity=".30"/><stop offset="1" stop-color="#3a1408" stop-opacity="0"/></radialGradient>', 'url(#g)');
 
 /* ── the main painting (793×1600) ──
    INTERIOR: the arch's open sky, inside its gold line, behind the roses, lanterns and the gold V at its foot.
@@ -75,75 +92,67 @@ const INTERIOR = [[50, 680], [750, 680], [750, 988], [734, 990], [728, 958], [71
 /* the old couple's silhouette, generously */
 const OLD_SIL = [[262, 888], [362, 888], [372, 950], [410, 968], [440, 944], [505, 944], [540, 1000], [604, 1090], [652, 1230],
   [656, 1340], [400, 1424], [150, 1344], [150, 1010], [240, 978]];
+/* the sky behind the palace, from below the old lettering down into the arch's foot (friends: no domes or minarets) */
+const SKYLINE = [[86, 690], [706, 690], [706, 960], [680, 975], [680, 1175], ...INTERIOR.slice(INTERIOR.findIndex(([x, y]) => x === 660 && y === 1188))];
+const NAMES_HOLE = [170, 440, 442, 360];                       // "Ahmad & Layla" and the swash under them
 /* white = shows: a polygon (or, inverted, everything but it) for a layer at (ox,oy) w×h */
-/* drawn over the whole artwork (so the blur never meets an edge), then cut to the layer: a PNG alpha */
-async function polyMask(w, h, ox, oy, points, { blur = 6, invert = false, fadeTop = 0, W = 793, H = 1600 } = {}) {
+async function polyMask(w, h, ox, oy, points, { blur = 6, invert = false, W = 793, H = 1600 } = {}) {
   const pts = points.map(([x, y]) => `${x},${y}`).join(' ');
-  const top = fadeTop ? `<linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" y1="${oy}" x2="0" y2="${oy + fadeTop}"><stop offset="0" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>` : '';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>${top}<filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
-    `<rect width="${W}" height="${H}" fill="${invert ? 'white' : 'black'}"/><g filter="url(#b)"><polygon points="${pts}" fill="${invert ? 'black' : (fadeTop ? 'url(#t)' : 'white')}"/></g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><filter id="b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${blur}"/></filter></defs>` +
+    `<rect width="${W}" height="${H}" fill="${invert ? 'white' : 'black'}"/><g filter="url(#b)"><polygon points="${pts}" fill="${invert ? 'black' : 'white'}"/></g></svg>`;
   return sharp(Buffer.from(svg)).extract({ left: ox, top: oy, width: w, height: h }).png().toBuffer();
 }
 /* the design's own foreground (roses, lanterns, curtains, the gold V), laid back over the couple */
-const FG_TOP = 900;                                  // only the lower half: the lettering above is the new one
+const FG_TOP = 900;
 const foreground = async () => ({ file: orig('main'), crop: { left: 0, top: FG_TOP, width: 793, height: 1600 - FG_TOP }, x: 0, y: FG_TOP, w: 793, h: 1600 - FG_TOP,
   mask: await polyMask(793, 1600 - FG_TOP, 0, FG_TOP, INTERIOR, { blur: 2.5, invert: true }) });
-/* a warm mist where the old couple stood (the palace fades into it behind the new couple) */
-const haze = async () => ({
-  file: await fill(560, 560, '<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6cdab"/><stop offset=".5" stop-color="#dcbd97"/><stop offset="1" stop-color="#c9a27a"/></linearGradient>', 'url(#h)'),
-  x: 120, y: 870, w: 560, h: 560, mask: await polyMask(560, 560, 120, 870, OLD_SIL, { blur: 16 }),
-});
-/* plain parchment sky for the friends' arch (no domes, minarets or palms) */
-const sky = async () => ({
-  file: await fill(700, 740, '<radialGradient id="p" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#f4e2c6"/><stop offset=".6" stop-color="#ecd3b0"/><stop offset="1" stop-color="#dfbd94"/></radialGradient>', 'url(#p)'),
-  x: 48, y: 680, w: 700, h: 740, mask: await polyMask(700, 740, 48, 680, INTERIOR, { blur: 5, fadeTop: 60 }),
-});
 async function mainCouple() {
   const c = await couple(536);
   const x = Math.round(400 - c.w / 2 + 6), y = 1452 - c.h;      // plume clear of the lettering; the hem goes behind the gold V
   return [{ file: c.buf, x, y, w: c.w, h: c.h }];
 }
 
-/* lettering blocks that rise on screen (js/scenes.js) per plate: [x,y,w,h, kind?] */
-export const SCENE_TEXT = {};
-
+/* the bride's and groom's names on the cover: one clear line each, well inside the lanterns */
 const NAMES = (top) => [
-  text(100, top, 600, 150, 'Shifa', script(118, INK) + 'padding-top:18px'),
-  text(350, top + 140, 100, 56, '&amp;', "font:italic 500 50px/1 'Cormorant Garamond',serif;color:#a87a2c;"),
-  text(70, top + 184, 660, 150, 'Mohammad Umair', script(104, INK) + 'padding-top:16px'),
+  text(130, top, 533, 140, 'Shifa', names(116) + 'padding-top:10px'),
+  text(346, top + 134, 100, 50, '&amp;', "font:italic 500 48px/1 'Cormorant Garamond',serif;color:#a87a2c;"),
+  text(118, top + 182, 557, 118, 'Mohammad Umair', names(80) + 'padding-top:8px'),
 ];
 
 export const PLATES_DEF = {
   /* ── MAIN with the design's Bismillah (family + Shifa's own): only the names and the couple change ── */
   async main() {
-    SCENE_TEXT.main = [[100, 440, 600, 150, 'name'], [350, 580, 100, 56], [70, 624, 660, 150, 'name']];
+    const clean = await rebuild('main', orig('main'), [
+      { holes: [NAMES_HOLE], keep: ORNAMENT },
+      { holes: [OLD_SIL], isGround: (r, g, b) => lum(r, g, b) > 105 && sat(r, g, b) < 120, tex: 6 },   // the palace's haze carries through where the old couple stood
+    ]);
     return {
-      W: 793, H: 1600, src: orig('main'),
-      erase: [{ x: 180, y: 430, w: 440, h: 362, r: 22, f: 14 }, { x: 226, y: 766, w: 348, h: 34, r: 12, f: 8 }],   // names + their divider
-      photos: [await haze(), ...await mainCouple(), await foreground()],
+      W: 793, H: 1600, src: clean,
+      photos: [...await mainCouple(), await foreground()],
       css: RULE_CSS,
-      html: [...NAMES(440), rule(286, 770, 220)].join('\n'),
+      html: [...NAMES(452), rule(286, 768, 220)].join('\n'),
     };
   },
 
   /* ── MAIN for friends: no Bismillah, no "In the name of Allah", no mosques or minarets; the client's own words ── */
   async mainFriends() {
-    SCENE_TEXT.mainFriends = [[140, 170, 520, 60], [120, 262, 560, 100], [100, 440, 600, 150, 'name'], [350, 580, 100, 56], [70, 624, 660, 150, 'name'], [180, 792, 440, 70]];
+    const clean = await rebuild('mainFriends', orig('main'), [
+      /* Bismillah · "In the name of Allah …" and its rule · the old names · "Together in faith …" */
+      { holes: [[[214, 158], [616, 158], [616, 280], [642, 280], [642, 370], [158, 370], [158, 280], [214, 280]], NAMES_HOLE, [290, 795, 250, 90]], keep: ORNAMENT },
+      /* the palace, domes, minarets and palms: every one of their pixels goes (sunlit gold included); only vivid
+         colour is protected, and the lantern at the right foot stays outside */
+      { holes: [SKYLINE], keep: COLOURFUL },
+    ]);
     return {
-      W: 793, H: 1600, src: orig('main'),
-      erase: [
-        { x: 205, y: 160, w: 400, h: 112, r: 16 },          // Bismillah
-        { x: 140, y: 280, w: 520, h: 66, r: 10 },           // "In the name of Allah …"
-        { x: 180, y: 430, w: 440, h: 362, r: 22, f: 14 },   // the old names
-        { x: 220, y: 786, w: 360, h: 92, r: 14 },           // "Together in faith, forever in love"
-      ],
-      photos: [await sky(), ...await mainCouple(), await foreground()],
+      W: 793, H: 1600, src: clean,
+      photos: [...await mainCouple(), await foreground()],
       css: RULE_CSS,
       html: [                                                // "Together with our families" stays, as painted
-        text(140, 196, 520, 64, 'WITH IMMENSE JOY', caps(27, MAROON, .2)),
-        rule(276, 296, 240),
-        ...NAMES(440),
-        text(180, 792, 440, 70, 'SATURDAY<br>26 DECEMBER 2026', caps(20, MAROON, .16) + 'line-height:1.55'),
+        text(150, 200, 493, 92, 'With immense joy', names(62, DEEP) + 'padding-top:6px'),
+        rule(276, 314, 240),
+        ...NAMES(452),
+        rule(286, 768, 220),
+        text(180, 800, 433, 62, 'SATURDAY<br>26 DECEMBER 2026', caps(21, MAROON, .16) + 'line-height:1.5'),
       ].join('\n'),
     };
   },
@@ -175,174 +184,149 @@ export const PLATES_DEF = {
   thanksFriends: () => thanks('thanksFriends', 'Thank you for celebrating this special moment with us. Your presence and warm wishes mean so much to our family.', 'Parvez &amp; Nazima Kazi'),
   thanksPersonal: () => thanks('thanksPersonal', 'Thank you for being a part of my special journey. Your love, blessings and presence will make my celebration even more meaningful.', 'Shifa'),
 
-  /* ── SCRATCH THE DATE: only the names top right change (the date itself is live text under the foil) ── */
+  /* ── SCRATCH THE DATE: the names top right (the date itself is live text under the foil). The top 12% of every
+     section lies under the soft blend from the section above, so the names now sit BELOW it (the design had them
+     inside it, half hidden), larger and in the names' script, with the design's tagline under them ── */
   async scratch() {
-    SCENE_TEXT.scratch = [[672, 30, 206, 66]];
+    const clean = await rebuild('scratch', orig('scratch'), [
+      { holes: [[650, 20, 244, 286]], isGround: DARK(110), feather: 12 },            // AHMAD & LAYLA, its rule, the tagline and the heart
+    ]);
     return {
-      W: 900, H: 1600, src: orig('scratch'),
-      erase: [
-        { x: 680, y: 28, w: 190, h: 72, r: 12, mode: 'min' },                       // AHMAD & LAYLA
-      ],
-      html: text(668, 30, 214, 66, 'SHIFA &amp;<br>MOHAMMAD UMAIR', caps(19, '#ead1a8', .16) + 'line-height:1.5'),
+      W: 900, H: 1600, src: clean,
+      css: RULE_CSS,
+      html: [
+        text(650, 118, 240, 46, 'Shifa &amp;', names(40, '#f2dcb2') + 'padding-top:4px'),
+        text(650, 160, 240, 44, 'Mohammad Umair', names(34, '#f2dcb2') + 'padding-top:4px'),
+        rule(705, 208, 130, '#d9b46e'),
+        text(650, 238, 240, 66, 'TOGETHER IN FAITH<br>FOREVER IN LOVE', caps(15, '#ead1a8', .16) + 'line-height:1.6'),
+      ].join('\n'),
     };
   },
 
   /* ── OUR FUNCTIONS: three plaques (the design's own), evenly spaced; names and dates painted on them ── */
   async functions() {
-    const W = 689, H = 1600, src = orig('functions');
-    const { erase } = await import('./lib/erase.mjs');
-    const nameOff = { r: 26, p: .4, f: 12, blur: 5, grain: 5 };
-    const blank = path.join(TMP, 'functions-blank.png');
-    fs.writeFileSync(blank, await erase(src, [                    // the painted names lifted off every plaque
-      { x: 318, y: 568, w: 250, h: 100, ...nameOff }, { x: 318, y: 902, w: 230, h: 92, ...nameOff }, { x: 318, y: 1068, w: 230, h: 96, ...nameOff },
-    ]));
-    /* [plaque in the design (x,y,w,h), its new top] — Manje's flowers and bowl · Shadi's rings · Valima's cloche */
+    const W = 689, H = 1600;
+    /* the design's plaques with their painted names lifted (the velvet rebuilt inside each gold rim) */
+    const plaques = await rebuild('functions-plaques', orig('functions'), [
+      { holes: [[305, 560, 258, 106], [318, 890, 240, 112], [318, 1056, 240, 120]], isGround: DARK(120), keep: GOLD_FRAME, tex: 5, feather: 8 },
+    ]);
+    /* the page itself: the four plaques, the old subtitle and the heart under the plaques give way to clean parchment */
+    const clean = await rebuild('functions', orig('functions'), [
+      { holes: [[165, 428, 370, 64], [[84, 526], [622, 526], [622, 680], [608, 680], [608, 752], [622, 752], [622, 1040], [616, 1040], [616, 1240], [84, 1240]]] },                     // the old plaques go whole, gold rims included
+    ]);
+    /* [plaque in the design (x,y,w,h)] — Manje's flowers and bowl · Shadi's rings · Valima's cloche — at its new top */
     const PL = [[56, 536, 560, 164], [56, 870, 560, 164], [56, 1036, 560, 164]];
     const TOPS = [600, 790, 980];
-    /* one clean sheet of the page's parchment where the four plaques stood (its own colours, sampled) */
-    const sheet = await fill(590, 730, '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c6a7"/><stop offset=".5" stop-color="#dcbe9e"/><stop offset="1" stop-color="#d7b794"/></linearGradient>', 'url(#g)');
-    const sheetMask = `<svg xmlns="http://www.w3.org/2000/svg" width="590" height="730"><defs><filter id="b"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="590" height="730" fill="black"/><rect x="44" y="40" width="502" height="650" rx="60" fill="white" filter="url(#b)"/></svg>`;
-    const photos = [{ file: sheet, x: 50, y: 506, w: 590, h: 730, mask: sheetMask }], html = [], ITEMS = [
-      ['Rang-e-Noor', 'TUESDAY · 22 DECEMBER'], ['Qubool Hai', 'THURSDAY · 24 DECEMBER'], ['Dawat-e-Ishq', 'SATURDAY · 26 DECEMBER']];
-    const plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="8" y="8" width="${w - 16}" height="${h - 16}" rx="26" fill="white" filter="url(#b)"/></svg>`;
+    const ITEMS = [['Rang-e-Noor', 'TUESDAY · 22 DECEMBER'], ['Qubool Hai', 'THURSDAY · 24 DECEMBER'], ['Dawat-e-Ishq', 'SATURDAY · 26 DECEMBER']];
+    const plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
+    const photos = [], html = [];
     PL.forEach(([x, y, w, h], i) => {
-      photos.push({ file: blank, crop: { left: x, top: y, width: w, height: h }, x, y: TOPS[i], w, h, mask: plMask(w, h) });
+      photos.push({ file: plaques, crop: { left: x, top: y, width: w, height: h }, x, y: TOPS[i], w, h, mask: plMask(w, h) });
       const ty = TOPS[i] + (y === 536 ? 34 : 22);                  // the Manje plaque sits a little lower in its box
       html.push(text(300, ty, 270, 62, ITEMS[i][0], script(i === 0 ? 54 : 58, '#f6e6cf') + 'text-shadow:0 2px 5px rgba(0,0,0,.55);padding-top:10px'));
       html.push(text(296, ty + 66, 278, 26, ITEMS[i][1], caps(14.5, '#e9cc98', .14)));
     });
-    SCENE_TEXT.functions = [[150, 432, 390, 70]];
     return {
-      W, H, src,
-      erase: [
-        { x: 150, y: 434, w: 390, h: 62, r: 10, f: 10 },                                 // "Four beautiful occasions"
-        { x: 60, y: 520, w: 566, h: 700, r: 90, p: .72, f: 26, blur: 10, grain: 4 },     // the four plaques
-        { x: 300, y: 1206, w: 90, h: 36, r: 10, f: 8 },                                  // the heart below them
-      ],
-      photos,
+      W, H, src: clean, photos,
       html: [text(130, 434, 430, 62, 'THREE BEAUTIFUL OCCASIONS<br>ONE BLESSED JOURNEY', caps(19)), ...html].join('\n'),
     };
   },
 
   /* ── RANG-E-NOOR (the design's colourful tassel scene; dress code green & pink) ── */
   async rangeNoor() {
-    const lt = { r: 22, p: .62, f: 18, blur: 5, grain: 4 };
-    SCENE_TEXT.rangeNoor = [[110, 322, 490, 130, 'title']];
+    const clean = await rebuild('rangeNoor', orig('sanchak'), [
+      { holes: [[[158, 322], [597, 322], [597, 486], [158, 486]], [[112, 492], [602, 492], [602, 860], [578, 860], [578, 972], [160, 972], [160, 900], [112, 900]], [333, 982, 46, 38]], keep: COLOURFUL },   // only the vivid tassels are protected
+    ]);
     return {
-      W: 709, H: 1600, src: orig('sanchak'),
-      erase: [
-        { x: 116, y: 330, w: 470, h: 132, ...lt }, { x: 110, y: 470, w: 495, h: 110, ...lt },  // title + its line
-        { x: 136, y: 540, w: 438, h: 470, ...lt, r: 30, f: 30 },                               // painted dividers, date, venue, tagline
-      ],
-      html: text(110, 322, 490, 130, 'Rang-e-Noor', script(104, '#6a0f1c') + 'padding-top:16px'),
+      W: 709, H: 1600, src: clean,
+      css: RULE_CSS,
+      html: [text(170, 336, 370, 116, 'Rang-e-Noor', script(84, '#6a0f1c') + 'padding-top:12px'), rule(250, 458, 210)].join('\n'),
     };
   },
 
   /* ── QUBOOL HAI (the design's Nikah stage: نكاح, "a sacred bond in the sight of Allah", the Qubool Hai pillows) ── */
   async quboolHai() {
-    const dk = { p: .35, blur: 6, grain: 6 };
-    SCENE_TEXT.quboolHai = [[130, 372, 500, 170, 'title']];
+    const clean = await rebuild('quboolHai', orig('shadi'), [
+      { holes: [[205, 385, 345, 158], [195, 658, 375, 80], [235, 778, 293, 110]], isGround: DARK(110), tex: 6 },   // Shadi · painted date · painted venue
+    ]);
     return {
-      W: 761, H: 1600, src: orig('shadi'),
-      erase: [
-        { x: 196, y: 388, w: 360, h: 156, r: 40, f: 20, ...dk },   // Shadi
-        { x: 176, y: 640, w: 408, h: 110, r: 24, f: 14, ...dk },   // painted date
-        { x: 196, y: 766, w: 370, h: 136, r: 24, f: 14, ...dk },   // painted venue
-      ],
-      html: text(130, 372, 500, 170, 'Qubool Hai', script(104) + goldText + 'filter:drop-shadow(0 2px 3px rgba(30,0,4,.6));padding-top:20px'),
+      W: 761, H: 1600, src: clean,
+      html: text(178, 384, 405, 156, 'Qubool Hai', script(92) + goldText + 'filter:drop-shadow(0 2px 3px rgba(30,0,4,.6));padding-top:18px'),
     };
   },
 
   /* ── DAWAT-E-ISHQ (the design's candle-lit banquet; the Arabic "Walima" lifted, as this name is the client's) ── */
-  dawat: () => banquet('dawat', 'Dawat-e-Ishq', 100),
+  dawat: () => banquet('dawat', 'Dawat-e-Ishq', 96),
   /* ── the friends' one evening, on the same banquet ── */
-  celebration: () => banquet('celebration', 'Wedding<br>Celebration', 84),
+  celebration: () => banquet('celebration', 'Wedding<br>Celebration', 80),
 };
 
-/* the Dua page's arch with the client's message (one clean sheet of its parchment, the old wording lifted) */
+/* the Dua page's arch with the client's message: the old wording, the dua box and its button lifted off the parchment */
+const MSG_HOLE = [[108, 256], [600, 256], [612, 365], [612, 890], [530, 932], [480, 952], [190, 952], [190, 875], [132, 870], [132, 742], [108, 742]];
 async function message({ name, heading, headingFs = 84, paras, pre = '', sign, fs: px = 28, families = false }) {
-  const base = path.join(TMP, 'message-src.jpg');
-  await sharp(orig('dua')).extract({ left: 0, top: 0, width: 733, height: 1100 }).jpeg({ quality: 95 }).toFile(base);
-  const lt = { r: 22, p: .62, f: 16, blur: 5, grain: 4 };
-  const cx = 116, w = 501;
+  const base = path.join(TMP, 'message-src.png');
+  await sharp(orig('dua')).extract({ left: 0, top: 0, width: 733, height: 1100 }).png().toFile(base);
+  const clean = await rebuild('message', base, [
+    /* the old wording, the dua box with its count and its button (only the vines and gold leaves at the top are protected) */
+    { holes: [MSG_HOLE], keep: (r, g, b, x, y) => y < 370 && COLOURFUL(r, g, b) },
+    /* the faint domes and minarets either side, whole (the hole's edge would otherwise cut them in half): roses, lantern gold and vivid colour stay */
+    { holes: [[44, 456, 84, 330], [556, 470, 97, 400], [98, 628, 36, 236]], keep: (r, g, b, x) => (x < 112 || x > 540) && (r > 1.7 * g && lum(r, g, b) < 150) || (lum(r, g, b) > 175 && sat(r, g, b) > 90) || COLOURFUL(r, g, b) },
+  ]);
+  const cx = 130, w = 473;
   const headH = heading.includes('<br>') ? 150 : 100;
   const y0 = 262, bodyY = y0 + headH + 34;
   const signH = 92 + (pre ? 32 : 0), famH = families ? 206 : 0;
-  const end = families ? 994 : 1000;
+  const end = families ? 994 : 930;
   const bodyH = end - bodyY - signH - famH - 8;
   const signY = bodyY + bodyH + 4;
-  SCENE_TEXT[name] = [[90, y0, 553, headH, 'name'], [cx, bodyY, w, bodyH], [cx, signY, w, signH, 'name']];
-  const erase = [
-    { x: 190, y: 258, w: 360, h: 106, ...lt },                // Arabic
-    { x: 200, y: 360, w: 330, h: 34, ...lt, r: 12, f: 10 },   // its divider
-    { x: 100, y: 382, w: 540, h: 120, ...lt },                // Dua for the Couple
-    { x: 128, y: 506, w: 466, h: 104, ...lt },                // body copy
-    { x: 236, y: 612, w: 266, h: 40, ...lt, r: 12, f: 10 },   // divider with the heart
-    { x: 104, y: 644, w: 526, h: 206, r: 90, p: .5, f: 34, blur: 10, grain: 4 },  // the dua box
-    { x: 530, y: 822, w: 100, h: 36, ...lt, r: 12, f: 10 },   // 0/500
-    { x: 186, y: 840, w: 370, h: 116, r: 90, p: .9, f: 30, blur: 10, grain: 4 },   // Send Dua button
-    { x: 60, y: 492, w: 64, h: 336, ...lt, r: 30, f: 14 }, { x: 552, y: 440, w: 126, h: 340, r: 40, p: .7, f: 18, blur: 6, grain: 4 },   // faint minarets
-    { x: 112, y: 520, w: 62, h: 140, ...lt, r: 26, f: 12 }, { x: 554, y: 500, w: 62, h: 160, ...lt, r: 26, f: 12 },
-  ];
   const body = paras.map((p) => `<p>${p}</p>`).join('');
   const html = [
-    patch(98, 246, 538, 748, 'linear-gradient(180deg,#f0dcc4 0%,#ecd3b8 40%,#e6c9aa 75%,#dfbd9b 100%)', 60),
-    text(90, y0, 553, headH, heading, script(headingFs, DEEP) + 'padding-top:10px;line-height:1.12'),
+    text(100, y0, 533, headH, heading, script(headingFs, DEEP) + 'padding-top:10px;line-height:1.12'),
     rule(246, y0 + headH + 4, 240),
     text(cx, bodyY, w, bodyH, body, serif(px, '#3e1014') + 'white-space:normal;gap:16px;'),
-    text(cx, signY, w, signH, (pre ? `<span style="${italic(27)}">${pre}</span>` : '') + `<span>${sign}</span>`, script(60, DEEP) + 'gap:4px;padding-top:6px'),
+    text(190, signY, 352, signH, (pre ? `<span style="${italic(27)}">${pre}</span>` : '') + `<span>${sign}</span>`, names(54, DEEP) + 'gap:4px;padding-top:6px'),   // clear of the swan and the lantern
   ];
   if (families) {
-    const fy = signY + signH + 6, rowH = 94, fx = 176, fw = 410;          // clear of the swan (left) and the lantern (right)
-    SCENE_TEXT[name].push([fx, fy + 18, fw, rowH, 'name'], [fx, fy + 18 + rowH, fw, rowH, 'name']);
+    const fy = signY + signH + 6, rowH = 94, fx = 206, fw = 340;          // clear of the swan (left) and the lantern (right)
     html.push(rule(256, fy - 4, 220));
     const row = (y, nm, rel, par) => [
-      text(fx, y, fw, 52, nm, script(46, DEEP) + 'padding-top:8px'),
+      text(fx, y, fw, 52, nm, names(42, DEEP) + 'padding-top:6px'),
       text(fx, y + 52, fw, 36, `<span style="${italic(23)}">${rel}&nbsp;</span><span>${par}</span>`, serif(24, '#3e1014', 600) + 'flex-direction:row;white-space:nowrap;align-items:baseline'),
     ];
     html.push(...row(fy + 18, 'Shifa', 'Daughter of', 'Parvez &amp; Nazima'), ...row(fy + 18 + rowH, 'Mohammad Umair', 'Son of', 'Shahnawaz &amp; Roomana'));
   }
-  return { W: 733, H: 1100, src: base, erase, css: RULE_CSS + '.t b{font-weight:700;color:#5c0f18}.t i{font-style:italic}', html: html.join('\n') };
+  return { W: 733, H: 1100, src: clean, css: RULE_CSS + '.t b{font-weight:700;color:#5c0f18}.t i{font-style:italic}', html: html.join('\n') };
 }
 
-/* the Dua page's foot: "Thank You" (as painted), the client's note, and the sign-off */
+/* the Dua page's foot: "Thank You" (as painted), the client's note, and the sign-off — clear of the flowers either side */
 async function thanks(name, note, sign) {
-  const base = path.join(TMP, 'thanks-src.jpg');
-  await sharp(orig('dua')).extract({ left: 0, top: 1040, width: 733, height: 560 }).jpeg({ quality: 95 }).toFile(base);
-  const lt = { r: 22, p: .62, f: 14, blur: 5, grain: 4 };
-  SCENE_TEXT[name] = [[146, 222, 441, 124], [150, 352, 433, 110, 'name']];
+  const base = path.join(TMP, 'thanks-src.png');
+  await sharp(orig('dua')).extract({ left: 0, top: 1040, width: 733, height: 560 }).png().toFile(base);
+  const clean = await rebuild('thanks', base, [{ holes: [[190, 224, 356, 96], [284, 318, 168, 28], [[214, 350], [530, 350], [530, 442], [300, 442], [300, 418], [214, 418]]], keep: COLOURFUL }]);   // note · its rule · Ahmad & Layla
   return {
-    W: 733, H: 560, src: base,
-    erase: [
-      { x: 160, y: 224, w: 413, h: 98, ...lt },                 // the note
-      { x: 190, y: 318, w: 353, h: 34, ...lt, r: 12, f: 10 },   // its divider
-      { x: 176, y: 348, w: 381, h: 86, ...lt },                 // Ahmad & Layla
-      { x: 220, y: 418, w: 293, h: 28, ...lt, r: 10, f: 8 },    // the divider under the names
-    ],
+    W: 733, H: 560, src: clean,
     css: RULE_CSS,
     html: [
-      text(166, 222, 401, 124, note, serif(26, '#3e1014') + 'white-space:normal;line-height:1.36'),
-      text(150, 352, 433, 110, `<span style="${italic(23)}">With love,</span><span>${sign}</span>`, script(52, DEEP) + 'gap:2px'),
+      text(184, 222, 365, 120, note, serif(23, '#3e1014') + 'white-space:normal;line-height:1.3'),
+      text(196, 342, 326, 26, 'With love,', italic(21)),
+      text(196, 366, 326, 50, sign, names(42, DEEP) + 'padding-top:4px'),   // clear of the flowers below and to the right
     ].join('\n'),
   };
 }
 
-/* the design's banquet (761×1600): new title, a clean parchment card for the live date, time and venue */
+/* the design's banquet (761×1600): new title on the velvet, a clean parchment card for the live date, time and venue */
 async function banquet(name, title, px) {
-  const dk = { p: .35, blur: 6, grain: 6 };
-  const card = { r: 20, p: .62, f: 16, blur: 5, grain: 4 };
-  SCENE_TEXT[name] = [[120, 300, 520, 230, 'title']];
+  const clean = await rebuild('banquet', orig('valima'), [
+    { holes: [[306, 266, 176, 92], [190, 358, 410, 154]], isGround: DARK(120), tex: 6 },   // the Arabic Walima and "Valima"
+    { holes: [[185, 935, 420, 535]], keep: COLOURFUL },                                        // the card's painted date, venue, tagline and map pill
+  ]);
   return {
-    W: 761, H: 1600, src: orig('valima'),
-    erase: [
-      { x: 300, y: 270, w: 190, h: 92, r: 30, f: 16, ...dk },    // Arabic
-      { x: 186, y: 360, w: 414, h: 150, r: 40, f: 20, ...dk },   // Valima
-      { x: 176, y: 958, w: 424, h: 114, ...card },               // painted date (with its icon)
-      { x: 176, y: 1074, w: 424, h: 146, ...card },              // painted venue (with its pin)
-      { x: 200, y: 1222, w: 380, h: 164, ...card },              // tagline and heart
-      { x: 196, y: 1372, w: 372, h: 110, ...card, r: 64, p: .8, f: 22 },   // the painted map pill: the live buttons sit here
-    ],
-    html: text(120, 300, 520, 230, title, script(px) + goldText + 'filter:drop-shadow(0 2px 3px rgba(10,0,4,.6));padding-top:16px;line-height:1.05'),
+    W: 761, H: 1600, src: clean,
+    css: RULE_CSS,
+    html: [
+      text(130, 300, 500, 230, title, script(px) + goldText + 'filter:drop-shadow(0 2px 3px rgba(10,0,4,.6));padding-top:16px;line-height:1.05'),
+      rule(260, 1064, 240),
+    ].join('\n'),
   };
 }
 
@@ -352,7 +336,7 @@ if (import.meta.url === `file:///${path.resolve(process.argv[1]).replace(/\\/g, 
     if (only.length && !only.includes(name)) continue;
     const s = await build();
     const out = path.join(PLATES, name + '.jpg');
-    await paintScreen({ src: s.src, out, W: s.W, H: s.H, html: (s.html || '') + FIT, css: s.css, erase: s.erase, photos: s.photos, wait: 6000 });
+    await paintScreen({ src: s.src, out, W: s.W, H: s.H, html: PARISIENNE + (s.html || '') + FIT, css: s.css, photos: s.photos, wait: 7000 });
     console.log('painted', name);
   }
 }

@@ -10,7 +10,7 @@ window.INVITE = {
   "musicVolume": 0.4,
   "musicEndVolume": 0,
   "mainEvent": "dawat",
-  "endSection": "quran",
+  "endSection": "thanks",
   "icsName": "Shifa-Umair-Dawat-e-Ishq.ics",
   "events": {
     "rangeNoor": {

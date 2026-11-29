@@ -18,7 +18,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { paintScreen, text } from './lib/paint-screen.mjs';
-import { PLATES_DEF, SCENE_TEXT } from './shifa-umair-art.mjs';
 
 const REF = 'public/muslim-premium-red';
 const SRC = 'invites/src/shifa-umair-wedding';
@@ -55,8 +54,9 @@ const PAGES = [
     desc: 'With immense gratitude to Allah (SWT), Parvez & Nazima invite you and your family to the wedding of their daughter Shifa with Mohammad Umair: Rang-e-Noor 22 December, Qubool Hai 24 December and Dawat-e-Ishq 26 December 2026.',
     ogDesc: 'Rang-e-Noor 22 Dec · Qubool Hai 24 Dec · Dawat-e-Ishq 26 Dec 2026. Tap to open the invitation.',
     events: { rangeNoor: EV.rangeNoor, quboolHai: EV.quboolHai, dawat: EV.dawat },
-    mainEvent: 'dawat', endSection: 'quran', icsName: 'Shifa-Umair-Dawat-e-Ishq.ics',
-    sections: ['main:main', 'invite:messageFamily', 'scratch:scratch', 'functions:functions', 'countdown:countdown', 'thanks:thanksFamily', 'quran:quran'],
+    mainEvent: 'dawat', endSection: 'thanks', icsName: 'Shifa-Umair-Dawat-e-Ishq.ics',
+    /* the design's Qur'an verse page (Az-Zariyat 51:49) was removed at the client's request, 29 Nov 2026 */
+    sections: ['main:main', 'invite:messageFamily', 'scratch:scratch', 'functions:functions', 'countdown:countdown', 'thanks:thanksFamily'],
     fns: ['rangeNoor', 'quboolHai', 'dawat'],
     og: { eyebrow: 'WEDDING INVITATION', lines: ['RANG-E-NOOR · 22 DEC', 'QUBOOL HAI · 24 DEC', 'DAWAT-E-ISHQ · 26 DEC 2026'] },
   },
@@ -106,27 +106,21 @@ const P = {
   dawat: { W: 761, H: 1600, dark: true, alt: 'Dawat-e-Ishq. An evening of blessings, good food and togetherness.' },
   celebration: { W: 761, H: 1600, dark: true, alt: 'Wedding celebration. An evening of blessings, good food and togetherness.' },
 };
-const M_MAIN = { sway: [[0, 515, 115, 290, .35, 1.4, 5.2], [675, 395, 118, 270, .63, 1.2, 6.1], [650, 960, 140, 230, .51, 1.0, 5.6]], drift: [[590, 70, 185, 170, 'butterfly']], settle: [[150, 880, 500, 500, 1.04, .5, 1, 2.8, .2]], curtain: [[595, 0, 198, 340, 'r', 1.2, 2.6]], para: [[0, 0, 235, 270, -1.5], [0, 1080, 270, 340, 1.7], [612, 1140, 181, 290, 1.5]] };
-const M_MSG = { sway: [[300, 75, 140, 172, .49, 1.2, 5.6], [635, 755, 98, 260, .77, 1.0, 6.3]], drift: [[0, 855, 215, 245, 'bob']], curtain: [[590, 70, 143, 260, 'r', 1.18, 2.4]], para: [[0, 90, 198, 290, -1.3]] };
-const M_THANKS = { para: [[0, 330, 203, 140, 1.5], [556, 300, 177, 170, 1.5]] };
-const M_BANQUET = { sway: [[245, 0, 300, 262, .51, .8, 7], [688, 135, 73, 270, .64, 1.3, 5.2], [585, 325, 80, 160, .5, 1.6, 4.6], [92, 1025, 75, 150, .5, 1.4, 5.4], [598, 1012, 75, 160, .5, 1.4, 6]], curtain: [[0, 150, 150, 470, 'l', 1.25, 2.8], [602, 0, 159, 620, 'r', 1.25, 2.8]], settle: [[80, 640, 600, 280, 1.035, .5, 1, 2.8, .3], [0, 1230, 160, 370, 1.09, 0, 1, 2.6, .5]], textDelay: 500 };
+/* Only gentle, text-free motion is kept (client, 29 Nov 2026): lanterns and tassels sway, the painted butterfly and the
+   swan breathe. No curtain or prop entrances, no scroll parallax, no lettering entrances: no text ever moves.
+   Every region below is clear of lettering on its painting. */
+const M_MAIN = { sway: [[0, 515, 115, 290, .35, 1.4, 5.2], [675, 395, 118, 270, .63, 1.2, 6.1], [682, 960, 108, 230, .51, 1.0, 5.6]], drift: [[600, 70, 175, 165, 'butterfly']] };
+const M_MSG = { sway: [[300, 75, 140, 172, .49, 1.2, 5.6], [635, 755, 98, 260, .77, 1.0, 6.3]], drift: [[0, 870, 180, 230, 'bob']] };
+const M_BANQUET = { sway: [[245, 0, 300, 262, .51, .8, 7], [688, 135, 73, 270, .64, 1.3, 5.2]] };
 const MOTION = {
   main: M_MAIN, mainFriends: M_MAIN,
   messageFamily: M_MSG, messageFriends: M_MSG, messagePersonal: M_MSG,
-  thanksFamily: M_THANKS, thanksFriends: M_THANKS, thanksPersonal: M_THANKS,
-  scratch: { sway: [[0, 95, 165, 450, .37, 1.1, 6.4], [85, 478, 105, 245, .45, 1.6, 4.8]], para: [[0, 120, 330, 195, -1.3], [655, 1080, 245, 380, 1.7]], keep: [[685, 20, 180, 215]],
-    refText: [{ p: [335, 192, 240, 82, '#34090a', '#360a0b'] }, { p: [185, 320, 560, 275, '#33090a', '#360a0a'] }, { p: [290, 618, 330, 100, '#330a0a', '#2d0606'] }, { p: [255, 1115, 395, 60, '#320809', '#350a0b'] }] },
-  functions: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]], curtain: [[0, 90, 100, 190, 'l', 1.2, 2.2], [440, 90, 249, 210, 'r', 1.15, 2.4]], para: [[0, 1360, 340, 110, 1.6]],
-    refText: [{ p: [105, 222, 480, 210, '#e3c099', '#efd8bf'] }] },
-  countdown: { sway: [[245, 70, 150, 185, .49, 1.2, 5.8], [8, 210, 90, 118, .47, 1.8, 4.4]], curtain: [[0, 80, 245, 248, 'l', 1.15, 2.4], [400, 80, 228, 248, 'r', 1.15, 2.4]], para: [[0, 1370, 270, 150, 1.5], [395, 1370, 233, 150, 1.5]],
-    refText: [{ p: [50, 330, 535, 100, '#280101', '#270001'] }, { p: [90, 742, 450, 122, '#230001', '#280102'] }] },
-  quran: { drift: [[480, 120, 260, 230, 'butterfly'], [190, 140, 180, 210, 'twinkle']], curtain: [[0, 110, 230, 310, 'l', 1.15, 2.4]], para: [[0, 915, 530, 485, 1.7], [685, 120, 310, 210, -1.3]],
-    refText: [{ p: [290, 420, 480, 200, '#2b0404', '#230403'] }, { p: [300, 678, 450, 185, '#220304', '#1d0404'] }, { p: [355, 866, 340, 44, '#1c0403', '#1d0404'] }] },
-  rangeNoor: { sway: [[210, 0, 270, 170, .5, 1.6, 4.2], [125, 140, 75, 195, .5, 2.2, 3.6], [605, 135, 75, 340, .5, 1.8, 4.4], [55, 500, 54, 410, .5, 1.4, 5]], drift: [[250, 175, 225, 162, 'dhol'], [0, 250, 105, 430, 'breathe']], settle: [[0, 1140, 275, 310, 1.06, 0, 1, 2.2, .3]] },
-  quboolHai: { sway: [[265, 0, 230, 262, .5, .8, 7], [70, 212, 105, 190, .5, 1.5, 5], [635, 288, 105, 180, .5, 1.4, 5.6], [35, 588, 100, 135, .5, 1.2, 6]], curtain: [[0, 0, 198, 790, 'l', 1.32, 3.2], [563, 0, 198, 790, 'r', 1.32, 3.2]], settle: [[100, 960, 560, 300, 1.035, .5, 1, 3, .4]], textDelay: 900,
-    refText: [{ p: [300, 290, 165, 98, '#3b0704', '#340205'] }, { p: [210, 546, 340, 74, '#2d0104', '#2d0103'] }] },
-  dawat: { ...M_BANQUET, refText: [{ p: [190, 537, 395, 70, '#171419', '#19151a'] }] },
-  celebration: { ...M_BANQUET, refText: [{ p: [190, 537, 395, 70, '#171419', '#19151a'] }] },
+  scratch: { sway: [[0, 95, 165, 450, .37, 1.1, 6.4], [85, 478, 105, 245, .45, 1.6, 4.8]] },
+  functions: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
+  countdown: { sway: [[245, 70, 150, 185, .49, 1.2, 5.8], [8, 210, 90, 118, .47, 1.8, 4.4]] },
+  rangeNoor: { sway: [[210, 0, 270, 170, .5, 1.6, 4.2], [125, 140, 75, 185, .5, 2.2, 3.6], [605, 135, 75, 180, .5, 1.8, 4.4], [55, 500, 54, 410, .5, 1.4, 5]], drift: [[0, 250, 105, 430, 'breathe']] },
+  quboolHai: { sway: [[265, 0, 230, 262, .5, .8, 7], [70, 212, 105, 190, .5, 1.5, 5], [635, 288, 105, 180, .5, 1.4, 5.6], [35, 588, 100, 135, .5, 1.2, 6]] },
+  dawat: M_BANQUET, celebration: M_BANQUET,
 };
 
 /* ── live overlays (source pixels of each painting) ── */
@@ -136,8 +130,8 @@ const ov = (x, y, w, h, extra = '') => `style="--x:${x};--y:${y};--w:${w};--h:${
 const buttons = (id, rise, m, c) =>
   `<a class="ov maps${rise}" data-maps="${id}" ${ov(...m, ';--mf:27')} target="_blank" rel="noopener"><i></i>${PIN}<span>View on Google Maps</span></a>\n` +
   `<a class="ov maps maps--cal${rise}" data-gcal="${id}" ${ov(...c, ';--mf:27')} target="_blank" rel="noopener"><i></i>${CAL}<span>Add to Calendar</span></a>`;
-function overlays(plate, id, inFn) {
-  const r = inFn ? ' rise' : '';
+function overlays(plate, id) {
+  const r = '';                                      // no entrance on any text
   if (plate === 'rangeNoor') return [
     `<div class="ov info info--ink" data-ev="${id}" ${ov(140, 486, 430, 312, ';--gap:12;--fd:37;--ft:34;--fv:36')}><span class="${r}" data-date></span><span class="${r}" data-times></span><span class="${r}" data-venue></span><span class="${r}" data-dress></span></div>`,
     buttons(id, r, [160, 816, 390, 80], [160, 910, 390, 80])].join('\n');
@@ -158,7 +152,7 @@ function sectionHtml(id, plate, page) {
   const open = (petals, sparks) => `  <section id="${id}" class="sec ${cls}" style="--W:${p.W};--H:${p.H}" data-petals="${petals}" data-sparkles="${sparks}">\n    <div class="art">\n      <img src="${img}" width="${p.W}" height="${p.H}" alt="${p.alt}" ${id === 'main' ? 'decoding="async" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   const close = '    </div>\n  </section>';
   switch (id) {
-    case 'main': return `${open(5, 10)}
+    case 'main': return `${open(0, 0)}
       <i class="glow" style="--gx:5%;--gy:39%;--gs:36"></i>
       <i class="glow" style="--gx:94%;--gy:30%;--gs:36"></i>
       <i class="glow" style="--gx:90%;--gy:67%;--gs:30"></i>
@@ -210,7 +204,7 @@ ${close}`;
       <i class="glow" style="--gx:52%;--gy:8%;--gs:56"></i>
       <i class="glow" style="--gx:96%;--gy:14%;--gs:26"></i>
       <i class="glow glow--flame" style="--gx:6%;--gy:90%;--gs:24"></i>
-${overlays(plate, page.mainEvent, false).replace(/^/gm, '      ')}
+${overlays(plate, page.mainEvent).replace(/^/gm, '      ')}
 ${close}`;
   }
   throw new Error('section ' + id);
@@ -222,24 +216,9 @@ function fnHtml(f, page) {
   return `      <article class="fn__page ${dark}" data-fn="${f}" data-scene="${f}" ${fx} style="--W:${p.W};--H:${p.H}">
         <div class="art">
           <img data-src="assets/screens/${f}.jpg" width="${p.W}" height="${p.H}" alt="${p.alt}" decoding="async">
-${overlays(f, f, true).replace(/^/gm, '          ')}
+${overlays(f, f).replace(/^/gm, '          ')}
         </div>
       </article>`;
-}
-
-/* the colours each rising line hides behind, read from the finished painting */
-async function sceneColours(file, boxes) {
-  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const W = info.width, H = info.height;
-  const avg = (y, x0, x1) => {
-    y = Math.max(0, Math.min(H - 1, y)); let r = 0, g = 0, b = 0, n = 0;
-    for (let x = Math.max(0, x0); x < Math.min(W, x1); x += 2) { const i = (y * W + x) * 3; r += data[i]; g += data[i + 1]; b += data[i + 2]; n++; }
-    const h = (v) => Math.round(v / n).toString(16).padStart(2, '0'); return '#' + h(r) + h(g) + h(b);
-  };
-  return boxes.map(([x, y, w, h, kind]) => {
-    const p = [x, y, w, h, avg(y - 2, x, x + w), avg(y + h + 1, x, x + w)];
-    return kind ? { p, cuts: [[x, y, w, h, 0, kind]] } : { p };
-  });
 }
 
 /* calendar files (Apple / Outlook): Asia/Kolkata, the supplied start, the default length */
@@ -286,9 +265,10 @@ async function og(page, out) {
     css: `.edge{position:absolute;inset:18px;border:1.5px solid rgba(214,176,108,.6);border-radius:6px}.edge2{position:absolute;inset:26px;border:1px solid rgba(214,176,108,.3);border-radius:4px}`,
     html: ['<div class="edge"></div><div class="edge2"></div>',
       text(60, 70, 640, 40, page.og.eyebrow, caps(22, '#e3c697', .3)),
-      text(40, 124, 680, 130, 'Shifa', `font:400 112px/1 'Great Vibes',cursive;${GOLD}padding:20px 0 10px`),
+      '<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=block" rel="stylesheet">',
+      text(40, 124, 680, 130, 'Shifa', `font:400 104px/1.1 Parisienne,cursive;${GOLD}padding:16px 0 10px`),
       text(40, 238, 680, 56, '&amp;', "font:italic 500 46px/1 'Cormorant Garamond',serif;color:#e0bf86;"),
-      text(40, 290, 680, 120, 'Mohammad Umair', `font:400 92px/1 'Great Vibes',cursive;${GOLD}padding:18px 0 10px`),
+      text(40, 290, 680, 120, 'Mohammad Umair', `font:400 76px/1.1 Parisienne,cursive;${GOLD}padding:16px 0 10px`),
       text(200, 432, 360, 4, '', 'border-top:1px solid rgba(225,190,130,.6)'),
       ...page.og.lines.map((l, i) => text(150, 452 + i * 40, 460, 38, l, caps(page.og.lines.length > 2 ? 21 : 25, '#f0d9ae', .12) + 'white-space:nowrap')),
     ].join('\n') + `<script>window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.t').forEach(function(el){var fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth&&fs>8&&n++<100){fs-=1;el.style.fontSize=fs+'px';}});},300);});</script>`,
@@ -325,22 +305,14 @@ window.INVITE = ${JSON.stringify({ couple: PAIR, url: URL_, timeZone: 'Asia/Kolk
   /* calendar files */
   for (const [id, e] of Object.entries(page.events)) { fs.mkdirSync(path.join(DIR, 'assets/cal'), { recursive: true }); fs.writeFileSync(path.join(DIR, 'assets/cal', id + '.ics'), ics(id, e, URL_)); }
 
-  /* scenes.js: the design's motion layers + this invitation's own lettering, per section id / function page */
+  /* scenes.js: the design's gentle motion layers only (never a lettering entrance), per section id / function page */
   const scenes = {};
-  for (const s of page.sections.concat(page.fns.map((f) => f + ':' + f))) {
-    const [id, pl] = s.split(':');
-    const m = { ...(MOTION[pl] || {}) };
-    let textList = m.refText || [];
-    delete m.refText;
-    if (!P[pl].ref) {
-      if (!SCENE_TEXT[pl]) await PLATES_DEF[pl]();
-      textList = textList.concat(await sceneColours(path.join(PLATES, pl + '.jpg'), SCENE_TEXT[pl] || []));
-    }
-    scenes[id] = { text: textList, ...m };
+  for (const sct of page.sections.concat(page.fns.map((fn) => fn + ':' + fn))) {
+    const [id, pl] = sct.split(':');
+    scenes[id] = { ...(MOTION[pl] || {}) };
   }
   fs.writeFileSync(path.join(DIR, 'js/scenes.js'), `/* Layer map for every painting of this invitation, in SOURCE pixels of that painting (written by tools/shifa-umair-pages.mjs).
-   text: { p:[x,y,w,h,top,bottom], cuts?:[[x,y,w,h,delayMs,kind]] } · sway: [x,y,w,h,pivotX,deg,s] · drift: [x,y,w,h,kind]
-   settle: [x,y,w,h,fromScale,ox,oy,s,delay] · curtain: [x,y,w,h,'l'|'r',fromScaleX,s] · para: [x,y,w,h,depth] · keep: [x,y,w,h] */
+   sway: [x,y,w,h,pivotX,deg,s] · drift: [x,y,w,h,kind]. No lettering entrances, curtains, props or parallax (client, 29 Nov 2026). */
 window.SCENES = ${JSON.stringify(scenes, null, 0).replace(/\},"/g, '},\n  "')};
 `);
 
@@ -349,7 +321,7 @@ window.SCENES = ${JSON.stringify(scenes, null, 0).replace(/\},"/g, '},\n  "')};
 
   /* index.html */
   const h = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const IMG = URL_ + 'assets/og.jpg?v=1';
+  const IMG = URL_ + 'assets/og.jpg?v=2';
   const sections = page.sections.map((s) => { const [id, pl] = s.split(':'); return sectionHtml(id, pl, page); }).join('\n\n');
   const fnBlock = page.fns.length ? `
 <!-- FUNCTION DETAIL (in-place overlay, the invitation stays alive underneath) -->
