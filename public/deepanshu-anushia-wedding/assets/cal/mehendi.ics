@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Deepanshu & Anushia Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Deepanshu & Anushia · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:deepanshu-anushia-wedding-mehendi@invitivals.com
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=Asia/Kolkata:20270213T120000
+SUMMARY:Mehendi — Deepanshu & Anushia
+LOCATION:Brahamaputra Jungle Resort\, Guwahati\, Assam\, India
+DESCRIPTION:Saturday\, 13 February 2027 · 12:00 PM (Noon)\nThe wedding c
+ elebrations of Deepanshu & Anushia\nDress code: Green\nVenue: Brahamaput
+ ra Jungle Resort\, Guwahati\, Assam\, India\nMap: https://maps.app.goo.g
+ l/q4nBHz42TRfcHokXA?g_st=iw\n\nhttps://invitivals.com/deepanshu-anushia-
+ wedding/
+URL:https://invitivals.com/deepanshu-anushia-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mehendi — Deepanshu & Anushia
+END:VALARM
+END:VEVENT
+END:VCALENDAR

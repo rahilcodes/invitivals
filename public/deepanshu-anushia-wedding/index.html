@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- written by tools/deepanshu-anushia-wedding.mjs — edit the tool, not this file -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Deepanshu &amp; Anushia | Wedding Invitation</title>
+<meta name="description" content="The wedding of Deepanshu Sangwan &amp; Anushia Sharma · 13 – 14 February 2027 · Haldi, Mehendi, Sangeet, the Pheras &amp; Shaadi and the Reception · Brahamaputra Jungle Resort, Guwahati.">
+<meta name="author" content="Invitivals">
+<meta name="theme-color" content="#eacfb3">
+<link rel="canonical" href="https://invitivals.com/deepanshu-anushia-wedding/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitivals">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://invitivals.com/deepanshu-anushia-wedding/">
+<meta property="og:title" content="Deepanshu &amp; Anushia | Wedding Invitation">
+<meta property="og:description" content="The wedding of Deepanshu Sangwan &amp; Anushia Sharma · 13 – 14 February 2027 · Haldi, Mehendi, Sangeet, the Pheras &amp; Shaadi and the Reception · Brahamaputra Jungle Resort, Guwahati.">
+<meta property="og:image" content="https://invitivals.com/deepanshu-anushia-wedding/assets/cover-deepanshu-anushia.jpg?v=1">
+<meta property="og:image:secure_url" content="https://invitivals.com/deepanshu-anushia-wedding/assets/cover-deepanshu-anushia.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deepanshu &amp; Anushia · Wedding Invitation · 13 – 14 February 2027 · Guwahati">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deepanshu &amp; Anushia | Wedding Invitation">
+<meta name="twitter:description" content="The wedding of Deepanshu Sangwan &amp; Anushia Sharma · 13 – 14 February 2027 · Haldi, Mehendi, Sangeet, the Pheras &amp; Shaadi and the Reception · Brahamaputra Jungle Resort, Guwahati.">
+<meta name="twitter:image" content="https://invitivals.com/deepanshu-anushia-wedding/assets/cover-deepanshu-anushia.jpg?v=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/bg/opening-da.webp" fetchpriority="high">
+<link rel="modulepreload" href="js/app.js?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/invite.css?v=1">
+</head>
+<body class="is-closed">
+
+<!-- opening: the sealed envelope with the couple's gold DA monogram on its wax seal; one tap plays the film, which fades into the cover -->
+<div class="opening" id="opening">
+  <img class="opening__art" src="assets/bg/opening-da.webp" alt="A sealed cream envelope with the couple's gold D A monogram on its wax seal" width="941" height="1672" decoding="async" fetchpriority="high">
+  <video class="opening__film" id="film" playsinline webkit-playsinline muted preload="auto" src="assets/media/opening-da-v2.mp4" aria-hidden="true"></video>
+  <button class="tap" id="tap" type="button"><span class="tap__ring" aria-hidden="true"></span><span>Tap to Open</span></button>
+</div>
+
+<audio id="music" loop preload="none"></audio>
+<button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Pause music" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="mute__note" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V6l10-2v11.5a2.5 2.5 0 1 1-2-2.45V7.4l-6 1.2z"/><path class="mute__bar" d="M4 4l16 16"/></svg>
+</button>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage" aria-label="Wedding invitation: Deepanshu and Anushia">
+
+  <!-- 1 · the cover: Ganesha, the shloka, the couple's DA monogram, the couple (the groom first) -->
+  <section class="page page--1" id="p1">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="">
+      <div class="flow" style="--top:13.5;--side:13;--bottom:2">
+        <img class="orn drop" style="width:calc(var(--cq) * 11);margin-top:0;--d:.2s" src="assets/el/ganesha.webp" alt="Ganesha">
+        <img class="orn rise" style="width:calc(var(--cq) * 22);margin:calc(var(--cq) * 1.6) auto calc(var(--cq) * 1.6);--d:.4s" src="assets/el/garland.webp" alt="">
+        <p class="shloka shloka--2 rise" lang="sa" style="--d:.55s"><span>शिवशक्त्यात्मरूपाय दम्पत्योः प्रीतये सदा।</span><span>दाम्पत्यं सफलं भूयात् मङ्गलम् च दिने दिने॥</span></p>
+        <img class="mono pop" style="--w:26;--d:.7s" src="assets/el/da-logo.webp" alt="The couple's monogram: the letters D and A in gold, in a ring of laurel with a lotus" width="900" height="900" decoding="async">
+        <p class="caps caps--sm gap-s rise" style="--d:.85s">The Wedding of</p>
+        <h1 class="couple-names">
+          <span class="script script--xl rise" style="--d:1s">Deepanshu</span>
+          <span class="amp rise" style="--d:1.15s" aria-label="and"><span class="amp__line" aria-hidden="true"></span><span class="amp__and" aria-hidden="true">&amp;</span><span class="amp__line" aria-hidden="true"></span></span>
+          <span class="script script--xl rise" style="--d:1.3s">Anushia</span>
+        </h1>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:1.45s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <p class="datebar rise" style="--d:1.6s">13 – 14 February 2027<small>Guwahati, Assam</small></p>
+        <button class="cue rise" id="cue" type="button" style="--d:1.9s" aria-label="Scroll down to the rest of the invitation">Scroll to explore<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M4 3l7 6 7-6"/><path d="M4 10l7 6 7-6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Save the Date: the design's gold-foil scratch card; underneath, the dates -->
+  <section class="page" id="p-save">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:33;--side:14">
+        <h2 class="script script--lg rise">Save the Date</h2>
+        <div class="scard rise" id="scard" style="--d:.3s">
+          <div class="scard__face" id="scardFace">
+            <p class="scard__kicker">Our Wedding</p>
+            <p class="scard__day">Saturday &amp; Sunday</p>
+            <p class="scard__num">13<span>–</span>14</p>
+            <p class="scard__month">February <span>2027</span></p>
+            <img class="scard__orn" src="assets/el/garland.webp" alt="" loading="lazy">
+            <p class="scard__place">Guwahati</p>
+          </div>
+          <canvas class="scard__foil" id="foil" role="button" tabindex="0" aria-label="Scratch card: rub it with your finger or the mouse to reveal our wedding dates. Press Enter to reveal." aria-describedby="scardNote"></canvas>
+          <span class="scard__hint" id="scardHint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.2V5.5a1.5 1.5 0 0 1 3 0v4.7l.1-1.2a1.5 1.5 0 0 1 3 .1v1.3a1.5 1.5 0 0 1 3 .2V12a1.5 1.5 0 0 1 2.9.3v3.4c0 3.5-2.6 6.3-6.2 6.3h-1.3c-2 0-3.4-.8-4.7-2.4L5.7 15.6a1.6 1.6 0 0 1 2.3-2.2z"/></svg></span>
+          <p class="sr-only" id="scardNote" aria-live="polite">Scratch the card to reveal the dates.</p>
+        </div>
+        <button class="maps cal-btn rise" type="button" data-sheet="sheet-all" style="--d:.4s" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg><span>Add to Calendar</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- the families: the groom's first, then the bride's, exactly as the family gave the names -->
+  <section class="page" id="p-fam">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:12">
+        <h2 class="script script--lg rise">Our Families</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <div class="fam rise" style="--d:.25s">
+          <p class="fam__l">The Groom</p>
+          <h3 class="fam__n">Deepanshu Sangwan</h3>
+          <p class="fam__k">Son of</p>
+          <p class="fam__p"><span>Dalbir Singh</span><span>&amp; Rajbala</span></p>
+        </div>
+        <p class="fam-weds rise" style="--d:.1s">WEDS</p>
+        <div class="fam rise" style="--d:.1s">
+          <p class="fam__l">The Bride</p>
+          <h3 class="fam__n">Anushia Sharma</h3>
+          <p class="fam__k">Daughter of</p>
+          <p class="fam__p"><span>BN Sharma</span><span>&amp; Devika Baral</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saturday, 13 February 2027: Haldi, Mehendi, Sangeet — all at Brahamaputra Jungle Resort -->
+  <section class="page" id="p-d13">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:31;--side:14">
+        <h2 class="script script--lg rise">Pre-Wedding<br>Celebrations</h2>
+        <p class="datebar gap-m rise" style="--d:.15s">Saturday<small>13 February 2027</small></p>
+        <ol class="tl">
+          <li class="rise" id="ev-haldi" style="--d:0.15s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 26h32c0 8-7 14-16 14S8 34 8 26z"/><path d="M13 26c1-5 5-8 11-8s10 3 11 8"/><path d="M30 18l9-10"/><circle cx="18" cy="23" r=".8"/><circle cx="25" cy="21" r=".8"/><circle cx="29" cy="24" r=".8"/><path d="M18 40l-2 4h16l-2-4"/></svg></span>
+            <div><h3 class="ev__name">Haldi</h3>
+              <p class="ev__time">9:00 AM</p>
+              <p class="ev__dress"><span>Dress code</span><br>Yellow or White</p>
+              <a class="ev__cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T090000%2F20270213T090000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+9%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Yellow+or+White%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="haldi" aria-label="Add Haldi to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></div></li>
+          <li class="rise" id="ev-mehendi" style="--d:0.27s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 42V24c0-2 3-2 3 0v-11c0-2 3-2 3 0v10-13c0-2 3-2 3 0v13-10c0-2 3-2 3 0v13-5c0-2 3-2 3 0v13c0 6-4 10-9 10s-9-3-9-6z"/><circle cx="25" cy="31" r="3"/><path d="M25 25v3M25 34v3M19 31h3M28 31h3"/></svg></span>
+            <div><h3 class="ev__name">Mehendi</h3>
+              <p class="ev__time">12:00 PM <small>(Noon)</small></p>
+              <p class="ev__dress"><span>Dress code</span><br>Green</p>
+              <a class="ev__cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mehendi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T120000%2F20270213T120000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+12%3A00+PM+%28Noon%29%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Green%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="mehendi" aria-label="Add Mehendi to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></div></li>
+          <li class="rise" id="ev-sangeet" style="--d:0.39s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 30c-2 0-3 2-3 5s1 5 3 5M37 30c2 0 3 2 3 5s-1 5-3 5"/><path d="M11 30c5-2 21-2 26 0M11 40c5 2 21 2 26 0"/><path d="M11 30v10M37 30v10M19 29.500v11.500M29 29.500v11.500"/><path d="M19 22V8l12-3v14"/><ellipse cx="16.500" cy="22" rx="2.800" ry="2.200"/><ellipse cx="28.500" cy="19" rx="2.800" ry="2.200"/></svg></span>
+            <div><h3 class="ev__name">Sangeet</h3>
+              <p class="ev__time">6:00 PM</p>
+              <p class="ev__dress"><span>Dress code</span><br>Western or Indo-Western</p>
+              <a class="ev__cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sangeet+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T180000%2F20270213T180000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+6%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Western+or+Indo-Western%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="sangeet" aria-label="Add Sangeet to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></div></li>
+        </ol>
+        <p class="venue-chip rise" style="--d:.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Brahamaputra Jungle Resort</p>
+        <div class="day-btns"><a class="maps rise" data-maps="venue" target="_blank" rel="noopener" style="--d:.35s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Google Maps</span></a><button class="maps cal-btn rise" type="button" data-sheet="sheet-d13" style="--d:.4s" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg><span>Add to Calendar</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sunday, 14 February 2027: Wedding, Reception — all at Brahamaputra Jungle Resort -->
+  <section class="page" id="p-d14">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:2.5%;top:calc(var(--cq) * 101.3);width:5%;--d:.9s" src="assets/el/bell2.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:3%;top:calc(var(--cq) * 104.8);width:5%;--d:1s" src="assets/el/bell2.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:14">
+        <h2 class="script script--md rise">The Wedding Day</h2>
+        <p class="datebar gap-m rise" style="--d:.15s">Sunday<small>14 February 2027</small></p>
+        <ol class="tl">
+          <li class="rise" id="ev-wedding" style="--d:0.15s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40h32M11 40v-6h26v6"/><path d="M14 34v-4h20v4"/><path d="M24 29c-6-3-6-9-1-14 0 4 2 5 3 6 1-3 0-6-1-9 5 3 9 9 4 17"/><path d="M18 29c-2-2-2-5 0-7M30 29c2-2 2-5 0-7"/></svg></span>
+            <div><h3 class="ev__name">Wedding<small>Pheras &amp; Shaadi</small></h3>
+              <p class="ev__time">11:00 AM</p>
+              <p class="ev__dress"><span>Dress code</span><br>Pastel</p>
+              <a class="ev__cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+%E2%80%94+Pheras+%26+Shaadi&amp;dates=20270214T110000%2F20270214T110000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+11%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Pastel%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="wedding" aria-label="Add Wedding — Pheras &amp; Shaadi to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></div></li>
+          <li class="rise" id="ev-reception" style="--d:0.27s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="19" cy="29" r="9"/><circle cx="29" cy="29" r="9"/><path d="M25 16l4-5 4 5-4 4z"/><path d="M25 16h8"/></svg></span>
+            <div><h3 class="ev__name">Reception</h3>
+              <p class="ev__time">3:00 PM</p>
+              <a class="ev__cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270214T150000%2F20270214T150000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+3%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="reception" aria-label="Add Reception to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></div></li>
+        </ol>
+        <p class="venue-chip rise" style="--d:.3s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Brahamaputra Jungle Resort</p>
+        <div class="day-btns"><a class="maps rise" data-maps="venue" target="_blank" rel="noopener" style="--d:.35s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Google Maps</span></a><button class="maps cal-btn rise" type="button" data-sheet="sheet-d14" style="--d:.4s" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg><span>Add to Calendar</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the venue: the name, the place and the family's map link (no photograph was supplied) -->
+  <section class="page" id="p-venue">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:30;--side:13">
+        <h2 class="script script--lg rise">Wedding Venue</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.1s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <span class="medal medal--lg pop" style="--d:.15s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <p class="venue venue--caps gap-m rise" style="--d:.2s">Brahamaputra Jungle Resort</p>
+        <p class="addr rise" style="--d:.3s">Guwahati, Assam, India</p>
+        <p class="venue-for rise" style="--d:.25s">for all five celebrations</p>
+        <a class="maps rise maps--wide" data-maps="venue" target="_blank" rel="noopener" style="--d:.35s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>View on Google Maps</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- the countdown (2027-02-14T11:00:00+05:30), worked out live -->
+  <section class="page" id="p-countdown">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:26;--side:14">
+        <p class="caps caps--sm rise">Counting down to</p>
+        <h2 class="script script--lg gap-s rise" style="--d:.1s">Our Big Day</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.2s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <div class="cd rise" id="countdown" data-target="2027-02-14T11:00:00+05:30" style="--d:.3s" role="timer" aria-live="off">
+          <div class="cd__u"><b data-cd="d">--</b><span>Days</span></div>
+          <div class="cd__u"><b data-cd="h">--</b><span>Hours</span></div>
+          <div class="cd__u"><b data-cd="m">--</b><span>Minutes</span></div>
+          <div class="cd__u"><b data-cd="s">--</b><span>Seconds</span></div>
+        </div>
+        <p class="script script--md cd__done" id="cdDone" hidden>The Big Day Is Here!</p>
+        <p class="datebar gap-m rise" style="--d:.4s">Pheras &amp; Shaadi · 11:00 AM<small>Sunday, 14 February 2027</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the last page: With Love; "Thank You" in the painted arch -->
+  <section class="page page--end" id="p-end">
+    <div class="art" style="--h:150">
+      <img class="bg" src="assets/bg/p6.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <img class="el glide" style="left:6%;top:12%;width:15%;--d:.4s" src="assets/el/bird.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:6;--side:20;--bottom:0">
+        <h2 class="script script--xl rise">With Love</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);margin:calc(var(--cq) * 1.2) auto calc(var(--cq) * 2);--d:.2s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <p class="message rise" style="--d:.3s">Your gracious presence and blessings will make this joyous occasion truly memorable.</p>
+      </div>
+      <div class="arch-words"><p class="thanks rise" style="--d:.3s">Thank You</p><img class="orn rise" style="width:calc(var(--cq) * 13);margin:calc(var(--cq) * .6) auto 0;--d:.45s" src="assets/el/garland.webp" alt="" loading="lazy"></div>
+      <p class="credit">Created by <a href="https://invitivals.com/?utm_source=invitation&amp;utm_medium=footer&amp;utm_campaign=deepanshu-anushia-wedding" target="_blank" rel="noopener">Invitivals</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet-all" hidden>
+  <div class="sheet__veil" data-close></div>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-all-t">
+    <p class="sheet__kicker">13 – 14 February 2027 · Guwahati</p>
+    <h2 class="sheet__title" id="sheet-all-t">Add to Calendar</h2>
+    <a class="sheet__btn sheet__btn--primary" href="assets/cal/all.ics" download="deepanshu-anushia-all.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>All 5 events · Apple / Outlook (.ics)</a>
+    <p class="sheet__day">Saturday, 13 February 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Haldi<small>9:00 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T090000%2F20270213T090000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+9%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Yellow+or+White%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="haldi" aria-label="Haldi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/haldi.ics" download="haldi.ics" data-ics="haldi" aria-label="Haldi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Mehendi<small>12:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mehendi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T120000%2F20270213T120000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+12%3A00+PM+%28Noon%29%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Green%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="mehendi" aria-label="Mehendi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/mehendi.ics" download="mehendi.ics" data-ics="mehendi" aria-label="Mehendi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Sangeet<small>6:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sangeet+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T180000%2F20270213T180000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+6%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Western+or+Indo-Western%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="sangeet" aria-label="Sangeet: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/sangeet.ics" download="sangeet.ics" data-ics="sangeet" aria-label="Sangeet: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__day">Sunday, 14 February 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Wedding — Pheras &amp; Shaadi<small>11:00 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+%E2%80%94+Pheras+%26+Shaadi&amp;dates=20270214T110000%2F20270214T110000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+11%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Pastel%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="wedding" aria-label="Wedding — Pheras &amp; Shaadi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/wedding.ics" download="wedding.ics" data-ics="wedding" aria-label="Wedding — Pheras &amp; Shaadi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Reception<small>3:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270214T150000%2F20270214T150000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+3%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="reception" aria-label="Reception: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/reception.ics" download="reception.ics" data-ics="reception" aria-label="Reception: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__hint">Each event is added on its own, at its start time (India time).</p>
+    <button class="sheet__close" type="button" data-close>Close</button>
+  </div>
+</div>
+<div class="sheet" id="sheet-d13" hidden>
+  <div class="sheet__veil" data-close></div>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-d13-t">
+    <p class="sheet__kicker">Saturday · 13 February 2027</p>
+    <h2 class="sheet__title" id="sheet-d13-t">Add to Calendar</h2>
+    <a class="sheet__btn sheet__btn--primary" href="assets/cal/all-d13.ics" download="deepanshu-anushia-all-d13.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>All 3 events · Apple / Outlook (.ics)</a>
+      <div class="sheet__row"><p class="sheet__ev">Haldi<small>9:00 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T090000%2F20270213T090000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+9%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Yellow+or+White%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="haldi" aria-label="Haldi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/haldi.ics" download="haldi.ics" data-ics="haldi" aria-label="Haldi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Mehendi<small>12:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mehendi+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T120000%2F20270213T120000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+12%3A00+PM+%28Noon%29%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Green%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="mehendi" aria-label="Mehendi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/mehendi.ics" download="mehendi.ics" data-ics="mehendi" aria-label="Mehendi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Sangeet<small>6:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sangeet+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270213T180000%2F20270213T180000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Saturday%2C+13+February+2027+%C2%B7+6%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Western+or+Indo-Western%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="sangeet" aria-label="Sangeet: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/sangeet.ics" download="sangeet.ics" data-ics="sangeet" aria-label="Sangeet: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__hint">Each event is added on its own, at its start time (India time).</p>
+    <button class="sheet__close" type="button" data-close>Close</button>
+  </div>
+</div>
+<div class="sheet" id="sheet-d14" hidden>
+  <div class="sheet__veil" data-close></div>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-d14-t">
+    <p class="sheet__kicker">Sunday · 14 February 2027</p>
+    <h2 class="sheet__title" id="sheet-d14-t">Add to Calendar</h2>
+    <a class="sheet__btn sheet__btn--primary" href="assets/cal/all-d14.ics" download="deepanshu-anushia-all-d14.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>All 2 events · Apple / Outlook (.ics)</a>
+      <div class="sheet__row"><p class="sheet__ev">Wedding — Pheras &amp; Shaadi<small>11:00 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding+%E2%80%94+Pheras+%26+Shaadi&amp;dates=20270214T110000%2F20270214T110000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+11%3A00+AM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0ADress+code%3A+Pastel%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="wedding" aria-label="Wedding — Pheras &amp; Shaadi: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/wedding.ics" download="wedding.ics" data-ics="wedding" aria-label="Wedding — Pheras &amp; Shaadi: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Reception<small>3:00 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception+%E2%80%94+Deepanshu+%26+Anushia&amp;dates=20270214T150000%2F20270214T150000&amp;ctz=Asia%2FKolkata&amp;location=Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India&amp;details=Sunday%2C+14+February+2027+%C2%B7+3%3A00+PM%0AThe+wedding+celebrations+of+Deepanshu+%26+Anushia%0AVenue%3A+Brahamaputra+Jungle+Resort%2C+Guwahati%2C+Assam%2C+India%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2Fq4nBHz42TRfcHokXA%3Fg_st%3Diw%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fdeepanshu-anushia-wedding%2F" target="_blank" rel="noopener" data-gcal="reception" aria-label="Reception: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/reception.ics" download="reception.ics" data-ics="reception" aria-label="Reception: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__hint">Each event is added on its own, at its start time (India time).</p>
+    <button class="sheet__close" type="button" data-close>Close</button>
+  </div>
+</div>
+<noscript><p style="padding:40px 24px;text-align:center;font-family:Georgia,serif;color:#5a3a30">Please enable JavaScript to open this invitation.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
