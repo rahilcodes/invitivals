@@ -1,14 +1,14 @@
-/* Calendar files, link-preview picture and sharing tags of public/tejal-jasneet-wedding-without-sagan
+/* Calendar files, link-preview picture and sharing tags of public/tejal-jasneet-wedding-reception
    (the client's second link: the same invitation WITHOUT the Sagan Ceremony, 30 Nov; never edit tejal-jasneet-wedding for it).
 
-     node tools/sikh-finish.mjs public/tejal-jasneet-wedding-without-sagan   (first: meta tags and cache stamps)
+     node tools/sikh-finish.mjs public/tejal-jasneet-wedding-reception   (first: meta tags and cache stamps)
      then delete assets/cal/all-with-mehndi.ics and assets/cal/lunch.ics, which sikh-finish writes
-     node tools/tejal-jasneet-wedding-without-sagan.mjs                      (then this)
+     node tools/tejal-jasneet-wedding-reception.mjs                      (then this)
 
    tools/sikh-finish.mjs writes calendar files that end three hours after they start. Only start times were supplied,
    so this tool writes every calendar file again WITHOUT an end:
      assets/cal/<event>.ics                       one event each
-     assets/cal/tejal-jasneet-wedding-without-sagan.ics    both timed events ("Add All to Calendar"); all.ics, which the
+     assets/cal/tejal-jasneet-wedding-reception.ics    both timed events ("Add All to Calendar"); all.ics, which the
                                                   finishing tool leaves behind, is made the same file
    Titles: "Anand Karaj – Jasneet Singh Kakkar & Tejal Sareen" and so on; places are the venue and address as
    supplied (config.js `cal`). The lunch (no time supplied, `noCal`) gets no calendar entry. Times are in Asia/Kolkata (TZID with its VTIMEZONE); lines folded at 75 octets.
@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SLUG = 'tejal-jasneet-wedding-without-sagan';
+const SLUG = 'tejal-jasneet-wedding-reception';
 const DIR = path.join(ROOT, 'public', SLUG);
 const { weddingConfig: cfg } = await import(pathToFileURL(path.join(DIR, 'config.js')).href + '?t=' + Date.now());
 const URL_ = `https://invitivals.com/${SLUG}/`;
@@ -39,7 +39,7 @@ const vevent = (ev) => {
   const where = ev.cal ? [ev.cal] : [ev.venue, ev.venueLocal, ev.address].filter(Boolean);
   const desc = [`${NAMES_TXT} · Wedding`, [ev.venue, ev.address].filter(Boolean).join(', '), ev.allDay ? 'Time to be announced.' : '', ev.maps ? `Map: ${ev.maps}` : '', URL_].filter(Boolean).join('\n');
   return [
-    'BEGIN:VEVENT', `UID:${wall(ev.date)}-${ev.id}@tejal-jasneet-without-sagan.invitivals.com`, 'DTSTAMP:20261129T000000Z',
+    'BEGIN:VEVENT', `UID:${wall(ev.date)}-${ev.id}@tejal-jasneet-reception.invitivals.com`, 'DTSTAMP:20261129T000000Z',
     ...(ev.allDay
       ? [`DTSTART;VALUE=DATE:${wall(ev.date).slice(0, 8)}`, `DTEND;VALUE=DATE:${nextDay(ev.date)}`]   // the day itself
       : [`DTSTART;TZID=${TZ}:${wall(ev.date)}`]),                                                       // no DTEND: only the start was supplied

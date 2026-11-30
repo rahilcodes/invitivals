@@ -1,0 +1,5 @@
+# Jasneet & Tejal's second link was first published here (30 Nov 2026) and renamed the same day to
+# /tejal-jasneet-wedding-reception/ at the client's request. Anyone holding the old link is forwarded there,
+# with the rest of the address (and any ?to=Name) kept. 302 (not 301) so browsers never cache it for good.
+RewriteEngine On
+RewriteRule ^(.*)$ https://invitivals.com/tejal-jasneet-wedding-reception/$1 [R=302,L,QSA]
