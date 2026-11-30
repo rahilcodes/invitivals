@@ -7,7 +7,7 @@ export const IntroExperience = (cfg, guest) => `
   <video class="intro-video" id="intro-video" src="${cfg.intro.video}" poster="${cfg.intro.poster}"
          muted playsinline preload="auto" disablepictureinpicture></video>
   <span class="intro-glow" aria-hidden="true"></span>
-  <p class="intro-guest"><small>Specially for</small><span>${escScript(guest || cfg.guestFallback)}</span></p>
+  <p class="intro-guest"><small>${cfg.doors.top}</small><span>${escScript(guest || cfg.guestFallback)}</span><span class="intro-after">${cfg.doors.after}</span></p>
   <span class="intro-bloom" aria-hidden="true"></span>
   <button class="intro-tap" id="intro-tap" type="button" aria-label="Tap to open the invitation"></button>
   <p class="intro-wait" aria-live="polite">Opening…</p>

@@ -839,3 +839,23 @@ fieldset.field { border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 .venue-photo { position: relative; margin: 0 auto 16px; padding: 0; width: 100%; aspect-ratio: 1000 / 1249; border-radius: 48% 48% 6px 6px / 21% 21% 6px 6px; overflow: hidden; background: #3a2418; box-shadow: 0 20px 32px -20px rgba(74, 14, 24, .6); }
 .venue-photo::after { content: ''; position: absolute; inset: 8px; border: 1px solid rgba(240, 214, 160, .85); border-radius: 48% 48% 3px 3px / 20.5% 20.5% 3px 3px; pointer-events: none; }
 .venue-photo img { display: block; width: 100%; height: 100%; }
+
+/* ── 1 Dec (client): the doors open onto the client's own couple illustration at Aarunya by Tivoli ──
+   The picture stands whole at the foot of the cover, at its own 1194:1600 proportions (never stretched, never
+   cropped), as wide as the column allows while leaving the names their room above. Only its sky melts into the
+   warm paper behind the names, and its last floor tiles into the page below. */
+.hero-stage { background: linear-gradient(#f8ecd6 0%, #f4e0bf 45%, #efd3aa 100%); }
+.hero-photo {
+  position: absolute; z-index: 1; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: min(100%, calc(62svh * 1194 / 1600)); height: auto; aspect-ratio: 1194 / 1600;
+  -webkit-mask-image: linear-gradient(transparent 0%, transparent 9%, rgba(0, 0, 0, .6) 17%, #000 25%, #000 97%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent 0%, transparent 9%, rgba(0, 0, 0, .6) 17%, #000 25%, #000 97%, transparent 100%), linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* 1 Dec (client): the doors read "We warmly invite / You & Your Family / to Join Our Celebration"; both script lines
+   share the design's script and size, the second sits close under the first */
+.intro-guest .intro-after { margin-top: -2px; }
+/* the finale heading on two lines inside the arch (1 Dec) */
+.shrine-copy .c-title { line-height: 1.55; }

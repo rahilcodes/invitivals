@@ -5,7 +5,7 @@ import { weddingConfig as cfg } from '../config.js';
 import { GoldDefs, GoldThread } from './decor.js';
 import { guestName } from './util.js';
 import { IntroExperience, initIntro } from './sections/intro.js';
-import { HeroSection } from './sections/hero.js';
+import { HeroSection, fitHeroPhoto } from './sections/hero.js';
 import { WelcomeSection } from './sections/welcome.js';
 import { FamilySection } from './sections/families.js';
 import { EventsSection, initEvents } from './sections/events.js';
@@ -43,6 +43,7 @@ if (cfg.regional) {
   document.documentElement.style.setProperty('--regional', `'${cfg.regional.font}'`);
 }
 
+fitHeroPhoto();
 initEvents(cfg);
 initCountdown(cfg);
 initRSVP(cfg, guest);

@@ -20,6 +20,6 @@ export const ThankYouSection = (cfg) => `
   <div class="finale" aria-hidden="true">
     <img src="assets/finale.webp" alt="" loading="lazy" decoding="async">
     ${DIYAS.map(([x, y, s], i) => `<span class="diya-glow" style="left:${x}%;top:${y}%;--i:${i};--s:${s}"></span>`).join('')}
-    ${Monogram(cfg.brideName, cfg.groomName, 'finale-mono')}
+    ${Monogram(cfg.brideName, cfg.groomName, 'finale-mono', cfg.monogram)}
   </div>
 </section>`;

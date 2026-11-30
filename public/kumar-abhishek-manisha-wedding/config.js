@@ -33,6 +33,10 @@ export const weddingConfig = {
   groomName: 'Kumar Abhishek',
   brideName: 'Manisha',
   tagline: ['Two hearts.', 'One journey.', 'Forever.'],
+  /* the letters in the round monogram (client, 1 Dec): M for Manisha, A for Abhishek */
+  monogram: ['M', 'A'],
+  /* the words on the closed doors (client, 1 Dec); a guest's own name from ?to= takes the place of "You & Your Family" */
+  doors: { top: 'We Warmly Invite', after: 'to Join Our Celebration' },
   /* the blessing at the top of the cover, in Devanagari (Noto Serif Devanagari renders it on every device) */
   regional: { text: '॥ श्री गणेशाय नमः ॥', meaning: 'Shri Ganeshaya Namah', font: 'Noto Serif Devanagari', lang: 'sa' },
   blessing: 'With the heavenly blessings of Lord Ganesha & Maa Kamakhya',
@@ -101,7 +105,8 @@ export const weddingConfig = {
       accent: '#0b5a41',
       cal: [{ id: 'sangeet', title: 'Sangeet & Engagement', start: '2027-02-24T20:00:00+05:30' }] },
     { id: 'haldi', icon: 'haldi', name: 'Poolside Haldi Utsav', date: '2027-02-25T11:00:00+05:30',
-      times: [['Time', '11:00 AM onwards']], venue: DESTIN, where: 'The Poolside, Destin Farms, Sector 135, Noida (201304)',
+      /* venue corrected by the client (1 Dec): Aarunya by Tivoli, not The Poolside, Destin Farms */
+      times: [['Time', '11:00 AM onwards']], venue: AARUNYA, where: 'Aarunya by Tivoli, R3, Knowledge Park II, Greater Noida (201310)',
       theme: 'Amalfi Citrus', colours: [['Sunshine Yellow', '#f6c71c'], ['Coral', '#f0735a'], ['Fuchsia', '#d6267a']],
       accent: '#d9871a',
       cal: [{ id: 'haldi', title: 'Poolside Haldi Utsav', start: '2027-02-25T11:00:00+05:30' }] },
@@ -111,13 +116,14 @@ export const weddingConfig = {
       cal: [{ id: 'baraat', title: 'Royal Baraat (departure)', start: '2027-02-25T18:00:00+05:30' }] },
     { id: 'wedding', icon: 'muhurtham', main: true, name: 'Swagat, Jai Mala & Grand Wedding Celebrations', date: '2027-02-25T20:00:00+05:30',
       times: [['Time', '8:00 PM onwards']], venue: AARUNYA, where: 'The Glass House, Aarunya by Tivoli, R3, Knowledge Park II, Greater Noida (201310)',
-      theme: 'Old-World Royal Couture', colours: [['Deep Ruby', '#8b1230'], ['Wine Maroon', '#5c1124'], ['Vintage Rose', '#c48a8a']],
+      /* no dress theme on the wedding (client, 1 Dec: "Old-World Royal Couture" and its colours removed everywhere) */
       accent: '#7a1028',
       cal: [{ id: 'wedding', title: 'Swagat, Jai Mala & Grand Wedding Celebrations', start: '2027-02-25T20:00:00+05:30' }] },
   ],
 
   /* the grand finale, set in the gold temple arch after the programme */
-  ceremony: { title: 'The Grand Finale', event: 'wedding',
+  /* was "The Grand Finale" (client, 1 Dec); set on two lines so it sits inside the arch on every phone */
+  ceremony: { title: ['The Grand', 'Wedding Ceremony'], event: 'wedding',
     line: 'Swagat, Jai Mala & Grand Wedding Celebrations' },
 
   /* RSVP on WhatsApp to the number the client supplied */

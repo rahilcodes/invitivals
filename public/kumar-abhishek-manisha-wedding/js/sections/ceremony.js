@@ -15,7 +15,7 @@ export const CeremonySection = (cfg) => {
       ${TempleOrnament()}
       <div class="shrine-copy">
         ${Kalasha()}
-        <p class="eyebrow" id="ceremony-h">${cfg.ceremony.title}</p>
+        <p class="eyebrow c-title" id="ceremony-h">${[].concat(cfg.ceremony.title).join('<br>')}</p>
         <p class="c-weekday">${weekday(e.date)}</p>
         <p class="c-day">${day(e.date)}</p>
         <p class="c-month">${month(e.date)} ${year(e.date)}</p>
@@ -26,8 +26,8 @@ export const CeremonySection = (cfg) => {
     </div>
     ${BrassLamp('ceremony-lamp')}
     <p class="finale-name" data-reveal>${cfg.ceremony.line.replace(/&/g, '<span class="amp-i">&amp;</span>')}</p>
-    <p class="finale-theme" data-reveal><span>Dress theme</span>${e.theme}</p>
-    <ul class="ev-swatches ev-swatches--c" data-reveal aria-label="Suggested colours">${e.colours.map(([n, c]) => `<li><i style="background:${c}" aria-hidden="true"></i>${n}</li>`).join('')}</ul>
+    ${e.theme ? `<p class="finale-theme" data-reveal><span>Dress theme</span>${e.theme}</p>
+    <ul class="ev-swatches ev-swatches--c" data-reveal aria-label="Suggested colours">${e.colours.map(([n, c]) => `<li><i style="background:${c}" aria-hidden="true"></i>${n}</li>`).join('')}</ul>` : ''}
     <div class="ev-actions ev-actions--c" data-reveal>
       <a class="ev-btn ev-btn--map" href="${e.venue.maps}" target="_blank" rel="noopener" data-map="${e.venue.id}">${Icon('pin', 'ico ico-xs')}<span>Map · ${e.venue.name}</span></a>
       <a class="ev-btn ev-btn--cal" href="${googleCalendarUrl(cfg, e, e.cal[0]).replace(/&/g, '&amp;')}" target="_blank" rel="noopener" data-gcal="${e.cal[0].id}-finale">${Icon('calendar', 'ico ico-xs')}<span>Add to Google Calendar</span></a>

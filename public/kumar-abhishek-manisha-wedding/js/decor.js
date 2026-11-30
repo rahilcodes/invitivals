@@ -68,13 +68,13 @@ export const Kalasha = () => `<span class="kalasha" aria-hidden="true">${svg(`
   <path d="M25 58.5h14M22 61.5h20"/>`, '0 0 64 64', 'ico ico-kalasha')}</span>`;
 
 /* the couple's initials inside a ring of lotus petals */
-export const Monogram = (a, b, cls = '') => `
+export const Monogram = (a, b, cls = '', letters = [a, b]) => `
   <div class="monogram ${cls}" aria-label="${a} and ${b}">
     ${svg(
       '<circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="49.5" stroke-dasharray=".6 3.4" stroke-width="1.6"/>' +
       Array.from({ length: 16 }, (_, i) => `<path transform="rotate(${i * 22.5} 60 60)" d="M60 1.5c2.2 2.4 2.2 5 0 7-2.2-2-2.2-4.6 0-7z"/>`).join(''),
       '0 0 120 120', 'monogram-ring')}
-    <span class="mono-a">${a.charAt(0)}</span><i aria-hidden="true"></i><span class="mono-b">${b.charAt(0)}</span>
+    <span class="mono-a">${letters[0].charAt(0)}</span><i aria-hidden="true"></i><span class="mono-b">${letters[1].charAt(0)}</span>
   </div>`;
 
 /* pulli kolam: dots with the continuous loops drawn around them, as at a South Indian threshold */

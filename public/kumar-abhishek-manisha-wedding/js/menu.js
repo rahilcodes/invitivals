@@ -4,7 +4,7 @@ import { Icon, Kolam } from './decor.js';
 import { $, $$, shareInvite } from './util.js';
 
 const LINKS = [
-  ['families', 'Families'], ['events', 'Festivities'], ['ceremony', 'Grand Finale'],
+  ['families', 'Families'], ['events', 'Festivities'], ['ceremony', 'Grand Wedding Ceremony'],
   ['venue', 'Venues'], ['save', 'Save the Dates'], ['rsvp', 'RSVP'],
 ];
 
