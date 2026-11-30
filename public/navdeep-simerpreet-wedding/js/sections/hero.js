@@ -37,13 +37,18 @@ export const HeroScene = (cfg) => {
 </section>`;
 };
 
-/* each name stays on one line: shrink a name's script only as much as its line needs */
+/* each name stays on one line, and both names are always the SAME size (client, 30 Nov): the size the longer
+   name needs to fit its line is given to both */
 export function fitNames() {
-  const fit = () => document.querySelectorAll('.hero-copy .names .name').forEach((n) => {
-    n.style.fontSize = '';
-    const room = n.clientWidth, need = n.scrollWidth;
-    if (need > room) n.style.fontSize = `${parseFloat(getComputedStyle(n).fontSize) * (room / need) * 0.97}px`;
-  });
+  const fit = () => {
+    const names = [...document.querySelectorAll('.hero-copy .names .name')];
+    names.forEach((n) => { n.style.fontSize = ''; });
+    const size = Math.min(...names.map((n) => {
+      const base = parseFloat(getComputedStyle(n).fontSize), room = n.clientWidth, need = n.scrollWidth;
+      return need > room ? base * (room / need) * 0.97 : base;
+    }));
+    names.forEach((n) => { n.style.fontSize = `${size}px`; });
+  };
   fit();
   document.fonts?.ready.then(fit);
   addEventListener('resize', fit, { passive: true });
