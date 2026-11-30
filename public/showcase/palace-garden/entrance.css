@@ -1,0 +1,104 @@
+/* Version three · one doorway, from invitation to welcome.
+   The untouched master is nine-sliced only through the plain pillar shafts.
+   Crown, capitals, pedestal and threshold keep their original proportions. */
+.palace-canopy{position:absolute;inset:0 auto auto 50%;width:min(100%,540px);height:148px;transform:translateX(-50%);z-index:120;overflow:hidden;pointer-events:none}
+.palace-canopy .canopy-art{top:-7px;height:148px;object-fit:cover;object-position:center top}
+.palace-canopy .page-bell{top:-6px;width:57px;height:135px}
+.palace-canopy .page-bell-left{left:12%;animation-delay:-2.4s}
+.palace-canopy .page-bell-right{right:12%;height:126px;animation-delay:-5.4s}
+.entrance{left:0;right:0;width:min(100%,540px);margin:0 auto;transition:opacity .6s ease,visibility .6s ease}
+.entrance-content{max-width:540px;padding:92px 24px 27px;gap:10px;transform:none}
+.entrance-eyebrow{margin:0 0 2px;font-size:.9375rem;letter-spacing:.2em}
+.portal-origin{display:flex;justify-content:center;align-items:center;width:100%;flex:none}
+.portal-stage{container-type:inline-size;width:min(84vw,calc((100svh - 218px)*.666667),380px);height:auto;aspect-ratio:2/3;isolation:isolate;transform:none;filter:none;transition:none}
+.portal-frame{border-style:solid;border-color:transparent;border-width:77.1484375cqw 18.5546875cqw 41.6015625cqw;border-image-source:url('designing/sky/responsive/doorway-frame-800.webp');border-image-slice:790 190 426 190 fill;border-image-width:1;border-image-repeat:stretch;filter:drop-shadow(0 3px 3px #92733917);max-width:none}
+/* border-image slice numbers refer to the 800px derivative's source size. */
+.portal-frame{border-image-slice:617.1875 148.4375 332.8125 148.4375 fill}
+.portal-frame-source{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.portal-aperture{top:27.825cqw;bottom:13.575cqw;background:#e9d8b5;transition:background 1s ease}
+.portal-depth{background:radial-gradient(ellipse at 50% 42%,#fffbe9 4%,#ecd9b4 54%,#897244 100%);transition:background 1s,box-shadow 1s}
+.portal-depth>img{width:143%;left:-21.5%;bottom:4%;opacity:.64;transition:opacity 1.2s ease,transform 1.2s ease;transform:scale(1.04);transform-origin:50% 90%}
+.interior-light{background:radial-gradient(ellipse at 50% 40%,#fff8dc8c,transparent 71%);transition:opacity 1s ease}
+.door-leaf{transition:transform 2.15s cubic-bezier(.36,.015,.2,1),filter 1.9s}
+.door-right{transition-delay:.07s}
+.portal-peacock{width:29%;height:30%;bottom:2.6%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #77623b18)}
+.peacock-left{left:-3.2%}.peacock-right{right:-3.2%}
+.portal-aura{inset:5% -4% 0;filter:none;opacity:.65;background:radial-gradient(ellipse at 50% 38%,#f5dca338,transparent 67%)}
+.threshold-light{bottom:4%;height:5%;left:18%;right:18%;opacity:0;background:radial-gradient(ellipse,#fff6d18c,transparent 72%)}
+.is-entering .portal-stage{transform:none;filter:none}
+.portal-stage.is-transferring{position:fixed;z-index:110;aspect-ratio:auto;max-width:none;margin:0;transform:none;will-change:top,left,width,height}
+.portal-is-welcome .portal-aperture{background:#fbefda40}
+.portal-is-welcome .portal-depth{background:radial-gradient(ellipse at 50% 42%,#fff9e440,#f7e8c724);box-shadow:inset 0 0 18px 4px #b6954b12}
+.portal-is-welcome .portal-depth>img{opacity:.13;transform:scale(1)}
+.portal-is-welcome .interior-light{opacity:.12!important}
+.portal-is-welcome .threshold-light{opacity:0!important}
+.portal-is-welcome .door-leaf,.portal-is-welcome .door-seam{visibility:hidden;pointer-events:none}
+.is-transferring.portal-is-welcome .door-leaf{visibility:visible}
+.entrance-button{min-height:52px;font-size:1.125rem;margin-top:0;min-width:0;width:min(100%,345px)}
+.entrance-button[aria-busy=true]{font-size:1.05rem}
+
+/* An architectural welcome, with a naturally sized text aperture. */
+.welcome{padding-top:94px;padding-bottom:10px}
+.welcome-scene{position:relative;width:calc(100% + 36px);margin:0 -18px;isolation:isolate}
+.welcome-portal{position:absolute;inset:0;z-index:0;pointer-events:none}
+.welcome-portal>.portal-stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.welcome-composition{position:relative;z-index:30;padding:61% 0 30%;transition:opacity .65s ease,transform .8s cubic-bezier(.2,.65,.25,1)}
+.welcome-copy{width:65%;margin:0 auto;text-align:center}
+.welcome-dedication{font-size:.875rem;line-height:1.25;letter-spacing:.095em;font-weight:600;margin:0 0 12px;text-wrap:balance}
+.welcome-dedication span{display:block}
+.couple-names{outline:none}
+.welcome-copy .couple-name{font-size:clamp(2rem,10.2vw,3.2rem);line-height:1.16;margin:0 -3px;padding:0;font-weight:400;letter-spacing:-.01em;overflow-wrap:anywhere;text-wrap:balance}
+.welcome-copy .family-line{font-size:1.0625rem;font-weight:500;line-height:1.25;margin-top:5px;text-wrap:balance}
+.family-relation{display:block;font-size:.875rem;font-style:italic;color:#687452;margin-bottom:1px}
+.welcome-copy .family-line>[data-bind]{display:block}
+.welcome-copy .ampersand{font-size:2rem;line-height:1.1;gap:13px;margin:9px 0 8px;color:#6c7852}
+.welcome-copy .ampersand:before,.welcome-copy .ampersand:after{width:31px;background:linear-gradient(90deg,transparent,#b38c488c)}
+.welcome-details{position:relative;margin:7px 0 0;padding:0 0 4px;transition:opacity .65s ease .12s,transform .8s ease .12s}
+.welcome-details .invitation-line{margin:0 auto 18px;font-size:1.25rem;line-height:1.4;max-width:275px;text-wrap:balance}
+.date-inscription{position:relative;padding:13px 5px 14px;margin:0 0 19px;border-top:1px solid #b49a605c;border-bottom:1px solid #b49a605c;background:linear-gradient(90deg,transparent,#fdf7e851 50%,transparent)}
+.date-inscription:before,.date-inscription:after{content:'';position:absolute;width:4px;height:4px;background:#b89b59;transform:rotate(45deg);left:calc(50% - 2px)}
+.date-inscription:before{top:-2.5px}.date-inscription:after{bottom:-2.5px}
+.welcome-details .wedding-date{font-size:clamp(1.65rem,7vw,2rem);font-weight:600;letter-spacing:.015em;margin:0 0 4px}
+.welcome-details .hero-venue{font-size:1.3rem;line-height:1.3;margin:0;text-wrap:balance}
+#save-date{width:min(100%,270px);font-size:1.25rem;min-height:48px;gap:11px}
+#save-date svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.invitation-closed .welcome-composition,body.invitation-closed .welcome-details{opacity:0;transform:translateY(9px)}
+body.welcome-unveiled .welcome-composition,body.welcome-unveiled .welcome-details{opacity:1;transform:none}
+body.invitation-closed .guest-dock{opacity:0;transform:translate(-50%,110%)}
+.guest-dock.is-welcome-resting{opacity:0;transform:translate(-50%,110%);pointer-events:none;visibility:hidden}
+.welcome .timezone-note{font-size:1rem;margin-top:17px}
+.welcome .countdown{margin-top:23px}
+.welcome .hero-elephant{margin-top:19px}
+@media(max-width:359px){
+  .welcome{padding-top:88px}
+  .welcome-scene{width:calc(100% + 30px);margin:0 -15px}
+  .welcome-copy{width:66%}
+  .welcome-dedication{font-size:.875rem;letter-spacing:.055em;margin-bottom:10px}
+  .welcome-copy .couple-name{font-size:2rem;letter-spacing:-.02em}
+  .welcome-copy .family-line{font-size:1rem;line-height:1.25;margin-top:4px}
+  .welcome-copy .ampersand{font-size:1.875rem;margin:8px 0 7px;gap:10px}
+  .welcome-details .invitation-line{font-size:1.1875rem}
+  .entrance-content{padding-left:28px;padding-right:28px}
+  .entrance-button{font-size:1.0625rem}
+}
+@media(min-width:600px){.welcome{padding-top:105px}.welcome-scene{width:calc(100% + 38px);margin:0 -19px}.welcome-copy .couple-name{font-size:3.2rem}.welcome-copy .family-line{font-size:1.1875rem}.welcome-dedication{letter-spacing:.12em}.entrance-content{padding-top:102px}}
+@media(max-height:700px){
+  .entrance-content{padding-top:76px;padding-bottom:23px;gap:7px;transform:none}
+  .portal-stage{width:min(81vw,calc((100svh - 185px)*.666667),350px)}
+  .entrance-eyebrow{font-size:.875rem;margin:0}
+  .entrance-button{min-height:48px;font-size:1.0625rem}
+  .palace-canopy{height:126px}.palace-canopy .canopy-art{height:126px}
+  .palace-canopy .page-bell{height:115px}.palace-canopy .page-bell-right{height:107px}
+  .welcome{padding-top:64px}
+}
+@media(prefers-reduced-motion:reduce){.welcome-composition,.welcome-details{transition:none;transform:none!important}.portal-depth>img{transform:none!important}.portal-stage{will-change:auto}}
+.reduce-motion .welcome-composition,.reduce-motion .welcome-details{transform:none!important}
+/* Reserve a classic scrollbar's width before opening, avoiding a lateral handoff. */
+html{scrollbar-gutter:stable}
+
+/* Foreground birds sit below the family captions, inside the floral rails. */
+.portal-peacock{transition:width .98s ease,left .98s ease,right .98s ease}
+.portal-is-welcome .portal-peacock{width:27.5%}
+.portal-is-welcome .peacock-left{left:-1.5%}.portal-is-welcome .peacock-right{right:-1.5%}
+
+.welcome-portal .portal-aura{left:0;right:0}

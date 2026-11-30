@@ -103,7 +103,11 @@ const jsonLd = {
         <a class="btn-2 lg block" href={designWa(d)} target="_blank" rel="noopener">Create this for us</a>
         <span class="note">Opens WhatsApp</span>
       </div>
-      <p class="privacy">Names and details in the sample are changed for the family’s privacy.</p>
+      <p class="privacy">
+        {d.demo
+          ? 'A demonstration of the design: the couple, their families, the dates and the venue are sample details.'
+          : 'Names and details in the sample are changed for the family’s privacy.'}
+      </p>
     </div>
   </section>
 

@@ -1,0 +1,37 @@
+{
+  "id": "palace-garden",
+  "title": "The Palace Garden",
+  "occasions": ["hindu-wedding"],
+  "order": 2,
+  "demo": true,
+  "names": "Aarav & Meera",
+  "date": "16 February 2027 · Jaipur",
+  "href": "/showcase/palace-garden/index.html",
+  "door": "/showcase/previews/palace-garden-door.webp",
+  "open": "/showcase/previews/palace-garden.webp",
+  "share": "/showcase/previews/palace-garden.jpg",
+  "bg": "#354C36",
+  "palette": ["#8C9C79", "#CC9691", "#B38C48"],
+  "languages": ["English"],
+  "intro": "A hand-painted palace entrance in sage, blush and gold, the couple's initials on its medallion. One tap and the doors hinge open on their names inside the same arch, peacocks at the pillars, a jasmine canopy and bells above. The ivory scroll then carries every ceremony on its own card, from the Ganesh Puja to the reception, with the venue, the RSVP and a swan pond to close.",
+  "events": [
+    { "name": "Ganesh Puja", "when": "14 Feb · 9 am" },
+    { "name": "Haldi", "when": "14 Feb · 11 am" },
+    { "name": "Mehndi", "when": "15 Feb · 3 pm" },
+    { "name": "Sangeet", "when": "15 Feb · 7 pm" },
+    { "name": "Baraat", "when": "16 Feb · 4 pm" },
+    { "name": "Varmala", "when": "16 Feb · 5 pm" },
+    { "name": "Wedding Ceremony", "when": "16 Feb · 6 pm" },
+    { "name": "Reception", "when": "16 Feb · 8 pm" }
+  ],
+  "included": [
+    "Painted palace doors with your initials on the medallion, opening on the first tap",
+    "Your names and both families inside the arch, with the date inscribed below",
+    "Every ceremony on its own card: date, time, venue area, attire and a note",
+    "Save one event or all of them to the calendar, or straight into Google Calendar",
+    "Venue panel with Google Maps and Apple Maps, the address copied in one tap",
+    "RSVP with the celebrations each guest will attend, sent on WhatsApp",
+    "A schedule sheet, day shortcuts and a countdown to the wedding",
+    "Gentle motion that respects each phone's settings, and the doors can be opened again"
+  ]
+}

@@ -166,3 +166,36 @@ hero. Small dark-pink petals fall over the whole page (`js/petals.js`, a fixed c
   frames' captions — and the page writes its own. `tools/marathi-wedding-og.mjs` cuts og.jpg from a shoot of the hero.
 - in `astro dev` open `…/marathi-wedding/index.html`; `public-php` in `.claude/launch.json` serves the folder with
   PHP so the RSVP works locally
+
+## The Palace Garden (`public/showcase/palace-garden/`)
+
+A design demo in the gallery (`/invitations/hindu-wedding/palace-garden/`), not a family's invitation: Aarav & Meera,
+their families, 14–16 February 2027 and "Palace Garden, Jaipur" are sample details, and the design file says so
+(`"demo": true` in `src/data/designs/palace-garden.json`). The designer's finished v3 pack, used as delivered: a painted
+palace entrance with the initials on the medallion, doors that hinge open on the names inside the same arch, then one
+ivory scroll of ceremony cards, the venue panel, the RSVP and a swan pond.
+
+- `invitation-config.js` — the only file a couple's details go into (names, parents, monogram, dates, timezone, events
+  with their `id`s, venue and map link, contacts, RSVP, countdown, share address); the wording is in `index.html`
+- the stylesheets load in the pack's order (`styles`, `refinements`, `guest-tools`, `entrance`, `finishing-touches`),
+  the scripts too (`invitation-config`, `invitation`, `rsvp`, `guest-tools`); every path is relative, so the folder
+  can be copied to any address
+- `designing/sky/responsive/` — the runtime WebP art only; `fonts/` — the woff2 files and their licences
+- the full pack — the zip, `START-HERE.html`, the 21 original PNGs, the previews and the export scripts — is kept in
+  `invites/src/palace-garden/` (not committed), for the next couple's customisation
+- `?replay=1` shows the doors again for a returning visitor; `#venue`, `#rsvp` … open straight at that section
+- gallery pictures by `node --experimental-websocket tools/capture-preview.mjs <dev url>?replay=1 palace-garden --click=#open-invitation`;
+  the 1200×630 banner `showcase/previews/palace-garden.jpg` is both the design's `share` and the page's `og:image`
+
+## Publishing a site change without the full build
+
+`astro build` copies the whole of `public/` and takes about an hour. For a change to the studio pages alone:
+
+```bash
+npx astro build --config tools/astro.pages.config.mjs     # the pages only, into dist-pages/site (seconds)
+cp -r dist-pages/site/. dist/                              # lay them over the last build
+node tools/check-links.mjs --update && node tools/check-links.mjs
+node tools/deploy-paths.mjs invitations _astro index.html sitemap.xml   # send just those
+```
+
+`tools/deploy-paths.mjs` sends any files or folders named under `dist/`; nothing on the server is deleted.

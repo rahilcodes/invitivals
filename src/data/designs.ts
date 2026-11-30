@@ -22,6 +22,8 @@ export interface Design {
   occasions: string[];
   /** lower comes first; new designs without one go last */
   order?: number;
+  /** true for a design demo built with sample content — not an anonymised copy of a family's invitation */
+  demo?: boolean;
   /** fictional names and date, as written into the sample */
   names: string;
   date: string;

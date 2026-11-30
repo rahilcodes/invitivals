@@ -45,3 +45,9 @@ invites/src/marathi-wedding/
 
 # RSVP replies written by public/marathi-wedding/rsvp.php on the server
 public/marathi-wedding/data/
+
+# The Palace Garden source pack: the zip, its 21 original PNGs and tools (public/showcase/palace-garden)
+invites/src/palace-garden/
+
+# pages-only builds (tools/astro.pages.config.mjs)
+dist-pages/
