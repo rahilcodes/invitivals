@@ -38,7 +38,8 @@ export function createMusic(src, { onBlocked } = {}) {
   const start = () => {
     stopping = false;
     btn.classList.add('is-loading');
-    audio.play().then(() => { btn.classList.remove('is-loading'); fadeTo(0.5); reflect(); })
+    try { if (audio.volume < 0.2) audio.volume = 0.2; } catch { /* iOS: volume is read-only */ }
+    audio.play().then(() => { btn.classList.remove('is-loading'); fadeTo(0.5, 800); reflect(); })   // heard at once, settles in under a second
       .catch(() => { btn.classList.remove('is-loading'); reflect(); if (wants) onBlocked?.(); });
   };
   const stop = () => {

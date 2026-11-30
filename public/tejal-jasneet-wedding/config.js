@@ -43,10 +43,11 @@ export const weddingConfig = {
   invite: {
     motto: ['Together in Faith', 'Forever in Love'],
     tagline: ['Two Souls', 'One Journey', 'Blessed by Guru Sahib'],
-    /* no wording was supplied: a plain invitation in the design's voice, names exactly as supplied */
-    eyebrow: ['With the blessings of Waheguru Ji,'],
+    /* the client's wording (30 Nov), exactly as supplied: the groom's grandmother invites; the second line is the
+       design's own closing sentence from before, kept */
+    eyebrow: ['With the blessings of Waheguru Ji'],
     line: [
-      'We joyfully invite you to grace the wedding ceremony of our beloved son Jasneet Singh Kakkar with Tejal Sareen.',
+      'Sdn. Davinder Kaur Kakkar invites you to grace the wedding ceremony of her beloved grandson Jasneet Singh Kakkar with Tejal Sareen.',
       'Please join us and shower the couple with your love and blessings in the divine presence of Guru Sahib.',
     ],
     /* who the invitation is from: the groom's parents, as the client gave their names */
@@ -139,21 +140,27 @@ export const weddingConfig = {
     passed: 'The celebrations have begun. Thank you for your blessings.',
   },
 
-  /* the client's five photographs, each shown whole (never cropped): two portraits side by side, then the three wide ones */
+  /* the client's five new photographs (30 Nov; they replace all five earlier ones), each shown whole (never cropped):
+     the floral-arch portrait on its own, a wide one, the two other portraits side by side, the last wide one */
   gallery: {
     title: 'Cherished Moments',
     sub: 'With the people who mean the most to us',
-    rows: [[0, 1], [2], [3], [4]],
+    rows: [[0], [1], [2, 3], [4]],
     images: [
-      { src: 'assets/gallery/1-couple.webp?v=3552ff3bb6', sm: 'assets/gallery/1-couple-sm.webp?v=1add669590', w: 1207, h: 1600, alt: 'Jasneet & Tejal' },
-      { src: 'assets/gallery/2-couple-with-family.webp?v=e532068bf8', sm: 'assets/gallery/2-couple-with-family-sm.webp?v=327b48937d', w: 1066, h: 1600, alt: 'Jasneet & Tejal with family' },
-      { src: 'assets/gallery/3-families.webp?v=da504151f2', sm: 'assets/gallery/3-families-sm.webp?v=e3db041b3e', w: 1600, h: 1066, alt: 'Jasneet & Tejal with their families' },
-      { src: 'assets/gallery/4-families-elders.webp?v=d01cb7c641', sm: 'assets/gallery/4-families-elders-sm.webp?v=bcfa093843', w: 1600, h: 1087, alt: 'Jasneet & Tejal with the elders of the family' },
-      { src: 'assets/gallery/5-friends.webp?v=a8c7a4b31a', sm: 'assets/gallery/5-friends-sm.webp?v=d445e3d9e0', w: 1600, h: 1066, alt: 'Jasneet & Tejal with loved ones' },
+      { src: 'assets/gallery/1-couple-arch.webp?v=ff827745ce', sm: 'assets/gallery/1-couple-arch-sm.webp?v=945e12de31', w: 1207, h: 1600, alt: 'Jasneet & Tejal under the floral arch' },
+      { src: 'assets/gallery/2-sagan.webp?v=5e044b853f', sm: 'assets/gallery/2-sagan-sm.webp?v=69ae0d832c', w: 1600, h: 1066, alt: 'Jasneet & Tejal sharing a smile' },
+      { src: 'assets/gallery/3-anand-karaj.webp?v=1807411b3c', sm: 'assets/gallery/3-anand-karaj-sm.webp?v=ff9f41dccf', w: 697, h: 920, alt: 'Jasneet & Tejal seated together with family' },
+      { src: 'assets/gallery/4-reception.webp?v=829474ae7d', sm: 'assets/gallery/4-reception-sm.webp?v=abafb092d2', w: 1200, h: 1600, alt: 'Jasneet & Tejal at a celebration' },
+      { src: 'assets/gallery/5-sagan-smile.webp?v=6bb4995d36', sm: 'assets/gallery/5-sagan-smile-sm.webp?v=122e05dac3', w: 1600, h: 1066, alt: 'Jasneet & Tejal, all smiles' },
     ],
   },
   gettingHere: null,
-  rsvp: null,
+  /* RSVP exactly as supplied (30 Nov); the number is a tap-to-call link */
+  rsvp: {
+    title: 'RSVP',
+    names: ['Jasvinder Singh Grover', 'Sanmeet Kaur Grover'],
+    phone: { label: '+91-9811282821', tel: '+919811282821' },
+  },
 
   closing: {
     title: ['Thank You'],
@@ -163,7 +170,8 @@ export const weddingConfig = {
     credit: 'Designed by Invitivals',
   },
 
-  music: 'assets/audio/music.mp3',
+  /* the client's song (30 Nov), the file exactly as supplied */
+  music: 'assets/audio/rabb-ne-banaiyan.mp3',
   intro: {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.webp',

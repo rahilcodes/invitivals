@@ -45,6 +45,7 @@ const ICONS = {
   calendar: `<rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 18h34M15 6v8M33 6v8"/><path d="M14 25h6M21 25h6M28 25h6M14 32h6M21 32h6"/>`,
   clock: `<circle cx="24" cy="24" r="17"/><path d="M24 13v11l8 5"/>`,
   map: `<path d="M6 12l11-4 14 4 11-4v28l-11 4-14-4-11 4z"/><path d="M17 8v28M31 12v28"/>`,
+  phone: `<path d="M15 7h6l3 9-4 3c2 4.5 5 7.5 9.5 9.5l3-4 9 3v6c0 2-1.6 3.5-3.5 3.5C21 37 11 27 11 10.5 11 8.6 12.6 7 14.5 7z"/>`,
   car: `<path d="M8 30l3-9c1-2 2-3 4-3h18c2 0 3 1 4 3l3 9v8H8z"/><path d="M8 30h32"/><circle cx="15" cy="34" r="2"/><circle cx="33" cy="34" r="2"/><path d="M11 38v3M37 38v3"/>`,
   hotel: `<path d="M6 38V12M6 30h36v8M42 30v-5c0-3-2-5-5-5H22v10"/><circle cx="14" cy="24" r="4"/>`,
   send: `<path d="M42 6L6 21l14 6 6 14z"/><path d="M42 6L20 27"/>`,

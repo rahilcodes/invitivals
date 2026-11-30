@@ -790,3 +790,13 @@ html.is-open .intro{opacity:0;pointer-events:none}
 .lb-close{top:calc(14px + env(safe-area-inset-top))}
 .lb-count{bottom:calc(16px + env(safe-area-inset-bottom))}
 html.lb-open,html.lb-open body{overflow:hidden}
+
+/* ── RSVP (client, 2026-11-30): two names and one tap-to-call number, on the design's card ── */
+.rsvp .card-rsvp .rsvp-who{margin:0;font-size:clamp(1.2rem,6.1vw,1.75rem);line-height:1.3;white-space:nowrap}
+@media (max-width:340px){.rsvp .card-rsvp .rsvp-who{font-size:1.08rem}}
+/* the new photographs (30 Nov): a portrait alone on its row sits in the middle of the row */
+.gal-row{justify-content:center}
+.rsvp-contact-k{margin:16px 0 0;font-family:var(--caps);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.rsvp-calls{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:10px}
+.rsvp-call{min-width:min(100%,250px);min-height:46px;justify-content:center;letter-spacing:.08em;text-decoration:none}
+.rsvp-call span{font-size:.92rem}

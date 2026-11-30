@@ -15,6 +15,7 @@ import { CountdownSection, initCountdown } from './sections/countdown.js';
 import { GallerySection, initGallery } from './sections/gallery.js';
 import { GettingHereSection, initGettingHere } from './sections/getting-here.js';
 import { ClosingSection, initClosing } from './sections/closing.js';
+import { RsvpSection } from './sections/rsvp.js';
 import { initReveals, initParallax, initParticles } from './motion.js';
 import { createMusic } from './music.js';
 import { createMenu } from './menu.js';
@@ -41,6 +42,7 @@ const chapters = [
   CountdownSection(view),
   view.gallery ? GallerySection(view) : '',
   view.gettingHere ? GettingHereSection(view) : '',
+  view.rsvp ? RsvpSection(view) : '',
 ].filter(Boolean);
 const markup = GoldDefs() + (view.sideBorders ? PageBorders(view.sideBorders) : '')
   + chapters.join(GoldThread())
@@ -95,7 +97,7 @@ initIntro({
   onOpen: () => {
     window.scrollTo(0, 0);
     music.show();
-    setTimeout(() => music.play(), 700); // let the film's audio hand over first
+    music.play();   // the doors have opened and the film (with its own sound) is paused: the song starts now
     menu.show();
     enhanceCalendarLinks();
     initReveals();
