@@ -12,6 +12,7 @@ import { EventsSection, initEvents } from './sections/events.js';
 import { CeremonySection } from './sections/ceremony.js';
 import { CountdownSection, initCountdown } from './sections/countdown.js';
 import { SaveTheDateSection, initSaveTheDate, weddingCalendar } from './sections/save-the-date.js';
+import { RSVPSection, initRSVP } from './sections/rsvp.js';
 import { ThankYouSection } from './sections/thank-you.js';
 import { initReveals, initParallax, initParticles } from './motion.js';
 import { createMusic } from './music.js';
@@ -21,7 +22,7 @@ import { createMenu } from './menu.js';
    every third stitch is a kolam instead of a plain diamond */
 const SECTIONS = [
   HeroSection, WelcomeSection, FamilySection, EventsSection, CeremonySection,
-  CountdownSection, SaveTheDateSection, ThankYouSection,   // no venue or RSVP section: neither was supplied
+  CountdownSection, SaveTheDateSection, RSVPSection, ThankYouSection,   // no venue section: none was supplied
 ];
 const NO_THREAD_AFTER = new Set([HeroSection, ThankYouSection]);
 const guest = guestName();
@@ -44,6 +45,7 @@ if (cfg.regional) {
 initEvents(cfg);
 initCountdown(cfg);
 initSaveTheDate(cfg);
+initRSVP(cfg, guest);
 
 /* music only once the family's song is in place (cfg.music); without it there is no music button at all */
 const music = cfg.music ? createMusic(cfg.music) : null;

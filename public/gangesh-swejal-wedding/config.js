@@ -55,7 +55,7 @@ export const weddingConfig = {
       initial: 'G',
       relation: 'Son of',
       parents: ['Mahendra Shantaram Dhuri', 'Manisha Mahendra Dhuri'],
-      place: 'Native Village: Dhuriwadi, Elaye, Devgad.',
+      place: 'Native Village: Elaye, Devgad, Sindhudurg.',   // client correction, 30 Nov
     },
     bride: {
       label: "Bride's Family",
@@ -63,7 +63,7 @@ export const weddingConfig = {
       initial: 'S',
       relation: 'Daughter of',
       parents: ['Mahendra Devaji Shirgavkar', 'Madhavi Mahendra Shirgavkar'],
-      place: 'Native Village: Padhavewadi, Velneshwar, Guhagar.',
+      place: 'Native Village: Velneshwar, Guhagar, Ratnagiri.',   // client correction, 30 Nov
     },
   },
 
@@ -74,11 +74,14 @@ export const weddingConfig = {
       cal: 'Ring Ceremony celebration of Gangesh Dhuri and Swejal Shirgavkar.' },
     { id: 'haldi', icon: 'haldi', theme: 'haldi', name: 'Haldi', date: at(25, '18:00'), time: '6:00 PM onwards', maps: MAP.haldi,
       cal: 'Haldi ceremony of Gangesh Dhuri and Swejal Shirgavkar.' },
-    { id: 'wedding-rituals', icon: 'vratham', theme: 'rituals', name: 'Wedding Rituals', date: at(27, '11:30'), time: '11:30 AM onwards', maps: MAP.wedding,
+    { id: 'wedding-rituals', icon: 'vratham', theme: 'rituals', name: 'Wedding Rituals', date: at(27, '11:45'), time: '11:45 AM onwards', maps: MAP.wedding,   // client correction, 30 Nov (was 11:30)
       cal: 'Wedding rituals of Gangesh Dhuri and Swejal Shirgavkar.' },
     { id: 'wedding-ceremony', icon: 'muhurtham', theme: 'wedding', name: 'Wedding Ceremony', date: at(27, '13:00'), time: '1:00 PM onwards', maps: MAP.wedding, main: true,
       cal: 'Wedding ceremony of Gangesh Dhuri and Swejal Shirgavkar.' },
   ],
+
+  /* RSVP (client, 30 Nov): replies go to the family on WhatsApp, +91 7972774171 */
+  rsvp: { whatsapp: '917972774171', label: '+91 7972774171', maxGuests: 20 },
 
   thankYou: {
     title: 'Thank You',

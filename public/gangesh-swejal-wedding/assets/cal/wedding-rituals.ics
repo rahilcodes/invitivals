@@ -13,9 +13,9 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:20261227T113000-wedding-rituals@gangesh-swejal.invitivals.com
+UID:20261227T114500-wedding-rituals@gangesh-swejal.invitivals.com
 DTSTAMP:20261128T000000Z
-DTSTART;TZID=Asia/Kolkata:20261227T113000
+DTSTART;TZID=Asia/Kolkata:20261227T114500
 SUMMARY:Wedding Rituals – Gangesh Dhuri & Swejal Shirgavkar
 LOCATION:https://maps.app.goo.gl/ACE95GsFyoNbPYsP8?g_st=aw
 DESCRIPTION:Wedding rituals of Gangesh Dhuri and Swejal Shirgavkar.\nMap: h

@@ -5,7 +5,7 @@ import { $, $$, shareInvite, googleCalendarUrl } from './util.js';
 
 const LINKS = [
   ['welcome', 'Invitation'], ['families', 'Families'], ['events', 'Festivities'], ['ceremony', 'Wedding Ceremony'],
-  ['save', 'Save the Date'], ['thanks', 'Thank You'],
+  ['save', 'Save the Date'], ['rsvp', 'RSVP'], ['thanks', 'Thank You'],
 ];
 
 export function createMenu(cfg, calendar) {
