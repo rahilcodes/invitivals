@@ -34,6 +34,7 @@ export const weddingConfig = {
   weddingDate: at(27, '13:00'),
   weddingEnd: null,
   weddingTimeLabel: '1:00 PM onwards',
+  heroTimeLabel: '11:45 AM onwards',   // the first slide only (client, 30 Nov); the ceremony slide keeps 1:00 PM
   ceremonyTitle: 'The Wedding Ceremony',
   muhurtham: '',
   venueCity: '',

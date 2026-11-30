@@ -22,7 +22,7 @@ export const HeroSection = (cfg) => `
       <p class="tagline h-in" style="--h:6">${cfg.tagline.join(' · ')}</p>
       <div class="h-in" style="--h:7">${GoldDivider('lotus', 'hero-divider')}</div>
       <p class="hero-date h-in" style="--h:8">
-        <span>${weekday(cfg.weddingDate)} · ${cfg.weddingTimeLabel}</span>
+        <span>${weekday(cfg.weddingDate)} · ${cfg.heroTimeLabel || cfg.weddingTimeLabel}</span>
         <b>${day(cfg.weddingDate)} ${month(cfg.weddingDate)} ${year(cfg.weddingDate)}</b>
         ${cfg.venueCity ? `<em>${cfg.venueCity}</em>` : ''}
       </p>
