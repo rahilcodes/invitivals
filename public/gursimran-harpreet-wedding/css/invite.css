@@ -812,3 +812,28 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .bd-venue span{display:block}
 /* the family's hashtag, the invitation's last word */
 .closing-hashtag{margin:14px 0 4px;font-family:var(--caps);font-weight:600;font-size:1.02rem;letter-spacing:.3em;padding-left:.3em;color:var(--gold-2);text-shadow:0 1px 10px rgba(11,20,48,.6)}
+
+/* ── 2026-12-02 (client): three corrections ── */
+/* 1 · the G H monogram on the closing scene, more visible on the bright sky: a soft navy glow behind it, a fuller gold
+   ring, and the initials in warm gold with a fine dark edge (same place, same size, same design) */
+.closing .monogram::before{content:"";position:absolute;inset:-2px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle closest-side,rgba(11,20,48,.5) 0%,rgba(11,20,48,.42) 62%,rgba(11,20,48,.2) 84%,rgba(11,20,48,0) 100%)}
+.closing .monogram{filter:drop-shadow(0 6px 14px rgba(8,14,34,.45))}
+.closing .monogram-ring{stroke-width:2.3;filter:drop-shadow(0 0 .6px rgba(70,42,8,.95)) drop-shadow(0 0 5px rgba(240,200,120,.45))}
+.closing .monogram span{color:#f7dfa2;text-shadow:0 1px 0 rgba(70,42,8,.85),0 0 1px rgba(70,42,8,.9),0 2px 12px rgba(8,14,34,.75)}
+.closing .monogram i{color:#f0cf86;text-shadow:0 1px 0 rgba(70,42,8,.8)}
+/* 2 · the opening slide's scroll cue: in view at the lower left (clear of the couple and of the menu and music buttons on
+   the right), a slim navy-and-gold capsule with a gently falling chevron; it appears once the doors have opened and stays
+   until the guest scrolls (html.cue-away, js/app.js) */
+.scroll-cue{position:fixed;z-index:34;left:max(14px,calc(50% - var(--maxw) / 2 + 14px));right:auto;bottom:18px;transform:none;
+  width:30px;padding:11px 0 9px;gap:7px;border-radius:16px;color:var(--gold-2);
+  background:linear-gradient(180deg,rgba(26,40,82,.72),rgba(11,20,48,.82));border:1px solid rgba(231,200,122,.6);
+  box-shadow:0 8px 20px -8px rgba(8,14,34,.75);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .6s ease}
+.scroll-cue span{writing-mode:vertical-rl;font-size:.5rem;letter-spacing:.28em;line-height:1;font-weight:600}
+.scroll-cue i{width:8px;height:8px;background:none;border-right:1.5px solid var(--gold-2);border-bottom:1.5px solid var(--gold-2);
+  transform:rotate(45deg);margin-top:-2px;animation:cueDrop 1.8s ease-in-out infinite}
+@keyframes cueDrop{0%,100%{opacity:.45;transform:translateY(-3px) rotate(45deg)}55%{opacity:1;transform:translateY(3px) rotate(45deg)}}
+html.is-open .scroll-cue{opacity:1;pointer-events:auto;transition-delay:1.6s}
+html.is-open.cue-away .scroll-cue{opacity:0;pointer-events:none;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.scroll-cue i{animation:none}}

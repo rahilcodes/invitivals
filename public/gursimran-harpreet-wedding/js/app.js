@@ -79,6 +79,11 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true });
 
+/* 2026-12-02 (client): the opening slide's scroll cue sits in view at the lower left (css: "scroll cue in view") and
+   stays until the guest scrolls; it comes back at the very top */
+const cueState = () => document.documentElement.classList.toggle('cue-away', scrollY > 40);
+addEventListener('scroll', cueState, { passive: true });
+
 enhanceCalendarLinks();
 initCalendarAll(view);
 initMapLinks();
@@ -96,7 +101,7 @@ initIntro({
   filmMuted: !!view.intro.filmMuted,
   textAt: view.intro.textAt ?? 2,
   hold: view.intro.hold ?? 0,
-  onTap: () => { if (view.intro.filmMuted) { music.play(); } else music.prime(); },   // the song from the very first tap
+  onTap: () => { if (view.intro.filmMuted) { music.play(); } else music.prime(); },   // filmMuted:false (as the reference): only unlocked here
   onOpen: () => {
     window.scrollTo(0, 0);
     music.show();

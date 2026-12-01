@@ -116,6 +116,8 @@ export const weddingConfig = {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.webp',
     lastFrame: 'assets/intro-last.webp',
-    filmMuted: true,   // the client's song starts with the opening tap and plays under the film
+    /* 2026-12-02 (client): as /amandeep-ishpreet-wedding/ — the film plays with its OWN sound; the client's song is only
+       unlocked in the tap and starts when the doors hand over to the first slide */
+    filmMuted: false,
   },
 };
