@@ -95,7 +95,7 @@ initIntro({
   onOpen: () => {
     window.scrollTo(0, 0);
     music.show();
-    setTimeout(() => music.play(), 700); // let the film's audio hand over first
+    music.play();   // 2026-12-02 (client): the song starts the moment the first slide appears (the film is paused at this point)
     menu.show();
     enhanceCalendarLinks();
     initReveals();

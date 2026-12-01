@@ -126,7 +126,7 @@ export const weddingConfig = {
   },
   contacts: null,
 
-  music: 'assets/audio/music.mp3',
+  music: 'assets/audio/music-2026-12-01.mp3',   // the client's new song (WhatsApp audio, 2026-12-02)
   intro: {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.webp',
