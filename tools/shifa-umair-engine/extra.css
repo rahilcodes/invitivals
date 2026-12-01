@@ -85,3 +85,28 @@
 @media (hover: hover) { .info__row:hover .info__ico { filter: brightness(1.08); } }
 .info__row:focus-visible { outline: 2px solid #b98a3e; outline-offset: 3px; border-radius: 6px; }
 .info__row:active { transform: scale(.98); }
+
+/* ------------------------------------------------------------
+   2 Dec 2026 (client): "Tap to open" over the one plaque of the Function slide (friends · Shifa's own). The words stay
+   still (no text moves); a warm glow breathes through them and a small gold chevron nods towards the plaque.
+   ------------------------------------------------------------ */
+.tap-hint {
+  z-index: 6; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: calc(var(--s) * 7); text-align: center;
+}
+.tap-hint span {
+  font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: calc(var(--s) * 28);
+  letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: #5c0f18; line-height: 1;
+  animation: tapGlow 2.6s ease-in-out infinite;
+}
+.tap-hint i {
+  display: block; width: calc(var(--s) * 15); height: calc(var(--s) * 15);
+  border-right: calc(var(--s) * 3.2) solid #a8783a; border-bottom: calc(var(--s) * 3.2) solid #a8783a;
+  transform: rotate(45deg); animation: tapNod 2.6s ease-in-out infinite;
+}
+@keyframes tapGlow {
+  0%, 100% { opacity: .8; text-shadow: 0 0 0 rgba(214, 160, 70, 0); }
+  50% { opacity: 1; text-shadow: 0 0 calc(var(--s) * 10) rgba(214, 160, 70, .85), 0 0 calc(var(--s) * 2) rgba(255, 236, 190, .9); }
+}
+@keyframes tapNod { 0%, 100% { opacity: .45; transform: translateY(-25%) rotate(45deg); } 50% { opacity: 1; transform: translateY(25%) rotate(45deg); } }
+@media (prefers-reduced-motion: reduce) { .tap-hint span, .tap-hint i { animation: none; opacity: 1; } }

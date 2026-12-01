@@ -22,7 +22,7 @@ window.INVITE = {
       "time": "19:00",
       "hours": 4,
       "venue": {
-        "name": "Sterling Wedding Plaza Hall",
+        "name": "Sterling Plaza Wedding Hall",
         "address": ""
       },
       "dress": "Green, Pink",

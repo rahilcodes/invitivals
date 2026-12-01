@@ -122,12 +122,13 @@ const NAMES = (top) => [
 ];
 /* under the names (client, 1 Dec 2026): the tagline, then the date "Saturday / 26.12.2026", all above the couple's
    turban (y ≈ 876) */
-const COVER_FOOT = [
+const coverFoot = (date) => [
   rule(286, 712, 220),
   text(170, 738, 453, 56, 'TOGETHER IN FAITH<br>FOREVER IN LOVE', caps(20, MAROON, .16) + 'line-height:1.45'),
   text(250, 800, 293, 24, 'SATURDAY', caps(18, MAROON, .26)),
-  text(220, 824, 353, 40, '26.12.2026', caps(31, DEEP, .14) + 'font-weight:600'),
+  text(220, 824, 353, 40, date, caps(31, DEEP, .14) + 'font-weight:600'),
 ];
+const COVER_FOOT = coverFoot('26.12.2026');
 const UNION = text(200, 372, 393, 64, 'CELEBRATING<br>THE UNION OF', caps(21, MAROON, .16) + 'line-height:1.5');
 const UNION_HOLE = [268, 370, 258, 66];            // "Together with our families" as painted
 const TAGLINE_HOLE = [262, 798, 270, 88];          // "Together in faith / forever in love" and the rule under it
@@ -149,16 +150,15 @@ export const PLATES_DEF = {
 
   /* ── MAIN of Shifa's own invitation: its approved wording as painted ("Together with our families", the tagline);
      only the names change to the reference's script (1 Dec 2026) ── */
+  /* 2 Dec 2026 (client): the date was missing here — "Saturday 26-12-2026" is added under the names, laid out exactly as
+     the family cover's foot (the painted tagline is rebuilt and lettered again above the date, so nothing crowds) */
   async mainPersonal() {
     const clean = await rebuild('mainPersonal', orig('main'), [
-      { holes: [NAMES_HOLE], keep: ORNAMENT },
+      { holes: [NAMES_HOLE, TAGLINE_HOLE], keep: ORNAMENT },
       { holes: [OLD_SIL], isGround: (r, g, b) => lum(r, g, b) > 105 && sat(r, g, b) < 120, tex: 6 },
     ]);
     return { W: 793, H: 1600, src: clean, photos: [...await mainCouple(), await foreground()], css: RULE_CSS,
-      html: [text(130, 452, 533, 136, 'Shifa', names(112) + 'padding-top:12px'),
-        text(336, 580, 120, 56, '&amp;', "font:400 58px/1 'Great Vibes',cursive;color:#a87a2c;padding-top:6px"),
-        text(110, 632, 573, 110, 'Mohammad Umair', names(84) + 'padding-top:10px;word-spacing:.22em'),
-        rule(286, 768, 220)].join('\n') };
+      html: [...NAMES(442), ...coverFoot('26-12-2026')].join('\n') };
   },
 
   /* ── MAIN for friends: no Bismillah, no "In the name of Allah", no mosques or minarets; the client's own words ── */
@@ -188,7 +188,7 @@ export const PLATES_DEF = {
   messageFamily: () => message({
     name: 'messageFamily', heading: 'You’re Invited',
     paras: ['With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our beloved daughter',
-      COUPLE_LINE('to'),
+      COUPLE_STACK('to'),                         // 2 Dec 2026 (client's Canva): Shifa / to / Mohammad Umair, each on its own line
       'Your gracious presence and heartfelt duas will add warmth and blessings to their new beginning.'],
     pre: 'With love,', sign: 'Parvez &amp; Nazima', fs: 29,
   }),
@@ -203,7 +203,7 @@ export const PLATES_DEF = {
   messagePersonal: () => message({
     name: 'messagePersonal', heading: 'I’m so happy to share<br>that I’m getting married!', headingFs: 58,
     paras: ['As I step into this new chapter of my life, having you there to celebrate and share your best wishes would mean the world to me.',
-      '<i>Please consider this a personal invitation—I can’t wait to celebrate with you!</i>'],
+      '<i>Please accept this as a personal invitation—I can’t wait to celebrate with you!</i>'],   // client's wording, 2 Dec 2026
     pre: 'With love,', sign: 'Shifa', fs: 32,
   }),
 
@@ -261,8 +261,10 @@ export const PLATES_DEF = {
   },
 
   /* ── FUNCTION (friends · Shifa's own): the same page with one plaque, the cloche, centred; heading "Function" ── */
-  functionsFriends: () => onePlaque('functionsFriends', 'Wedding Celebration'),
-  functionsPersonal: () => onePlaqueCompact('functionsPersonal', 'Dawat-e-Ishq'),
+  /* 2 Dec 2026 (client): both one-plaque pages compact, the plaque a little lower with a live "Tap to open" above it
+     (js: the pages tool); the friends' cloche gives way to the wedding emblem as well */
+  functionsFriends: () => onePlaqueCompact('functionsFriends', 'Wedding Celebration', 704),
+  functionsPersonal: () => onePlaqueCompact('functionsPersonal', 'Dawat-e-Ishq', 704),
 
   /* ── RANG-E-NOOR (the design's colourful tassel scene; dress code green & pink) ── */
   async rangeNoor() {
@@ -296,7 +298,11 @@ export const PLATES_DEF = {
 /* "Shifa to Mohammad Umair": the couple alone on their own line, in the names' script; it never wraps (the painting
    scales as one picture, so it stays one line on every screen) */
 const COUPLE_LINE = (joiner) => `<span class="couple-line">Shifa <em>${joiner}</em> Mohammad Umair</span>`;
-const COUPLE_CSS = `.couple-line{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:1.72em;line-height:1.15;color:#5c0f18;white-space:nowrap;word-spacing:.12em;-webkit-text-stroke:.45px #5c0f18;margin:.08em 0 .02em}
+const COUPLE_STACK = (joiner) => `<span class="couple-stack"><span>Shifa</span><em>${joiner}</em><span>Mohammad Umair</span></span>`;
+const COUPLE_CSS = `.couple-stack{display:flex;flex-direction:column;align-items:center;margin:.05em 0}
+  .couple-stack span{font-family:'Great Vibes',cursive;font-weight:400;font-size:1.72em;line-height:1.1;color:#5c0f18;white-space:nowrap;word-spacing:.12em;-webkit-text-stroke:.45px #5c0f18}
+  .couple-stack em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.4em;line-height:1;color:#6a2a1c;margin:0 0 .04em}
+  .couple-line{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:1.72em;line-height:1.15;color:#5c0f18;white-space:nowrap;word-spacing:.12em;-webkit-text-stroke:.45px #5c0f18;margin:.08em 0 .02em}
   .couple-line em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:.5em;-webkit-text-stroke:0;color:#7a4a26;vertical-align:.18em;margin:0 .12em}`;
 /* a plaque's wording: the name and its date as one group, centred in the velvet right of the plaque's emblem
    (x 300–574), the group's middle on the velvet's middle; the date sits clear of the script's descenders */
@@ -369,7 +375,7 @@ async function cutRows(src, a, b, blend) {
   await sharp(out, { raw: { width: W, height: H2, channels: 3 } }).png().toFile(file);
   return file;
 }
-async function onePlaqueCompact(name, title) {
+async function onePlaqueCompact(name, title, top = 678) {
   const W = 689, short = await cutRows(orig('functions'), CUT_A, CUT_B, CUT_BLEND), H = 1600 - (CUT_B - CUT_A);
   const plaques = await celebrationPlaques();
   /* "Our" and "Functions" each get their own hole inside the arch (the arch's curve is never touched), then the subtitle and
@@ -379,7 +385,7 @@ async function onePlaqueCompact(name, title) {
     { holes: [[258, 222, 190, 96], [[114, 440], [114, 340], [176, 292], [345, 284], [345, 316], [572, 316], [572, 416], [345, 416], [345, 440]], [165, 428, 370, 64],
       [[84, 526], [622, 526], [622, 1040 - up], [616, 1040 - up], [616, 1240 - up], [84, 1240 - up]]] },
   ]);
-  const top = 678, plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
+  const plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
   return {
     W, H, src: clean, css: RULE_CSS,
     photos: [{ file: plaques, crop: { left: 56, top: 1036, width: 560, height: 164 }, x: 56, y: top, w: 560, h: 164, mask: plMask(560, 164) }],

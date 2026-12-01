@@ -34,7 +34,7 @@ const MAP = {
 };
 const PAIR = 'Shifa & Mohammad Umair';
 const EV = {
-  rangeNoor: { title: 'Rang-e-Noor', date: '2026-12-22', time: '19:00', hours: 4, venue: { name: 'Sterling Wedding Plaza Hall', address: '' },
+  rangeNoor: { title: 'Rang-e-Noor', date: '2026-12-22', time: '19:00', hours: 4, venue: { name: 'Sterling Plaza Wedding Hall', address: '' },   // client's correction, 2 Dec 2026 (was "Sterling Wedding Plaza Hall")
     dress: 'Green, Pink', mapsUrl: MAP.rang, calTitle: `Rang-e-Noor – ${PAIR}`,
     calDetails: `Rang-e-Noor, the first of the wedding celebrations of ${PAIR}. With love, Parvez & Nazima.` },
   quboolHai: { title: 'Qubool Hai', date: '2026-12-24', time: '16:00', hours: 6.5, times: [['Nikah', '16:00'], ['Dinner Gathering', '19:30']],
@@ -95,14 +95,14 @@ const PAGES = [
 const P = {
   main: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Celebrating the union of Shifa and Mohammad Umair. Together in faith, forever in love. Saturday, 26.12.2026. You are warmly invited to our wedding celebrations.' },
   mainFriends: { W: 793, H: 1600, dark: true, alt: 'With gratitude to the Almighty. Celebrating the union of Shifa and Mohammad Umair. Together in faith, forever in love. Saturday, 26.12.2026. You are warmly invited to our wedding celebrations.' },
-  mainPersonal: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Together with our families, Shifa and Mohammad Umair. Together in faith, forever in love. You are warmly invited to our wedding celebrations.' },
+  mainPersonal: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Together with our families, Shifa and Mohammad Umair. Together in faith, forever in love. Saturday, 26-12-2026. You are warmly invited to our wedding celebrations.' },
   messageFamily: { W: 733, H: 1100, alt: 'You’re invited. With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our beloved daughter Shifa to Mohammad Umair. Your gracious presence and heartfelt duas will add warmth and blessings to their new beginning. With love, Parvez and Nazima.' },
   messageFriends: { W: 733, H: 1100, alt: 'You’re invited. With immense joy, we invite you and your family to celebrate the wedding of our daughter Shifa and Mohammad Umair. Your friendship has always meant so much to us, and we would truly love to have you there to bless the couple as they begin this new chapter together. Please consider this as a personal invitation, we can’t wait to celebrate with you! Warmly, Parvez and Nazima Kazi.' },
-  messagePersonal: { W: 733, H: 1100, alt: 'I’m so happy to share that I’m getting married! As I step into this new chapter of my life, having you there to celebrate and share your best wishes would mean the world to me. Please consider this a personal invitation, I can’t wait to celebrate with you! With love, Shifa.' },
+  messagePersonal: { W: 733, H: 1100, alt: 'I’m so happy to share that I’m getting married! As I step into this new chapter of my life, having you there to celebrate and share your best wishes would mean the world to me. Please accept this as a personal invitation, I can’t wait to celebrate with you! With love, Shifa.' },
   scratch: { W: 900, H: 1600, dark: true, alt: 'A date written for us. Scratch to reveal our special date.' },
   functions: { W: 689, H: 1600, alt: 'Our Functions. Three beautiful occasions, one blessed journey: Rang-e-Noor, Tuesday 22 December; Qubool Hai, Thursday 24 December; Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
-  functionsFriends: { W: 689, H: 1600, alt: 'Function. Wedding Celebration, Saturday 26 December. Your presence will make our days more special.' },
-  functionsPersonal: { W: 689, H: 1344, fnTop: 692, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
+  functionsFriends: { W: 689, H: 1344, fnTop: 718, tap: true, alt: 'Function. Wedding Celebration, Saturday 26 December. Your presence will make our days more special.' },
+  functionsPersonal: { W: 689, H: 1344, fnTop: 718, tap: true, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
   duaFamily: { W: 733, H: 1600, alt: 'BarakAllahu lakuma. Dua for the couple. Your heartfelt duas mean the world to us. Please take a moment to send your blessings and prayers for our future. Thank you for being a part of our journey and for your love, support and duas. Your presence means the world to us. Parvez and Nazima.' },
   countdown: { W: 628, H: 1600, dark: true, ref: true, alt: 'The wait is almost over. Some moments are worth the wait.' },
   thanksFamily: { W: 733, H: 560, alt: 'Thank you. We sincerely thank you for being a part of our happiness. Your presence, love and blessings will make these celebrations even more memorable. With love, Parvez and Nazima.' },
@@ -194,7 +194,8 @@ ${close}`;
 ${close}`;
     case 'functions': return `${open(4, 6)}
       <i class="glow" style="--gx:7%;--gy:24%;--gs:34"></i>
-${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:72;--y:${(page.fns.length === 1 ? [p.fnTop || 804] : [614, 804, 994])[i]};--w:536;--h:136" aria-label="Open ${page.events[f].title}"><i></i></button>`).join('\n')}
+${p.tap ? `      <p class="ov tap-hint" style="--x:144;--y:636;--w:401;--h:58" aria-hidden="true"><span>Tap to open</span><i></i></p>
+` : ''}${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:72;--y:${(page.fns.length === 1 ? [p.fnTop || 804] : [614, 804, 994])[i]};--w:536;--h:136" aria-label="Open ${page.events[f].title}"><i></i></button>`).join('\n')}
 ${close}`;
     case 'dua': return `${open(4, 6)}
       <i class="glow" style="--gx:50%;--gy:7.5%;--gs:34"></i>
