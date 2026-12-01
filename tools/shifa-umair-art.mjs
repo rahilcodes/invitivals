@@ -248,8 +248,10 @@ export const PLATES_DEF = {
     const ITEMS = [['Rang-e-Noor', 'TUESDAY · 22 DECEMBER'], ['Qubool Hai', 'THURSDAY · 24 DECEMBER'], ['Dawat-e-Ishq', 'SATURDAY · 26 DECEMBER']];
     const plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
     const photos = [], html = [];
+    const celebration = await celebrationPlaques();    // 2 Dec 2026: Dawat-e-Ishq's plaque without the cloche, the wedding emblem drawn on it
     PL.forEach(([x, y, w, h], i) => {
-      photos.push({ file: plaques, crop: { left: x, top: y, width: w, height: h }, x, y: TOPS[i], w, h, mask: plMask(w, h) });
+      photos.push({ file: i === 2 ? celebration : plaques, crop: { left: x, top: y, width: w, height: h }, x, y: TOPS[i], w, h, mask: plMask(w, h) });
+      if (i === 2) html.push(EMBLEM(x, TOPS[i]));
       html.push(...plaqueText(TOPS[i], ...ITEMS[i]));
     });
     return {
@@ -260,7 +262,7 @@ export const PLATES_DEF = {
 
   /* ── FUNCTION (friends · Shifa's own): the same page with one plaque, the cloche, centred; heading "Function" ── */
   functionsFriends: () => onePlaque('functionsFriends', 'Wedding Celebration'),
-  functionsPersonal: () => onePlaque('functionsPersonal', 'Dawat-e-Ishq'),
+  functionsPersonal: () => onePlaqueCompact('functionsPersonal', 'Dawat-e-Ishq'),
 
   /* ── RANG-E-NOOR (the design's colourful tassel scene; dress code green & pink) ── */
   async rangeNoor() {
@@ -316,6 +318,72 @@ async function onePlaque(name, title) {
     W, H, src: clean, css: RULE_CSS,
     photos: [{ file: plaques, crop: { left: 56, top: 1036, width: 560, height: 164 }, x: 56, y: top, w: 560, h: 164, mask: plMask(560, 164) }],
     html: [text(110, 290, 470, 150, 'Function', script(112, DEEP) + 'padding-top:16px'), rule(240, 460, 210), ...plaqueText(top, title, 'SATURDAY · 26 DECEMBER')].join('\n'),
+  };
+}
+
+/* ── 2 Dec 2026 (client): the serving-dish emblem (the design's Valima cloche) is replaced on the family and personal
+   invitations by a wedding emblem: a gold Mughal arch (the design's own arch) over two joined hearts, with a few glints.
+   The velvet under the old cloche is rebuilt first (no patch), then the emblem is drawn in its place. ── */
+const CLOCHE_HOLE = [150, 1062, 172, 112];        // the cloche on the design's Valima plaque (plaque at 56,1036), velvet only
+const celebrationPlaques = () => rebuild('functions-plaques-celebration', orig('functions'), [
+  { holes: [[305, 560, 258, 106], [318, 890, 240, 112], [318, 1056, 240, 120]], isGround: DARK(120), keep: GOLD_FRAME, tex: 5, feather: 8 },
+  { holes: [CLOCHE_HOLE], isGround: DARK(120), tex: 5, feather: 8 },
+]);
+/* the emblem in the plaque's own pixels: its box is where the cloche stood (x 104–260, y 26–138 of the 560×164 plaque) */
+const EMBLEM = (plaqueX, plaqueY) => {
+  const g = `<linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c8"/><stop offset=".35" stop-color="#e7bd6a"/><stop offset=".7" stop-color="#a8732c"/><stop offset="1" stop-color="#f1d08a"/></linearGradient>
+    <linearGradient id="eh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#e2b25e"/><stop offset="1" stop-color="#9a6526"/></linearGradient>
+    <filter id="es" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#1a0204" flood-opacity=".75"/></filter>`;
+  const arch = 'M24 104 V56 C24 40 38 30 52 24 C62 20 70 13 78 4 C86 13 94 20 104 24 C118 30 132 40 132 56 V104';
+  const inner = 'M33 104 V58 C33 45 45 37 57 32 C66 28 72 23 78 16 C84 23 90 28 99 32 C111 37 123 45 123 58 V104';
+  const heart = (cx, cy, s) => `<path transform="translate(${cx} ${cy}) scale(${s})" d="M0 9 C-2 6 -12 1 -12 -6 C-12 -11 -8 -14 -4.5 -14 C-2 -14 -.6 -12.6 0 -11 C.6 -12.6 2 -14 4.5 -14 C8 -14 12 -11 12 -6 C12 1 2 6 0 9 Z"/>`;
+  const glint = (x, y, r) => `<path d="M${x} ${y - r} L${x + r * .22} ${y - r * .22} L${x + r} ${y} L${x + r * .22} ${y + r * .22} L${x} ${y + r} L${x - r * .22} ${y + r * .22} L${x - r} ${y} L${x - r * .22} ${y - r * .22} Z"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 112" width="156" height="112" style="display:block;overflow:visible"><defs>${g}</defs>
+    <g filter="url(#es)">
+      <path d="${arch}" fill="none" stroke="url(#eg)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${inner}" fill="none" stroke="url(#eg)" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1.2 3.2" opacity=".85"/>
+      <circle cx="78" cy="-1" r="3.4" fill="url(#eh)"/>
+      <rect x="17.5" y="56" width="13" height="4.2" rx="1.4" fill="url(#eg)"/><rect x="125.5" y="56" width="13" height="4.2" rx="1.4" fill="url(#eg)"/>
+      <rect x="10" y="102" width="136" height="6.5" rx="3.2" fill="url(#eg)"/>
+      <rect x="20" y="96.5" width="116" height="4" rx="2" fill="url(#eg)" opacity=".95"/>
+      <g fill="url(#eh)">${heart(67, 68, 1.8)}${heart(91, 72, 1.5)}</g>
+      <g fill="none" stroke="#5a1a10" stroke-width=".6" opacity=".55">${heart(67, 68, 1.8)}${heart(91, 72, 1.5)}</g>
+      <g fill="#fff0c4">${glint(48, 44, 5.2)}${glint(110, 48, 4.2)}${glint(78, 33, 3.4)}</g>
+    </g></svg>`;
+  return text(plaqueX + 104, plaqueY + 26, 156, 112, svg, 'display:block');
+};
+
+/* ── FUNCTION (Shifa's own, 2 Dec 2026): the client found the empty parchment above and below the one plaque too much.
+   The arch is made shorter at its source: a band of plain pillar (rows CUT_A–CUT_B of the design's painting, chosen where the
+   side borders match best; nothing but plain pillar and one loose petal is in it) is taken out and the two edges blended,
+   then the ground is rebuilt as before. The plaque sits midway between the heading's heart and the closing line. ── */
+const CUT_A = 570, CUT_B = 826, CUT_BLEND = 10;
+async function cutRows(src, a, b, blend) {
+  const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, H = info.height, d = b - a, H2 = H - d, out = Buffer.alloc(W * H2 * 3);
+  for (let y = 0; y < H2; y++) {
+    const t = y < a - blend ? 0 : y >= a + blend ? 1 : (y - (a - blend)) / (2 * blend);
+    for (let i = 0; i < W * 3; i++) out[y * W * 3 + i] = Math.round(data[y * W * 3 + i] * (1 - t) + data[(y + d) * W * 3 + i] * t);
+  }
+  const file = path.join(TMP, 'functions-short.png');
+  await sharp(out, { raw: { width: W, height: H2, channels: 3 } }).png().toFile(file);
+  return file;
+}
+async function onePlaqueCompact(name, title) {
+  const W = 689, short = await cutRows(orig('functions'), CUT_A, CUT_B, CUT_BLEND), H = 1600 - (CUT_B - CUT_A);
+  const plaques = await celebrationPlaques();
+  /* "Our" and "Functions" each get their own hole inside the arch (the arch's curve is never touched), then the subtitle and
+     every plaque (rows above CUT_A unchanged; rows below moved up by CUT_B − CUT_A) */
+  const up = CUT_B - CUT_A;
+  const clean = await rebuild(name, short, [
+    { holes: [[258, 222, 190, 96], [[114, 440], [114, 340], [176, 292], [345, 284], [345, 316], [572, 316], [572, 416], [345, 416], [345, 440]], [165, 428, 370, 64],
+      [[84, 526], [622, 526], [622, 1040 - up], [616, 1040 - up], [616, 1240 - up], [84, 1240 - up]]] },
+  ]);
+  const top = 678, plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
+  return {
+    W, H, src: clean, css: RULE_CSS,
+    photos: [{ file: plaques, crop: { left: 56, top: 1036, width: 560, height: 164 }, x: 56, y: top, w: 560, h: 164, mask: plMask(560, 164) }],
+    html: [text(110, 290, 470, 150, 'Function', script(112, DEEP) + 'padding-top:16px'), rule(240, 460, 210), EMBLEM(56, top), ...plaqueText(top, title, 'SATURDAY · 26 DECEMBER')].join('\n'),
   };
 }
 

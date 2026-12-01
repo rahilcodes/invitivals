@@ -468,8 +468,9 @@
   function openEnvelope() {
     if (opened) return;
     opened = true;
-    startMusic();                                   // inside the tap: the browser allows sound now
-    playMusic();                                    // the client's song begins with the opening (1 Dec 2026), not after the film
+    startMusic();                                   // inside the tap: unlocked now, heard after the film (as the reference)
+    /* 2 Dec 2026 (client): as https://invitivals.com/muslim-premium-red/ — the film plays with its OWN sound; the client's
+       song starts only when the invitation's first screen appears (handOff → playMusic), after the film has stopped */
     envelope.classList.add('is-opening');
     if (!film || reduceMotion) { handOff(); return; }
     film.addEventListener('ended', handOff);
@@ -477,7 +478,7 @@
     var stall = setTimeout(handOff, 16000);          // never strand a guest on a film that will not play
     film.addEventListener('ended', function () { clearTimeout(stall); });
     function playing() { envelope.classList.add('is-playing'); skipBtn.tabIndex = 0; }
-    film.muted = true;                              // the song is the opening's sound now
+    film.muted = false;                             // the film's own music, as the reference
     var p = film.play();
     if (p && p.then) {
       p.then(playing, function () {                 // sound refused: play the film silently instead

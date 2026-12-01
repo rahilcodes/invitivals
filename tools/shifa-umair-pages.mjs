@@ -102,7 +102,7 @@ const P = {
   scratch: { W: 900, H: 1600, dark: true, alt: 'A date written for us. Scratch to reveal our special date.' },
   functions: { W: 689, H: 1600, alt: 'Our Functions. Three beautiful occasions, one blessed journey: Rang-e-Noor, Tuesday 22 December; Qubool Hai, Thursday 24 December; Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
   functionsFriends: { W: 689, H: 1600, alt: 'Function. Wedding Celebration, Saturday 26 December. Your presence will make our days more special.' },
-  functionsPersonal: { W: 689, H: 1600, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
+  functionsPersonal: { W: 689, H: 1344, fnTop: 692, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
   duaFamily: { W: 733, H: 1600, alt: 'BarakAllahu lakuma. Dua for the couple. Your heartfelt duas mean the world to us. Please take a moment to send your blessings and prayers for our future. Thank you for being a part of our journey and for your love, support and duas. Your presence means the world to us. Parvez and Nazima.' },
   countdown: { W: 628, H: 1600, dark: true, ref: true, alt: 'The wait is almost over. Some moments are worth the wait.' },
   thanksFamily: { W: 733, H: 560, alt: 'Thank you. We sincerely thank you for being a part of our happiness. Your presence, love and blessings will make these celebrations even more memorable. With love, Parvez and Nazima.' },
@@ -194,7 +194,7 @@ ${close}`;
 ${close}`;
     case 'functions': return `${open(4, 6)}
       <i class="glow" style="--gx:7%;--gy:24%;--gs:34"></i>
-${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:72;--y:${(page.fns.length === 1 ? [804] : [614, 804, 994])[i]};--w:536;--h:136" aria-label="Open ${page.events[f].title}"><i></i></button>`).join('\n')}
+${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:72;--y:${(page.fns.length === 1 ? [p.fnTop || 804] : [614, 804, 994])[i]};--w:536;--h:136" aria-label="Open ${page.events[f].title}"><i></i></button>`).join('\n')}
 ${close}`;
     case 'dua': return `${open(4, 6)}
       <i class="glow" style="--gx:50%;--gy:7.5%;--gs:34"></i>
