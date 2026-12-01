@@ -6,12 +6,15 @@ window.INVITE = {
   "url": "https://invitivals.com/shifa-umair-family-wedding/",
   "timeZone": "Asia/Kolkata",
   "utcOffset": "+05:30",
-  "music": "assets/audio/background.mp3",
-  "musicVolume": 0.4,
-  "musicEndVolume": 0,
+  "music": "assets/audio/music.mp3",
+  "musicVolume": 0.5,
+  "musicEndVolume": 0.5,
   "mainEvent": "dawat",
-  "endSection": "thanks",
+  "endSection": "dua",
   "icsName": "Shifa-Umair-Dawat-e-Ishq.ics",
+  "dua": {
+    "endpoint": "dua.php"
+  },
   "events": {
     "rangeNoor": {
       "title": "Rang-e-Noor",

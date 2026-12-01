@@ -35,13 +35,14 @@ const orig = (n) => path.join(REF, n + '.jpg');
 const COUPLE = path.join(SRC, 'couple-cutout.png');
 const CW = 1199, CH = 1312;                                    // the couple picture's own size (never distorted)
 
-/* the design's palette and lettering. People's names are set in Parisienne (a script whose every letter
-   reads clearly: the client found Great Vibes' U and N hard to read); headings keep the design's script. */
+/* the design's palette and lettering. Since the client's revision of 1 Dec 2026 every name is set in the reference's
+   own script (Great Vibes, as "Ahmad & Layla" on https://invitivals.com/muslim-premium-red/), with the painted
+   lettering's fuller stroke; it replaces Parisienne (29 Nov), so the three invitations match the reference. */
 const MAROON = '#5a1219', INK = '#4a0d12', DEEP = '#5c0f18';
 const GOLD = 'linear-gradient(180deg,#f4dc9c 0%,#d9ae5c 45%,#b98a3a 70%,#e8c77e 100%)';
 const caps = (px, color = MAROON, ls = .14) => `font:500 ${px}px/1.35 Cinzel,serif;letter-spacing:${ls}em;color:${color};`;
 const script = (px, color = INK) => `font:400 ${px}px/1 'Great Vibes',cursive;color:${color};white-space:nowrap;`;
-const names = (px, color = INK) => `font:400 ${px}px/1.12 Parisienne,cursive;color:${color};white-space:nowrap;`;
+const names = (px, color = INK, bold = 0) => `font:400 ${px}px/1.12 'Great Vibes',cursive;color:${color};white-space:nowrap;word-spacing:.16em;-webkit-text-stroke:${(px * (.009 + bold)).toFixed(2)}px ${color};`;
 const serif = (px, color = INK, w = 500) => `font:${w} ${px}px/1.42 'Cormorant Garamond',serif;color:${color};`;
 const italic = (px, color = '#6a2a1c') => `font:italic 500 ${px}px/1.3 'Cormorant Garamond',serif;color:${color};`;
 const goldText = `background:${GOLD};-webkit-background-clip:text;background-clip:text;color:transparent;`;
@@ -112,33 +113,59 @@ async function mainCouple() {
   return [{ file: c.buf, x, y, w: c.w, h: c.h }];
 }
 
-/* the bride's and groom's names on the cover: one clear line each, well inside the lanterns */
+/* the bride's and groom's names on the cover: one clear line each, well inside the lanterns; the gold ampersand
+   in the reference's script, as "Ahmad & Layla" */
 const NAMES = (top) => [
-  text(130, top, 533, 140, 'Shifa', names(116) + 'padding-top:10px'),
-  text(346, top + 134, 100, 50, '&amp;', "font:italic 500 48px/1 'Cormorant Garamond',serif;color:#a87a2c;"),
-  text(118, top + 182, 557, 118, 'Mohammad Umair', names(80) + 'padding-top:8px'),
+  text(130, top, 533, 128, 'Shifa', names(112) + 'padding-top:12px'),
+  text(336, top + 120, 120, 56, '&amp;', "font:400 58px/1 'Great Vibes',cursive;color:#a87a2c;padding-top:6px"),
+  text(110, top + 168, 573, 104, 'Mohammad Umair', names(84) + 'padding-top:10px;word-spacing:.22em'),
 ];
+/* under the names (client, 1 Dec 2026): the tagline, then the date "Saturday / 26.12.2026", all above the couple's
+   turban (y ≈ 876) */
+const COVER_FOOT = [
+  rule(286, 712, 220),
+  text(170, 738, 453, 56, 'TOGETHER IN FAITH<br>FOREVER IN LOVE', caps(20, MAROON, .16) + 'line-height:1.45'),
+  text(250, 800, 293, 24, 'SATURDAY', caps(18, MAROON, .26)),
+  text(220, 824, 353, 40, '26.12.2026', caps(31, DEEP, .14) + 'font-weight:600'),
+];
+const UNION = text(200, 372, 393, 64, 'CELEBRATING<br>THE UNION OF', caps(21, MAROON, .16) + 'line-height:1.5');
+const UNION_HOLE = [268, 370, 258, 66];            // "Together with our families" as painted
+const TAGLINE_HOLE = [262, 798, 270, 88];          // "Together in faith / forever in love" and the rule under it
 
 export const PLATES_DEF = {
   /* ── MAIN with the design's Bismillah (family + Shifa's own): only the names and the couple change ── */
   async main() {
     const clean = await rebuild('main', orig('main'), [
-      { holes: [NAMES_HOLE], keep: ORNAMENT },
+      { holes: [NAMES_HOLE, UNION_HOLE, TAGLINE_HOLE], keep: ORNAMENT },
       { holes: [OLD_SIL], isGround: (r, g, b) => lum(r, g, b) > 105 && sat(r, g, b) < 120, tex: 6 },   // the palace's haze carries through where the old couple stood
     ]);
     return {
       W: 793, H: 1600, src: clean,
       photos: [...await mainCouple(), await foreground()],
       css: RULE_CSS,
-      html: [...NAMES(452), rule(286, 768, 220)].join('\n'),
+      html: [UNION, ...NAMES(442), ...COVER_FOOT].join('\n'),
     };
+  },
+
+  /* ── MAIN of Shifa's own invitation: its approved wording as painted ("Together with our families", the tagline);
+     only the names change to the reference's script (1 Dec 2026) ── */
+  async mainPersonal() {
+    const clean = await rebuild('mainPersonal', orig('main'), [
+      { holes: [NAMES_HOLE], keep: ORNAMENT },
+      { holes: [OLD_SIL], isGround: (r, g, b) => lum(r, g, b) > 105 && sat(r, g, b) < 120, tex: 6 },
+    ]);
+    return { W: 793, H: 1600, src: clean, photos: [...await mainCouple(), await foreground()], css: RULE_CSS,
+      html: [text(130, 452, 533, 136, 'Shifa', names(112) + 'padding-top:12px'),
+        text(336, 580, 120, 56, '&amp;', "font:400 58px/1 'Great Vibes',cursive;color:#a87a2c;padding-top:6px"),
+        text(110, 632, 573, 110, 'Mohammad Umair', names(84) + 'padding-top:10px;word-spacing:.22em'),
+        rule(286, 768, 220)].join('\n') };
   },
 
   /* ── MAIN for friends: no Bismillah, no "In the name of Allah", no mosques or minarets; the client's own words ── */
   async mainFriends() {
     const clean = await rebuild('mainFriends', orig('main'), [
       /* Bismillah · "In the name of Allah …" and its rule · the old names · "Together in faith …" */
-      { holes: [[[214, 158], [616, 158], [616, 280], [642, 280], [642, 370], [158, 370], [158, 280], [214, 280]], NAMES_HOLE, [290, 795, 250, 90]], keep: ORNAMENT },
+      { holes: [[[214, 158], [616, 158], [616, 280], [642, 280], [642, 370], [158, 370], [158, 280], [214, 280]], NAMES_HOLE, UNION_HOLE, TAGLINE_HOLE], keep: ORNAMENT },
       /* the palace, domes, minarets and palms: every one of their pixels goes (sunlit gold included); only vivid
          colour is protected, and the lantern at the right foot stays outside */
       { holes: [SKYLINE], keep: COLOURFUL },
@@ -147,12 +174,12 @@ export const PLATES_DEF = {
       W: 793, H: 1600, src: clean,
       photos: [...await mainCouple(), await foreground()],
       css: RULE_CSS,
-      html: [                                                // "Together with our families" stays, as painted
-        text(150, 200, 493, 92, 'With immense joy', names(62, DEEP) + 'padding-top:6px'),
-        rule(276, 314, 240),
-        ...NAMES(452),
-        rule(286, 768, 220),
-        text(180, 800, 433, 62, 'SATURDAY<br>26 DECEMBER 2026', caps(21, MAROON, .16) + 'line-height:1.5'),
+      html: [                                                // the client's words of 1 Dec 2026, in the cover's order
+        text(150, 186, 493, 124, 'With Gratitude<br>to the Almighty', script(60, DEEP) + 'padding-top:8px;line-height:1.08'),
+        rule(276, 318, 240),
+        UNION,
+        ...NAMES(442),
+        ...COVER_FOOT,
       ].join('\n'),
     };
   },
@@ -160,17 +187,18 @@ export const PLATES_DEF = {
   /* ── THE INVITATION (the design's Dua page, top): the client's words, exactly ── */
   messageFamily: () => message({
     name: 'messageFamily', heading: 'You’re Invited',
-    paras: ['With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our daughter <b>Shifa</b> with <b>Mohammad Umair</b> on Saturday, 26th December 2026.',
-      'Your presence and sincere duas are the greatest blessings we could ask for as they begin this new chapter together.'],
-    sign: 'Parvez &amp; Nazima', fs: 29,
-    families: true,
+    paras: ['With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our beloved daughter',
+      COUPLE_LINE('to'),
+      'Your gracious presence and heartfelt duas will add warmth and blessings to their new beginning.'],
+    pre: 'With love,', sign: 'Parvez &amp; Nazima', fs: 29,
   }),
   messageFriends: () => message({
     name: 'messageFriends', heading: 'You’re Invited',
-    paras: ['With immense joy, we invite you and your family to celebrate the wedding of our daughter <b>Shifa</b> with <b>Mohammad Umair</b>.',
+    paras: ['With immense joy, we invite you and your family to celebrate the wedding of our daughter',
+      COUPLE_LINE('and'),
       'Your friendship has always meant so much to us, and we would truly love to have you there to bless the couple as they begin this new chapter together.',
-      '<i>Please consider this as a personal invitation—we can’t wait to celebrate with you!</i>'],
-    pre: 'Warmly,', sign: 'Parvez &amp; Nazima Kazi', fs: 28,
+      '<b>Please consider this as a personal invitation—we can’t wait to celebrate with you!</b>'],
+    pre: 'Warmly,', sign: 'Parvez &amp; Nazima Kazi', signBold: true, fs: 27,
   }),
   messagePersonal: () => message({
     name: 'messagePersonal', heading: 'I’m so happy to share<br>that I’m getting married!', headingFs: 58,
@@ -222,15 +250,17 @@ export const PLATES_DEF = {
     const photos = [], html = [];
     PL.forEach(([x, y, w, h], i) => {
       photos.push({ file: plaques, crop: { left: x, top: y, width: w, height: h }, x, y: TOPS[i], w, h, mask: plMask(w, h) });
-      const ty = TOPS[i] + (y === 536 ? 34 : 22);                  // the Manje plaque sits a little lower in its box
-      html.push(text(300, ty, 270, 62, ITEMS[i][0], script(i === 0 ? 54 : 58, '#f6e6cf') + 'text-shadow:0 2px 5px rgba(0,0,0,.55);padding-top:10px'));
-      html.push(text(296, ty + 66, 278, 26, ITEMS[i][1], caps(14.5, '#e9cc98', .14)));
+      html.push(...plaqueText(TOPS[i], ...ITEMS[i]));
     });
     return {
       W, H, src: clean, photos,
       html: [text(130, 434, 430, 62, 'THREE BEAUTIFUL OCCASIONS<br>ONE BLESSED JOURNEY', caps(19)), ...html].join('\n'),
     };
   },
+
+  /* ── FUNCTION (friends · Shifa's own): the same page with one plaque, the cloche, centred; heading "Function" ── */
+  functionsFriends: () => onePlaque('functionsFriends', 'Wedding Celebration'),
+  functionsPersonal: () => onePlaque('functionsPersonal', 'Dawat-e-Ishq'),
 
   /* ── RANG-E-NOOR (the design's colourful tassel scene; dress code green & pink) ── */
   async rangeNoor() {
@@ -261,9 +291,44 @@ export const PLATES_DEF = {
   celebration: () => banquet('celebration', 'Wedding<br>Celebration', 80),
 };
 
+/* "Shifa to Mohammad Umair": the couple alone on their own line, in the names' script; it never wraps (the painting
+   scales as one picture, so it stays one line on every screen) */
+const COUPLE_LINE = (joiner) => `<span class="couple-line">Shifa <em>${joiner}</em> Mohammad Umair</span>`;
+const COUPLE_CSS = `.couple-line{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:1.72em;line-height:1.15;color:#5c0f18;white-space:nowrap;word-spacing:.12em;-webkit-text-stroke:.45px #5c0f18;margin:.08em 0 .02em}
+  .couple-line em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:.5em;-webkit-text-stroke:0;color:#7a4a26;vertical-align:.18em;margin:0 .12em}`;
+/* a plaque's wording: the name and its date as one group, centred in the velvet right of the plaque's emblem
+   (x 300–574), the group's middle on the velvet's middle; the date sits clear of the script's descenders */
+const plaqueText = (top, name, date) => [
+  text(302, top + 26, 270, 66, name, script(50, '#f6e6cf') + 'text-shadow:0 2px 5px rgba(0,0,0,.55);padding-top:12px'),
+  text(302, top + 100, 270, 24, date, caps(14.5, '#e9cc98', .14)),
+];
+async function onePlaque(name, title) {
+  const W = 689, H = 1600;
+  const plaques = await rebuild('functions-plaques', orig('functions'), [
+    { holes: [[305, 560, 258, 106], [318, 890, 240, 112], [318, 1056, 240, 120]], isGround: DARK(120), keep: GOLD_FRAME, tex: 5, feather: 8 },
+  ]);
+  /* the painted heading "Our Functions", the subtitle and every plaque go; "Function" is lettered in the heading's place */
+  const clean = await rebuild(name, orig('functions'), [
+    { holes: [[96, 222, 500, 276], [[84, 526], [622, 526], [622, 680], [608, 680], [608, 752], [622, 752], [622, 1040], [616, 1040], [616, 1240], [84, 1240]]] },
+  ]);
+  const top = 790, plMask = (w, h) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><filter id="b"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="${w}" height="${h}" fill="black"/><rect x="7" y="7" width="${w - 14}" height="${h - 14}" rx="26" fill="white" filter="url(#b)"/></svg>`;
+  return {
+    W, H, src: clean, css: RULE_CSS,
+    photos: [{ file: plaques, crop: { left: 56, top: 1036, width: 560, height: 164 }, x: 56, y: top, w: 560, h: 164, mask: plMask(560, 164) }],
+    html: [text(110, 290, 470, 150, 'Function', script(112, DEEP) + 'padding-top:16px'), rule(240, 460, 210), ...plaqueText(top, title, 'SATURDAY · 26 DECEMBER')].join('\n'),
+  };
+}
+
+/* ── the design's whole Dua page (family, client 1 Dec 2026): "Dua for the Couple" with its box and Send Dua, and
+   "Thank You", exactly as the reference; only "Ahmad & Layla" becomes "Parvez & Nazima" ── */
+PLATES_DEF.duaFamily = async () => {
+  const clean = await rebuild('duaFamily', orig('dua'), [{ holes: [[[214, 1390], [530, 1390], [530, 1482], [300, 1482], [300, 1458], [214, 1458]]], keep: COLOURFUL }]);
+  return { W: 733, H: 1600, src: clean, html: text(196, 1398, 342, 64, 'Parvez &amp; Nazima', names(50, DEEP) + 'padding-top:8px') };
+};
+
 /* the Dua page's arch with the client's message: the old wording, the dua box and its button lifted off the parchment */
 const MSG_HOLE = [[108, 256], [600, 256], [612, 365], [612, 890], [530, 932], [480, 952], [190, 952], [190, 875], [132, 870], [132, 742], [108, 742]];
-async function message({ name, heading, headingFs = 84, paras, pre = '', sign, fs: px = 28, families = false }) {
+async function message({ name, heading, headingFs = 84, paras, pre = '', sign, signBold = false, fs: px = 28, families = false }) {
   const base = path.join(TMP, 'message-src.png');
   await sharp(orig('dua')).extract({ left: 0, top: 0, width: 733, height: 1100 }).png().toFile(base);
   const clean = await rebuild('message', base, [
@@ -283,8 +348,8 @@ async function message({ name, heading, headingFs = 84, paras, pre = '', sign, f
   const html = [
     text(100, y0, 533, headH, heading, script(headingFs, DEEP) + 'padding-top:10px;line-height:1.12'),
     rule(246, y0 + headH + 4, 240),
-    text(cx, bodyY, w, bodyH, body, serif(px, '#3e1014') + 'white-space:normal;gap:16px;'),
-    text(190, signY, 352, signH, (pre ? `<span style="${italic(27)}">${pre}</span>` : '') + `<span>${sign}</span>`, names(54, DEEP) + 'gap:4px;padding-top:6px'),   // clear of the swan and the lantern
+    text(cx, bodyY, w, bodyH, body, serif(px, '#3e1014') + 'white-space:normal;gap:22px;line-height:1.5;'),   // a clear step between paragraphs (client, 1 Dec)
+    text(190, signY, 352, signH, (pre ? `<span style="${italic(27)}">${pre}</span>` : '') + `<span>${sign}</span>`, names(54, DEEP, signBold ? .014 : 0) + 'gap:4px;padding-top:6px'),   // clear of the swan and the lantern
   ];
   if (families) {
     const fy = signY + signH + 6, rowH = 94, fx = 206, fw = 340;          // clear of the swan (left) and the lantern (right)
@@ -295,7 +360,7 @@ async function message({ name, heading, headingFs = 84, paras, pre = '', sign, f
     ];
     html.push(...row(fy + 18, 'Shifa', 'Daughter of', 'Parvez &amp; Nazima'), ...row(fy + 18 + rowH, 'Mohammad Umair', 'Son of', 'Shahnawaz &amp; Roomana'));
   }
-  return { W: 733, H: 1100, src: clean, css: RULE_CSS + '.t b{font-weight:700;color:#5c0f18}.t i{font-style:italic}', html: html.join('\n') };
+  return { W: 733, H: 1100, src: clean, css: RULE_CSS + COUPLE_CSS + '.t b{font-weight:700;color:#5c0f18}.t i{font-style:italic}', html: html.join('\n') };
 }
 
 /* the Dua page's foot: "Thank You" (as painted), the client's note, and the sign-off — clear of the flowers either side */

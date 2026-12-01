@@ -54,9 +54,11 @@ const PAGES = [
     desc: 'With immense gratitude to Allah (SWT), Parvez & Nazima invite you and your family to the wedding of their daughter Shifa with Mohammad Umair: Rang-e-Noor 22 December, Qubool Hai 24 December and Dawat-e-Ishq 26 December 2026.',
     ogDesc: 'Rang-e-Noor 22 Dec · Qubool Hai 24 Dec · Dawat-e-Ishq 26 Dec 2026. Tap to open the invitation.',
     events: { rangeNoor: EV.rangeNoor, quboolHai: EV.quboolHai, dawat: EV.dawat },
-    mainEvent: 'dawat', endSection: 'thanks', icsName: 'Shifa-Umair-Dawat-e-Ishq.ics',
-    /* the design's Qur'an verse page (Az-Zariyat 51:49) was removed at the client's request, 29 Nov 2026 */
-    sections: ['main:main', 'invite:messageFamily', 'scratch:scratch', 'functions:functions', 'countdown:countdown', 'thanks:thanksFamily'],
+    mainEvent: 'dawat', endSection: 'dua', icsName: 'Shifa-Umair-Dawat-e-Ishq.ics',
+    /* the design's Qur'an verse page (Az-Zariyat 51:49) was removed at the client's request, 29 Nov 2026; on 1 Dec the
+       design's Dua page (Dua for the Couple + Thank You, "Parvez & Nazima") took the place of the earlier thank-you */
+    sections: ['main:main', 'invite:messageFamily', 'scratch:scratch', 'functions:functions', 'countdown:countdown', 'dua:duaFamily'],
+    dua: true,
     fns: ['rangeNoor', 'quboolHai', 'dawat'],
     og: { eyebrow: 'WEDDING INVITATION', lines: ['RANG-E-NOOR · 22 DEC', 'QUBOOL HAI · 24 DEC', 'DAWAT-E-ISHQ · 26 DEC 2026'] },
   },
@@ -68,8 +70,9 @@ const PAGES = [
     events: { celebration: { ...EV.dawat, title: 'Wedding Celebration', calTitle: `Wedding Celebration – ${PAIR}`,
       calDetails: `With immense joy, Parvez & Nazima Kazi invite you to celebrate the wedding of their daughter Shifa with Mohammad Umair.` } },
     mainEvent: 'celebration', endSection: 'thanks', icsName: 'Shifa-Umair-Wedding.ics',
-    sections: ['main:mainFriends', 'invite:messageFriends', 'details:celebration', 'countdown:countdown', 'thanks:thanksFriends'],
-    fns: [],
+    /* 1 Dec 2026: a "Function" slide whose plaque opens the Wedding Celebration page (as the family's functions) */
+    sections: ['main:mainFriends', 'invite:messageFriends', 'functions:functionsFriends', 'countdown:countdown', 'thanks:thanksFriends'],
+    fns: ['celebration'],
     og: { eyebrow: 'WEDDING CELEBRATION', lines: ['SATURDAY · 26 DECEMBER 2026', '7:30 PM · MEWAR VATIKA'] },
   },
   {
@@ -81,21 +84,26 @@ const PAGES = [
       calTitle: `Dawat-e-Ishq – ${PAIR}`,
       calDetails: 'I’m so happy to share that I’m getting married! Having you there to celebrate would mean the world to me. With love, Shifa.' } },
     mainEvent: 'dawat', endSection: 'thanks', icsName: 'Shifa-Dawat-e-Ishq.ics',
-    sections: ['main:main', 'invite:messagePersonal', 'scratch:scratch', 'details:dawat', 'countdown:countdown', 'thanks:thanksPersonal'],
-    fns: [],
+    /* 1 Dec 2026: a "Function" slide whose plaque opens the Dawat-e-Ishq page */
+    sections: ['main:mainPersonal', 'invite:messagePersonal', 'scratch:scratch', 'functions:functionsPersonal', 'countdown:countdown', 'thanks:thanksPersonal'],
+    fns: ['dawat'],
     og: { eyebrow: 'I’M GETTING MARRIED', lines: ['DAWAT-E-ISHQ', 'SATURDAY · 26 DECEMBER 2026 · 7:30 PM', 'MEWAR VATIKA, MIRA ROAD'] },
   },
 ];
 
 /* ── paintings: size, alt text, motion layers (cut live from the painting, as in the design) ── */
 const P = {
-  main: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Together with our families, Shifa and Mohammad Umair. Together in faith, forever in love. You are warmly invited to our wedding celebrations.' },
-  mainFriends: { W: 793, H: 1600, dark: true, alt: 'With immense joy. Together with our families, Shifa and Mohammad Umair. Saturday, 26 December 2026. You are warmly invited to our wedding celebrations.' },
-  messageFamily: { W: 733, H: 1100, alt: 'You’re invited. With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our daughter Shifa with Mohammad Umair on Saturday, 26th December 2026. Your presence and sincere duas are the greatest blessings we could ask for as they begin this new chapter together. Parvez and Nazima. Shifa, daughter of Parvez and Nazima. Mohammad Umair, son of Shahnawaz and Roomana.' },
-  messageFriends: { W: 733, H: 1100, alt: 'You’re invited. With immense joy, we invite you and your family to celebrate the wedding of our daughter Shifa with Mohammad Umair. Your friendship has always meant so much to us, and we would truly love to have you there to bless the couple as they begin this new chapter together. Please consider this as a personal invitation, we can’t wait to celebrate with you! Warmly, Parvez and Nazima Kazi.' },
+  main: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Celebrating the union of Shifa and Mohammad Umair. Together in faith, forever in love. Saturday, 26.12.2026. You are warmly invited to our wedding celebrations.' },
+  mainFriends: { W: 793, H: 1600, dark: true, alt: 'With gratitude to the Almighty. Celebrating the union of Shifa and Mohammad Umair. Together in faith, forever in love. Saturday, 26.12.2026. You are warmly invited to our wedding celebrations.' },
+  mainPersonal: { W: 793, H: 1600, dark: true, alt: 'In the name of Allah, the Most Gracious, the Most Merciful. Together with our families, Shifa and Mohammad Umair. Together in faith, forever in love. You are warmly invited to our wedding celebrations.' },
+  messageFamily: { W: 733, H: 1100, alt: 'You’re invited. With immense gratitude to Allah (SWT), we are delighted to invite you and your family to the wedding of our beloved daughter Shifa to Mohammad Umair. Your gracious presence and heartfelt duas will add warmth and blessings to their new beginning. With love, Parvez and Nazima.' },
+  messageFriends: { W: 733, H: 1100, alt: 'You’re invited. With immense joy, we invite you and your family to celebrate the wedding of our daughter Shifa and Mohammad Umair. Your friendship has always meant so much to us, and we would truly love to have you there to bless the couple as they begin this new chapter together. Please consider this as a personal invitation, we can’t wait to celebrate with you! Warmly, Parvez and Nazima Kazi.' },
   messagePersonal: { W: 733, H: 1100, alt: 'I’m so happy to share that I’m getting married! As I step into this new chapter of my life, having you there to celebrate and share your best wishes would mean the world to me. Please consider this a personal invitation, I can’t wait to celebrate with you! With love, Shifa.' },
   scratch: { W: 900, H: 1600, dark: true, alt: 'A date written for us. Scratch to reveal our special date.' },
   functions: { W: 689, H: 1600, alt: 'Our Functions. Three beautiful occasions, one blessed journey: Rang-e-Noor, Tuesday 22 December; Qubool Hai, Thursday 24 December; Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
+  functionsFriends: { W: 689, H: 1600, alt: 'Function. Wedding Celebration, Saturday 26 December. Your presence will make our days more special.' },
+  functionsPersonal: { W: 689, H: 1600, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
+  duaFamily: { W: 733, H: 1600, alt: 'BarakAllahu lakuma. Dua for the couple. Your heartfelt duas mean the world to us. Please take a moment to send your blessings and prayers for our future. Thank you for being a part of our journey and for your love, support and duas. Your presence means the world to us. Parvez and Nazima.' },
   countdown: { W: 628, H: 1600, dark: true, ref: true, alt: 'The wait is almost over. Some moments are worth the wait.' },
   thanksFamily: { W: 733, H: 560, alt: 'Thank you. We sincerely thank you for being a part of our happiness. Your presence, love and blessings will make these celebrations even more memorable. With love, Parvez and Nazima.' },
   thanksFriends: { W: 733, H: 560, alt: 'Thank you. Thank you for celebrating this special moment with us. Your presence and warm wishes mean so much to our family. With love, Parvez and Nazima Kazi.' },
@@ -113,10 +121,12 @@ const M_MAIN = { sway: [[0, 515, 115, 290, .35, 1.4, 5.2], [675, 395, 118, 270, 
 const M_MSG = { sway: [[300, 75, 140, 172, .49, 1.2, 5.6], [635, 755, 98, 260, .77, 1.0, 6.3]], drift: [[0, 870, 180, 230, 'bob']] };
 const M_BANQUET = { sway: [[245, 0, 300, 262, .51, .8, 7], [688, 135, 73, 270, .64, 1.3, 5.2]] };
 const MOTION = {
-  main: M_MAIN, mainFriends: M_MAIN,
+  main: M_MAIN, mainFriends: M_MAIN, mainPersonal: M_MAIN,
   messageFamily: M_MSG, messageFriends: M_MSG, messagePersonal: M_MSG,
   scratch: { sway: [[0, 95, 165, 450, .37, 1.1, 6.4], [85, 478, 105, 245, .45, 1.6, 4.8]] },
   functions: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
+  functionsFriends: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
+  functionsPersonal: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
   countdown: { sway: [[245, 70, 150, 185, .49, 1.2, 5.8], [8, 210, 90, 118, .47, 1.8, 4.4]] },
   rangeNoor: { sway: [[210, 0, 270, 170, .5, 1.6, 4.2], [125, 140, 75, 185, .5, 2.2, 3.6], [605, 135, 75, 180, .5, 1.8, 4.4], [55, 500, 54, 410, .5, 1.4, 5]], drift: [[0, 250, 105, 430, 'breathe']] },
   quboolHai: { sway: [[265, 0, 230, 262, .5, .8, 7], [70, 212, 105, 190, .5, 1.5, 5], [635, 288, 105, 180, .5, 1.4, 5.6], [35, 588, 100, 135, .5, 1.2, 6]] },
@@ -130,19 +140,23 @@ const ov = (x, y, w, h, extra = '') => `style="--x:${x};--y:${y};--w:${w};--h:${
 const buttons = (id, rise, m, c) =>
   `<a class="ov maps${rise}" data-maps="${id}" ${ov(...m, ';--mf:27')} target="_blank" rel="noopener"><i></i>${PIN}<span>View on Google Maps</span></a>\n` +
   `<a class="ov maps maps--cal${rise}" data-gcal="${id}" ${ov(...c, ';--mf:27')} target="_blank" rel="noopener"><i></i>${CAL}<span>Add to Calendar</span></a>`;
+/* 1 Dec 2026: the date and time carry a calendar icon and open the Google Calendar entry; the venue carries a pin and
+   opens the venue's Google Maps link. Both are real links (filled in by js/app.js), as are the two buttons under them. */
+const calRow = (id) => `<a class="info__row info__row--cal" data-gcal="${id}" target="_blank" rel="noopener"><span class="info__line"><span class="info__ico">${CAL}</span><span data-date></span></span><span data-times></span></a>`;
+const mapRow = (id) => `<a class="info__row info__row--map" data-maps="${id}" target="_blank" rel="noopener"><span class="info__line"><span class="info__ico">${PIN}</span><span data-venue></span></span></a>`;
 function overlays(plate, id) {
   const r = '';                                      // no entrance on any text
   if (plate === 'rangeNoor') return [
-    `<div class="ov info info--ink" data-ev="${id}" ${ov(140, 486, 430, 312, ';--gap:12;--fd:37;--ft:34;--fv:36')}><span class="${r}" data-date></span><span class="${r}" data-times></span><span class="${r}" data-venue></span><span class="${r}" data-dress></span></div>`,
+    `<div class="ov info info--ink" data-ev="${id}" ${ov(120, 486, 470, 312, ';--gap:14;--fd:35;--ft:32;--fv:34')}>${calRow(id)}${mapRow(id)}<span data-dress></span></div>`,
     buttons(id, r, [160, 816, 390, 80], [160, 910, 390, 80])].join('\n');
   if (plate === 'quboolHai') return [
-    `<div class="ov info info--gold" data-ev="${id}" ${ov(176, 644, 410, 108, ';--gap:3;--fd:33;--ft:28')}><span class="${r}" data-date></span><span class="${r}" data-times></span></div>`,
-    `<div class="ov info info--gold" data-ev="${id}" ${ov(150, 766, 462, 130, ';--gap:8;--fv:34;--fdc:24')}><span class="${r}" data-venue></span><span class="${r}" data-dress></span></div>`,
+    `<div class="ov info info--gold" data-ev="${id}" ${ov(156, 644, 450, 108, ';--gap:3;--fd:33;--ft:28')}>${calRow(id)}</div>`,
+    `<div class="ov info info--gold" data-ev="${id}" ${ov(140, 766, 482, 130, ';--gap:8;--fv:34;--fdc:24')}>${mapRow(id)}<span data-dress></span></div>`,
     buttons(id, r, [186, 1296, 390, 80], [186, 1392, 390, 80])].join('\n');
   /* the banquet card (dawat · celebration) */
   return [
-    `<div class="ov info info--ink" data-ev="${id}" ${ov(160, 950, 440, 116, ';--gap:6;--fd:38;--ft:34')}><span class="${r}" data-date></span><span class="${r}" data-times></span></div>`,
-    `<div class="ov info info--ink" data-ev="${id}" ${ov(160, 1084, 440, 130, ';--gap:8;--fv:38;--fdc:26')}><span class="info__lbl${r}">Venue</span><span class="${r}" data-venue></span><span class="${r}" data-dress></span></div>`,
+    `<div class="ov info info--ink" data-ev="${id}" ${ov(175, 946, 440, 120, ';--gap:6;--fd:31;--ft:30')}>${calRow(id)}</div>`,
+    `<div class="ov info info--ink" data-ev="${id}" ${ov(175, 1084, 440, 130, ';--gap:8;--fv:35;--fdc:26')}><span class="info__lbl">Venue</span>${mapRow(id)}<span data-dress></span></div>`,
     buttons(id, r, [186, 1240, 390, 84], [186, 1378, 390, 84])].join('\n');
 }
 
@@ -180,7 +194,26 @@ ${close}`;
 ${close}`;
     case 'functions': return `${open(4, 6)}
       <i class="glow" style="--gx:7%;--gy:24%;--gs:34"></i>
-${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:80;--y:${[614, 804, 994][i]};--w:520;--h:136" aria-label="${page.events[f].title} details"><i></i></button>`).join('\n')}
+${page.fns.map((f, i) => `      <button class="ov hotspot hotspot--plaque" data-fn="${f}" style="--x:72;--y:${(page.fns.length === 1 ? [804] : [614, 804, 994])[i]};--w:536;--h:136" aria-label="Open ${page.events[f].title}"><i></i></button>`).join('\n')}
+${close}`;
+    case 'dua': return `${open(4, 6)}
+      <i class="glow" style="--gx:50%;--gy:7.5%;--gs:34"></i>
+      <i class="glow" style="--gx:96%;--gy:40%;--gs:30"></i>
+      <i class="glow" style="--gx:95%;--gy:56%;--gs:30"></i>
+      <form id="duaForm" class="dua" novalidate>
+        <div class="ov dua__box" style="--x:135;--y:669;--w:463;--h:147">
+          <label class="vh" for="duaText">Write your dua</label>
+          <textarea id="duaText" maxlength="500" placeholder="Write your dua here..." autocomplete="off"></textarea>
+          <div class="dua__thanks" id="duaThanks" aria-live="polite" hidden>
+            <strong>JazakAllah Khair</strong>
+            <span>Your dua has reached our hearts.</span>
+            <button type="button" id="duaAgain">Write another</button>
+          </div>
+        </div>
+        <div class="ov dua__count" style="--x:500;--y:828;--w:108;--h:26"><span id="duaCount">0</span>/500</div>
+        <button class="ov hotspot hotspot--send" type="submit" style="--x:210;--y:856;--w:312;--h:86" aria-label="Send dua"><i></i></button>
+        <p class="ov dua__msg" id="duaMsg" style="--x:135;--y:946;--w:463;--h:30" role="status"></p>
+      </form>
 ${close}`;
     case 'countdown': return `${open(4, 14)}
       <i class="glow" style="--gx:50.6%;--gy:8%;--gs:40"></i>
@@ -212,7 +245,7 @@ ${close}`;
 function fnHtml(f, page) {
   const p = P[f];
   const dark = p.dark ? 'sec--dark' : 'sec--light';
-  const fx = { rangeNoor: 'data-petals="1" data-sparkles="4"', quboolHai: 'data-petals="6" data-sparkles="12"', dawat: 'data-petals="2" data-sparkles="14" data-sparkle-top="1"' }[f];
+  const fx = { rangeNoor: 'data-petals="1" data-sparkles="4"', quboolHai: 'data-petals="6" data-sparkles="12"', dawat: 'data-petals="2" data-sparkles="14" data-sparkle-top="1"', celebration: 'data-petals="2" data-sparkles="14" data-sparkle-top="1"' }[f];
   return `      <article class="fn__page ${dark}" data-fn="${f}" data-scene="${f}" ${fx} style="--W:${p.W};--H:${p.H}">
         <div class="art">
           <img data-src="assets/screens/${f}.jpg" width="${p.W}" height="${p.H}" alt="${p.alt}" decoding="async">
@@ -265,10 +298,10 @@ async function og(page, out) {
     css: `.edge{position:absolute;inset:18px;border:1.5px solid rgba(214,176,108,.6);border-radius:6px}.edge2{position:absolute;inset:26px;border:1px solid rgba(214,176,108,.3);border-radius:4px}`,
     html: ['<div class="edge"></div><div class="edge2"></div>',
       text(60, 70, 640, 40, page.og.eyebrow, caps(22, '#e3c697', .3)),
-      '<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=block" rel="stylesheet">',
-      text(40, 124, 680, 130, 'Shifa', `font:400 104px/1.1 Parisienne,cursive;${GOLD}padding:16px 0 10px`),
+      '<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=block" rel="stylesheet">',
+      text(40, 124, 680, 130, 'Shifa', `font:400 104px/1.1 'Great Vibes',cursive;${GOLD}padding:16px 0 10px`),
       text(40, 238, 680, 56, '&amp;', "font:italic 500 46px/1 'Cormorant Garamond',serif;color:#e0bf86;"),
-      text(40, 290, 680, 120, 'Mohammad Umair', `font:400 76px/1.1 Parisienne,cursive;${GOLD}padding:16px 0 10px`),
+      text(40, 290, 680, 120, 'Mohammad Umair', `font:400 76px/1.1 'Great Vibes',cursive;word-spacing:.18em;${GOLD}padding:16px 0 10px`),
       text(200, 432, 360, 4, '', 'border-top:1px solid rgba(225,190,130,.6)'),
       ...page.og.lines.map((l, i) => text(150, 452 + i * 40, 460, 38, l, caps(page.og.lines.length > 2 ? 21 : 25, '#f0d9ae', .12) + 'white-space:nowrap')),
     ].join('\n') + `<script>window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.t').forEach(function(el){var fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth&&fs>8&&n++<100){fs-=1;el.style.fontSize=fs+'px';}});},300);});</script>`,
@@ -286,7 +319,9 @@ for (const page of PAGES) {
   /* paintings: the repainted plates, plus the design's own countdown and Qur'an pages unchanged */
   for (const pl of plates) copy(P[pl].ref ? path.join(REF, 'assets/screens', pl + '.jpg') : path.join(PLATES, pl + '.jpg'), path.join(DIR, 'assets/screens', pl + '.jpg'));
   for (const f of ['butterfly', 'corner-l', 'corner-r', 'petal', 'rose-a', 'rose-b']) copy(path.join(REF, 'assets/layers', f + '.png'), path.join(DIR, 'assets/layers', f + '.png'));
-  copy(path.join(REF, 'assets/audio/background.mp3'), path.join(DIR, 'assets/audio/background.mp3'));
+  if (fs.existsSync(path.join(DIR, 'assets/audio/background.mp3'))) fs.rmSync(path.join(DIR, 'assets/audio/background.mp3'));   // the design's song (before 1 Dec)
+  copy(path.join(SRC, 'music-2026-12-01.mp3'), path.join(DIR, 'assets/audio/music.mp3'));     // the client's song, 1 Dec 2026
+  if (page.dua) copy(path.join(ENGINE, 'dua.php'), path.join(DIR, 'dua.php'));                // the duas are kept on the server for the family
   copy(path.join(REF, 'assets/intro-poster.jpg'), path.join(DIR, 'assets/intro-poster.jpg'));
   copy(path.join(SRC, 'intro-video.mp4'), path.join(DIR, 'assets/intro-video.mp4'));     // the film, ended on the empty arch
   copy(path.join(REF, '.htaccess'), path.join(DIR, '.htaccess'));
@@ -299,8 +334,8 @@ for (const page of PAGES) {
   fs.writeFileSync(path.join(DIR, 'js/config.js'), `/* ${page.slug} — EDIT HERE: this invitation's events (written by tools/shifa-umair-pages.mjs from the client's brief of
    28 Nov 2026). Dates, times, venues and map links are the client's, exactly as supplied. Weekdays are computed from the dates.
    hours = the calendar entry's length: no end times were supplied, so a default is used; the start is never moved. */
-window.INVITE = ${JSON.stringify({ couple: PAIR, url: URL_, timeZone: 'Asia/Kolkata', utcOffset: '+05:30', music: 'assets/audio/background.mp3', musicVolume: 0.4, musicEndVolume: 0,
-    mainEvent: page.mainEvent, endSection: page.endSection, icsName: page.icsName, events: page.events }, null, 2)};
+window.INVITE = ${JSON.stringify({ couple: PAIR, url: URL_, timeZone: 'Asia/Kolkata', utcOffset: '+05:30', music: 'assets/audio/music.mp3', musicVolume: 0.5, musicEndVolume: 0.5,
+    mainEvent: page.mainEvent, endSection: page.endSection, icsName: page.icsName, ...(page.dua ? { dua: { endpoint: 'dua.php' } } : {}), events: page.events }, null, 2)};
 `);
   /* calendar files */
   for (const [id, e] of Object.entries(page.events)) { fs.mkdirSync(path.join(DIR, 'assets/cal'), { recursive: true }); fs.writeFileSync(path.join(DIR, 'assets/cal', id + '.ics'), ics(id, e, URL_)); }
@@ -321,14 +356,14 @@ window.SCENES = ${JSON.stringify(scenes, null, 0).replace(/\},"/g, '},\n  "')};
 
   /* index.html */
   const h = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const IMG = URL_ + 'assets/og.jpg?v=2';
+  const IMG = URL_ + 'assets/og.jpg?v=3';
   const sections = page.sections.map((s) => { const [id, pl] = s.split(':'); return sectionHtml(id, pl, page); }).join('\n\n');
   const fnBlock = page.fns.length ? `
 <!-- FUNCTION DETAIL (in-place overlay, the invitation stays alive underneath) -->
 <div id="fnOverlay" class="fn" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Function details">
   <div class="fn__scroll" id="fnScroll">
     <div class="fn__col">
-      <button class="fn__back" id="fnBack" type="button" aria-label="Back to Our Functions">
+      <button class="fn__back" id="fnBack" type="button" aria-label="Back to ${page.fns.length > 1 ? 'Our Functions' : 'Function'}">
         <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M6.5 1 1.5 6l5 5M2 6h15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Back
       </button>

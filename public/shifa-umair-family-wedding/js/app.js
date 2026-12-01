@@ -468,7 +468,8 @@
   function openEnvelope() {
     if (opened) return;
     opened = true;
-    startMusic();                                   // inside the tap: unlocked now, heard after the film
+    startMusic();                                   // inside the tap: the browser allows sound now
+    playMusic();                                    // the client's song begins with the opening (1 Dec 2026), not after the film
     envelope.classList.add('is-opening');
     if (!film || reduceMotion) { handOff(); return; }
     film.addEventListener('ended', handOff);
@@ -476,7 +477,7 @@
     var stall = setTimeout(handOff, 16000);          // never strand a guest on a film that will not play
     film.addEventListener('ended', function () { clearTimeout(stall); });
     function playing() { envelope.classList.add('is-playing'); skipBtn.tabIndex = 0; }
-    film.muted = false;
+    film.muted = true;                              // the song is the opening's sound now
     var p = film.play();
     if (p && p.then) {
       p.then(playing, function () {                 // sound refused: play the film silently instead
@@ -741,5 +742,29 @@
       '&enddt=' + encodeURIComponent(new Date(end).toISOString()) +
       '&body=' + encodeURIComponent(main.calDetails + '\n\nGoogle Maps: ' + main.mapsUrl + '\nInvitation: ' + CONFIG.url) +
       '&location=' + encodeURIComponent(venueLine(main));
+  })();
+
+  /* ------------------------------------------------------------
+     DUA (the design's form; family invitation, 1 Dec 2026): each dua is sent to dua.php, where the family reads them
+     ------------------------------------------------------------ */
+  if ($('#duaForm')) (function dua() {
+    var form = $('#duaForm'), text = $('#duaText'), count = $('#duaCount'), msg = $('#duaMsg'),
+        thanks = $('#duaThanks'), again = $('#duaAgain'), sending = false, cfg = CONFIG.dua || {};
+    function update() { count.textContent = text.value.length; if (msg.textContent) msg.textContent = ''; }
+    text.addEventListener('input', update);
+    function done() { sending = false; text.value = ''; update(); text.hidden = true; thanks.hidden = false; }
+    again.addEventListener('click', function () { thanks.hidden = true; text.hidden = false; try { text.focus({ preventScroll: true }); } catch (e) {} });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending || !thanks.hidden) return;
+      var value = text.value.trim();
+      if (!value) { msg.textContent = 'Please write a few words of dua first.'; try { text.focus({ preventScroll: true }); } catch (err) {} return; }
+      var payload = { dua: value, couple: CONFIG.couple, sentAt: new Date().toISOString() };
+      if (!cfg.endpoint || !window.fetch) { msg.textContent = 'Could not send just now. Please try again.'; return; }
+      sending = true; msg.textContent = 'Sending…';
+      fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'bad status'); done(); }); })
+        .catch(function () { sending = false; msg.textContent = 'Could not send just now. Please try again.'; });
+    });
   })();
 })();
