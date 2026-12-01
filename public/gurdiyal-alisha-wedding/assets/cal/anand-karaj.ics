@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Gurdiyal & Alisha Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gurdiyal & Alisha · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20261212T090000-anand-karaj@gurdiyal-alisha.invitivals.com
+DTSTAMP:20261201T000000Z
+DTSTART;TZID=Asia/Kolkata:20261212T090000
+DTEND;TZID=Asia/Kolkata:20261212T110000
+SUMMARY:Anand Karaj – Dr. Gurdiyal & Dr. Alisha
+LOCATION:https://maps.app.goo.gl/5WhTZszYwDpp5Vbh6?g_st=iw
+DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 09:00 AM\nThe finis
+ hing time is approximate (not given on the invitation).\nMap: https://maps
+ .app.goo.gl/5WhTZszYwDpp5Vbh6?g_st=iw\nhttps://invitivals.com/gurdiyal-ali
+ sha-wedding/
+URL:https://invitivals.com/gurdiyal-alisha-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj – Dr. Gurdiyal & Dr. Alisha
+END:VALARM
+END:VEVENT
+END:VCALENDAR
