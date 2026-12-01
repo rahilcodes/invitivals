@@ -1,0 +1,97 @@
+/* Guest details sit within the same illustrated scroll, with one quiet visual hierarchy. */
+.guest-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.schedule-tools{margin:25px auto 8px;max-width:330px}
+.schedule-tools .schedule-download{display:flex;gap:9px;width:100%;min-width:0;font-size:1rem;min-height:47px;padding:10px 14px;background:#fff8e428;border-color:#a7885180}
+.schedule-note{font-size:.875rem;line-height:1.4;margin:10px auto 0;max-width:240px;color:#53685d;font-style:italic}
+#events{display:grid;gap:29px;margin-top:30px}
+.event-card,.event-card+.event-card{position:relative;margin:0;padding:20px 18px 13px;border:1px solid #aa8c5366;border-radius:18px;background:linear-gradient(145deg,#fff9ed48,#fff8e110);box-shadow:inset 0 0 0 4px #fcf2dd4a,0 7px 23px #654f2410;overflow:visible}
+.event-card+.event-card::before{display:none}
+.event-art-wrap{position:relative;margin:-6px -13px 0}
+.event-card .event-illustration{width:100%;max-width:100%;margin:0;aspect-ratio:1.55;object-fit:contain}
+.event-card[data-event=walima] .event-illustration{aspect-ratio:1.8;margin:8px auto 6px}
+.event-card h3{font-size:clamp(2.8rem,10cqw,3.6rem);line-height:1.15;margin:4px 0 5px}
+.event-card .event-description{font-size:1.06rem;line-height:1.4;max-width:240px;margin:4px auto 22px;text-wrap:balance}
+.event-date-lockup{display:flex;justify-content:center;align-items:center;gap:14px;border-top:1px solid #b8995b4d;border-bottom:1px solid #b8995b4d;max-width:235px;padding:12px 4px 11px;margin:0 auto 15px;text-align:left}
+.event-day{display:block;font-size:2.6rem;font-weight:500;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.event-date-words{border-left:1px solid #b8995b5c;padding-left:14px;display:grid;gap:3px;line-height:1.2}
+.event-weekday{font-size:.875rem;letter-spacing:.09em;text-transform:uppercase;color:#596859}
+.event-month{font-size:1.05rem;font-weight:600}
+.event-time-range{font-size:1.08rem;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}
+.event-time-zone{font-size:.875rem;line-height:1.3;letter-spacing:.06em;color:#5a6e61;margin:3px 0 11px}
+.event-card .event-area{display:flex;justify-content:center;align-items:center;gap:6px;font-size:1.05rem;font-weight:500;line-height:1.4;margin:9px 0 18px}
+.event-area .guest-icon{width:16px;height:18px;color:var(--gold)}
+.event-actions{display:flex;flex-direction:column;align-items:center;gap:1px}
+.event-actions .event-calendar{display:flex;gap:8px;width:100%;min-width:0;min-height:46px;background:#fef9ed35;border-color:#3d6864a6;font-size:1.02rem;padding:10px 11px}
+.event-venue-link{display:flex;justify-content:center;align-items:center;min-height:44px;padding:7px 18px;font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#a7885173}
+.events-location{margin-top:25px;font-size:1.03rem}
+
+/* A single venue card uses only supplied address and map data. */
+.venue-detail-card{position:relative;padding:28px 18px 22px;border:1px solid #aa8c5366;border-radius:18px;background:linear-gradient(145deg,#fff9ed48,#fff8e110);box-shadow:inset 0 0 0 4px #fcf2dd4a,0 7px 23px #654f2410;margin-top:8px}
+.venue-marker{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ae8c4d75;border-radius:50%;color:var(--gold);margin:0 auto 15px;background:#fff7e32b}
+.venue-marker .guest-icon{width:22px;height:22px}
+.venue-detail-card .venue-name{font-size:clamp(1.85rem,6.8cqw,2.3rem);margin:0 auto 11px;max-width:300px;line-height:1.12;text-wrap:balance}
+.venue-detail-card .city{font-size:.9rem;letter-spacing:.16em}
+.venue-detail-card .venue-address{font-size:1rem;line-height:1.5;margin:18px auto 0;white-space:pre-line}
+.venue-detail-card .body-copy{font-size:1.08rem;line-height:1.5;margin:18px auto 22px;max-width:260px}
+.venue-actions{display:grid;gap:10px}
+.venue-actions .button{display:flex;gap:9px;min-width:0;width:100%;font-size:1.05rem;min-height:49px;padding:11px 12px}
+.venue-actions .copy-address{min-height:44px;font-size:1rem;background:transparent;border-color:#a7885175}
+.venue-location-note{margin:14px auto 0;font-size:.925rem;font-style:italic;line-height:1.4;max-width:240px;color:#53685d}
+.guest-notes{padding-top:42px}
+.guest-notes>h3{font-size:1.7rem;margin-bottom:24px}
+
+/* RSVP details stay comfortable to read and operate with one thumb. */
+.rsvp-host-note{font-size:1.08rem;font-style:italic;line-height:1.4;max-width:290px;margin:13px auto 0}
+#rsvp-form{border:1px solid #aa8c5366;border-radius:18px;padding:24px 18px 18px;background:linear-gradient(145deg,#fff9ed48,#fff8e110);box-shadow:inset 0 0 0 4px #fcf2dd4a,0 7px 23px #654f2410}
+#rsvp-form label,#rsvp-form legend{font-size:1.06rem;margin-bottom:9px}
+#rsvp-form input:not([type=checkbox]),#rsvp-form select,#rsvp-form textarea{background:#fff9ec40;border-color:#af905c98;font-size:1.08rem;border-radius:7px;min-height:51px}
+#rsvp-form textarea{min-height:102px;line-height:1.5}
+#rsvp-form input:focus,#rsvp-form select:focus,#rsvp-form textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #214f5010}
+.guest-stepper{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;border:1px solid #af905c98;border-radius:7px;background:#fff9ec40;margin-bottom:5px;align-items:center;overflow:hidden}
+.guest-stepper::after{display:none}
+#rsvp-form .guest-stepper select{width:100%;border:0;border-radius:0;text-align:center;text-align-last:center;background:transparent;box-shadow:none;padding:7px 8px;margin:0;font-size:1.35rem;font-weight:600;cursor:pointer}
+.guest-step{display:grid;place-items:center;align-self:stretch;min-width:44px;min-height:49px;font-size:1.5rem;line-height:1;border:0;background:transparent;color:var(--teal);transition:background .18s ease,opacity .18s ease}
+.guest-step:hover{background:#214f500a}
+.guest-step:disabled{opacity:.3;cursor:default;background:transparent}
+.guest-step:first-child{border-right:1px solid #b8995b33}
+.guest-step:last-child{border-left:1px solid #b8995b33}
+.guest-count-hint{font-size:.875rem;color:#596d61;font-style:italic;text-align:center;margin:7px 0 24px}
+#rsvp-events{display:grid;gap:8px;margin-top:4px}
+#rsvp-form .event-option{border:1px solid #ab8c5545;border-radius:8px;padding:10px 11px;gap:11px;min-height:65px;margin:0;background:#fff8e119;transition:background .2s ease,border-color .2s ease}
+#rsvp-form .event-option.is-selected{background:#214f5009;border-color:#59807861}
+#rsvp-form .event-option input{width:21px;height:21px;min-height:21px;min-width:21px;border:0;margin:0;accent-color:var(--teal);flex:none}
+.event-option-text{display:grid;gap:2px;min-width:0}
+.event-option-text strong{font-size:1.07rem;font-weight:600;line-height:1.2}
+.event-option-text>span{font-size:.875rem;line-height:1.35;color:#526a5e}
+.rsvp-summary{display:grid;gap:5px;border-left:2px solid var(--gold);background:#e8dbc13b;padding:13px 14px;margin:3px 0 20px;border-radius:0 7px 7px 0}
+.rsvp-summary-title{font-size:.875rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600}
+.rsvp-summary-detail{font-size:1.1rem;font-weight:600;line-height:1.3}
+.rsvp-summary-events{font-size:.975rem;font-style:italic;line-height:1.4;color:#426356}
+#rsvp-form>.button{min-width:0;min-height:51px;font-size:1.17rem}
+.rsvp-route-note{font-size:.875rem;line-height:1.45;text-align:center;margin:13px auto 0;max-width:255px;color:#53685d}
+.rsvp-review{margin:23px 0 20px;padding:0;border-top:1px solid #b8995b66;border-bottom:1px solid #b8995b66}
+.rsvp-review>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:11px 0;align-items:baseline}
+.rsvp-review>div+div{border-top:1px solid #b8995b2b}
+.rsvp-review dt{font-size:.95rem;color:#596b5f;line-height:1.4}
+.rsvp-review dd{font-size:1.1rem;font-weight:600;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.rsvp-review-message{font-size:1.1rem;font-style:italic;line-height:1.5;margin:18px 0 24px;padding:0 0 0 15px;border-left:2px solid var(--gold-light);white-space:pre-wrap;overflow-wrap:anywhere}
+.dialog-secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:7px}
+.invitation-dialog .dialog-secondary-actions .button{font-size:1rem;padding:10px 8px;min-height:45px}
+.invitation-dialog .dialog-edit-reply{border:0;background:none;min-height:44px;margin-top:8px;font-size:.95rem;text-decoration:underline;text-decoration-color:#a7885173;text-underline-offset:4px;box-shadow:none}
+.invitation-dialog .dialog-subtle{font-size:.9rem!important;line-height:1.45;margin-bottom:0}
+
+/* Utility navigation is absent throughout the opening and complete hero. */
+.guest-nav{position:fixed;z-index:19;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(calc(100vw - 126px),340px);padding:3px;min-height:46px;border:1px solid #ab8a4f8c;border-radius:28px;background:#fbefd9ed;backdrop-filter:blur(12px);box-shadow:0 3px 20px #143e3617;animation:guest-nav-arrive .2s ease-out}
+.guest-nav[hidden],.is-sealed .guest-nav{display:none!important}
+.guest-nav a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:8px 7px;font-size:1rem;line-height:1;text-decoration:none;border-radius:23px;transition:background .18s ease,color .18s ease}
+.guest-nav a[aria-current=location]{background:var(--teal);color:#fff4df;box-shadow:inset 0 0 0 1px #a788514d}
+.guest-nav a:hover:not([aria-current]){background:#214f500a}
+.guest-nav a:focus-visible{outline-offset:2px}
+.closing .maker{padding-bottom:85px}
+.js-reveal .reveal{transform:translateY(11px);transition:opacity .6s ease,transform .6s var(--ease)}
+.js-reveal .reveal.is-revealed{transform:none}
+@keyframes guest-nav-arrive{from{opacity:0;transform:translate(-50%,5px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(min-width:600px){.event-card,.event-card+.event-card{padding:25px 27px 17px}.event-art-wrap{margin:-6px -10px 0}.venue-detail-card{padding:29px 28px 25px}#rsvp-form{padding:28px 25px 22px}.guest-nav{width:340px}}
+@media(max-width:359px){.event-card,.event-card+.event-card{padding:15px 13px 10px}.event-card h3{font-size:2.8rem}.event-card .event-description{font-size:1rem}.event-date-lockup{gap:10px}.event-date-words{padding-left:11px}.event-month{font-size:1rem}.event-actions .event-calendar{font-size:1rem;padding:9px 7px}.venue-detail-card{padding:24px 13px 18px}#rsvp-form{padding:22px 12px 16px}.guest-nav a{font-size:.925rem;padding-left:5px;padding-right:5px}.event-option-text>span{font-size:.875rem}.rsvp-review>div{grid-template-columns:.8fr 1.2fr;gap:9px}.dialog-secondary-actions{gap:7px}}
+@media(prefers-reduced-motion:reduce){.guest-nav{animation:none}.js-reveal .reveal{opacity:1;transform:none;transition:none}}
+@media print{.guest-nav,.schedule-tools,.event-actions,.venue-actions,.venue-location-note{display:none!important}.event-card{break-inside:avoid;box-shadow:none;background:none}.closing .maker{padding-bottom:20px}}

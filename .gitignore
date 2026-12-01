@@ -51,3 +51,6 @@ invites/src/palace-garden/
 
 # pages-only builds (tools/astro.pages.config.mjs)
 dist-pages/
+
+# Gulzar — The Palace Garden source pack: the zip, the 17 original PNGs, docs and scripts (public/showcase/gulzar)
+invites/src/gulzar/

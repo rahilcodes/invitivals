@@ -187,6 +187,41 @@ ivory scroll of ceremony cards, the venue panel, the RSVP and a swan pond.
 - gallery pictures by `node --experimental-websocket tools/capture-preview.mjs <dev url>?replay=1 palace-garden --click=#open-invitation`;
   the 1200×630 banner `showcase/previews/palace-garden.jpg` is both the design's `share` and the page's `og:image`
 
+## Gulzar — The Palace Garden (`public/showcase/gulzar/`)
+
+A second design demo in the gallery (`/invitations/nikah/gulzar/`), from the designer's separate "Gulzar" v2 pack:
+deep teal doors on warm ivory paper, antique gold and dusty rose, Mehndi, Nikah and Walima. Ayaan & Inaya, the Rahman
+and Hussain families, 18–20 December 2027 and "The Noor Courtyard, Bengaluru" are the pack's sample details
+(`"demo": true` in `src/data/designs/gulzar.json`). The cover shows only "You are invited", the initials on the
+medallion, Open and "Tap to begin the celebration"; the doors hinge open on the courtyard and the very same arch,
+pillars, canopy, lanterns and peacocks travel into the hero, where the names appear. Then one ivory scroll: the
+families and a countdown, the three celebrations on illustrated cards with full time ranges, the venue, the family's
+note, the RSVP, and the closing garden.
+
+- `invitation-config.js` — the only file a couple's details go into: `invitationId` (keep it unchanged once shared;
+  calendar entries and local RSVP drafts key on it), names, families, monogram, `weddingDate` + `timeZone`, blessing and
+  wording, venue (`address`, exact `mapUrl`), events with `id`, `start`/`end` and an optional own `venue`, host contacts,
+  RSVP deadline / `maxGuests` / `whatsappNumber` or `email` / host message, entrance words, music. Keep the event id
+  `nikah`: the hero's Save the Date targets it.
+- `node tools/gulzar.mjs <folder> --url https://invitivals.com/<folder>/ [--image <url>]` checks the config and writes
+  the static title, description, Open Graph and Twitter tags for that address (the page sets title and description
+  again at runtime from the same config). The demo's image is `showcase/previews/gulzar.jpg`, the venue painting on
+  the paper at 1200×630, which is also the design's `share`.
+- the stylesheets load in the pack's order (`assets/fonts/fonts.css`, `styles`, `guest-experience`, `palace-entrance`),
+  the scripts too (`invitation-config`, `template-utils`, `app`, `entrance`); every path is relative
+- `assets/webp/` — the 17 runtime WebP layers; `assets/fonts/` — Cormorant Garamond and Pinyon Script as woff with
+  their OFL notices. The full pack — the zip, the 17 original PNGs, the ttf fonts, `asset-gallery.html`,
+  `design-review.html`, docs and the original scripts — is kept in `invites/src/gulzar/` (not committed).
+- RSVP: no server. With `rsvp.whatsappNumber` (digits only) the reviewed reply opens a prefilled WhatsApp message;
+  with `rsvp.email` a mail draft; with neither (the demo) the guest can share, copy or save the reply. The page never
+  says a reply was delivered. Map and contact buttons say what they can do: with no `mapUrl` the venue button reads
+  "Location Details" and opens a sheet; with no phone or email the contact sheet asks the guest to reply to whoever
+  shared the link.
+- `?opened=1` lands on the opened page; the footer's "Open the doors again" replays the entrance
+- gallery pictures by `node --experimental-websocket tools/capture-preview.mjs http://localhost:4399/showcase/gulzar/index.html gulzar --click=#open-invitation --wait=6`
+- for a couple: copy `public/showcase/gulzar/` to their own folder, edit `invitation-config.js`, run `tools/gulzar.mjs`
+  with the final address, test, then `node tools/deploy-folder.mjs <folder>` (after copying it into `dist/`)
+
 ## Publishing a site change without the full build
 
 `astro build` copies the whole of `public/` and takes about an hour. For a change to the studio pages alone:
