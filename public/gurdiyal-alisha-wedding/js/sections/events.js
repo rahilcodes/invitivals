@@ -64,7 +64,7 @@ const art = (ev) => {
 };
 
 const EventCard = (cfg, ev, i) => `
-<section class="section event ${ev.main ? 'is-main' : ''} art-${ev.art}" id="${ev.id}" aria-labelledby="${ev.id}-h">
+<section class="${['section', 'event', ev.main ? 'is-main' : '', ev.art ? `art-${ev.art}` : ''].filter(Boolean).join(' ')}" id="${ev.id}" aria-labelledby="${ev.id}-h">
   ${RestingPetals(3 + i)}
   <div class="card card-event" data-reveal>
     ${art(ev)}

@@ -10,7 +10,7 @@ import { initMapLinks } from './links.js';
 export function createMenu(cfg) {
   const main = cfg.events.find((e) => e.main) || cfg.events[0];
   const links = [
-    ['invite', 'Invitation'], ['families', 'Families'], ['story', 'Our Story'], ['schedule', 'Programme'],
+    ['invite', 'Invitation'], ['families', 'Families'], ['couple', 'The Couple'], ['story', 'Our Story'], ['schedule', 'Programme'],
     ...cfg.events.map((e) => [e.id, e.menu || e.name]),
     ['gallery', 'Moments'], ['getting-here', 'Getting Here'], ['rsvp', cfg.rsvp?.title || 'RSVP'], ['closing', 'Thank You'],
   ].filter(([id]) => document.getElementById(id)); // only chapters this invitation actually has

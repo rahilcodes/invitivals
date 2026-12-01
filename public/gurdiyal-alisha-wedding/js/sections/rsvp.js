@@ -1,4 +1,4 @@
-/* RsvpSection — the family's contact card: who the invitation is from, their address (Dr. Gurdiyal & Dr. Alisha) and
+/* RsvpSection — the family's contact card: who the invitation is from, their address (Dr. Gurdyal & Dr. Alisha) and
    one number, which is a tap-to-call link (tel: opens the dialler on a phone, and the calling app on a computer). */
 import { Heading, Icon } from '../decor.js';
 import { esc } from '../util.js';

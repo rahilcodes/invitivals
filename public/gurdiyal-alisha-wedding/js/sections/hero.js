@@ -78,7 +78,7 @@ export const InviteBlock = (cfg, guest) => {
     <div class="bd-rule" aria-hidden="true"><i></i>${Icon('anandkaraj', 'ico ico-mini')}<i></i></div>
     ${cfg.saveTheDate?.details === false ? '' : `
     <p class="bd-event">${esc(main.name)} <em>· ${esc(main.time)}</em></p>
-    <p class="bd-venue">${esc(main.venue)}${main.venueLocal ? `<span lang="pa" class="venue-local">${esc(main.venueLocal)}</span>` : ''}${main.address ? `<span>${esc(main.address)}</span>` : ''}</p>`}
+    ${main.venue || main.venueLocal || main.address ? `<p class="bd-venue">${main.venue ? esc(main.venue) : ''}${main.venueLocal ? `<span lang="pa" class="venue-local">${esc(main.venueLocal)}</span>` : ''}${main.address ? `<span>${esc(main.address)}</span>` : ''}</p>` : ''}`}
     <div class="bd-actions">
       ${CalendarLink(cfg, main, { cls: 'btn-primary' })}
     </div>

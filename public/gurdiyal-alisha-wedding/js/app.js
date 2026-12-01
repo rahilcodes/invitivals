@@ -16,6 +16,7 @@ import { GallerySection, initGallery } from './sections/gallery.js';
 import { GettingHereSection, initGettingHere } from './sections/getting-here.js';
 import { ClosingSection, initClosing } from './sections/closing.js';
 import { RsvpSection } from './sections/rsvp.js';
+import { CouplePhotoSection } from './sections/couple-photo.js';
 import { initReveals, initParallax, initParticles } from './motion.js';
 import { createMusic } from './music.js';
 import { createMenu } from './menu.js';
@@ -29,7 +30,7 @@ const events = cfg.events.filter((e) => !e.gate || params.has(e.gate));
 const view = {
   ...cfg,
   events,
-  allIcs: 'assets/cal/gurdiyal-alisha-wedding.ics',   // every event with a time, in India time (tools/gurdiyal-alisha-wedding.mjs)
+  allIcs: 'assets/cal/gurdyal-alisha-wedding.ics',   // every event with a time, in India time (tools/gurdiyal-alisha-wedding.mjs)
 };
 
 /* a section whose config is null is left out, and the gold threads close up around it */
@@ -37,6 +38,7 @@ const chapters = [
   HeroScene(view) + InviteBlock(view, guest),
   BlessingSection(view),
   FamilySection(view),
+  view.couplePhoto ? CouplePhotoSection(view) : '',
   view.story ? StorySection(view) : '',
   ScheduleSection(view) + EventsSection(view),
   CountdownSection(view),

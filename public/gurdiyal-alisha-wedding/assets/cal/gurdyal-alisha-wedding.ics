@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Gurdiyal & Alisha Wedding//EN
+PRODID:-//Invitivals//Gurdyal & Alisha Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Gurdiyal & Alisha · Wedding
+X-WR-CALNAME:Gurdyal & Alisha · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -19,16 +19,16 @@ UID:20261208T100000-akhand-path@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T100000
 DTEND;TZID=Asia/Kolkata:20261208T110000
-SUMMARY:Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finis
- hing time is approximate (not given on the invitation).\nhttps://invitival
- s.com/gurdiyal-alisha-wedding/
+SUMMARY:Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nhttps://invitivals
+ .com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -36,18 +36,18 @@ UID:20261210T100000-bhog@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T100000
 DTEND;TZID=Asia/Kolkata:20261210T120000
-SUMMARY:Bhog Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Bhog Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
 LOCATION:Our Residence
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finis
- hing time is approximate (not given on the invitation).\nOur Residence\nMa
- p: https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.c
- om/gurdiyal-alisha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nOur Residence\nMap
+ : https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.co
+ m/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Bhog Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Bhog Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -55,18 +55,18 @@ UID:20261210T190000-haldi@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T190000
 DTEND;TZID=Asia/Kolkata:20261210T200000
-SUMMARY:Haldi Ceremony – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Haldi Ceremony – Dr. Gurdyal & Dr. Alisha
 LOCATION:Our Residence
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 07:00 PM\nThe finis
- hing time is approximate (not given on the invitation).\nOur Residence\nMa
- p: https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.c
- om/gurdiyal-alisha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 07:00 PM\nThe finish
+ ing time is approximate (not given on the invitation).\nOur Residence\nMap
+ : https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.co
+ m/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Haldi Ceremony – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Haldi Ceremony – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -74,18 +74,18 @@ UID:20261210T200000-mehandi@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T200000
 DTEND;TZID=Asia/Kolkata:20261210T220000
-SUMMARY:Mehandi Ceremony – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Mehandi Ceremony – Dr. Gurdyal & Dr. Alisha
 LOCATION:Our Residence
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 08:00 PM\nThe finis
- hing time is approximate (not given on the invitation).\nOur Residence\nMa
- p: https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.c
- om/gurdiyal-alisha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 08:00 PM\nThe finish
+ ing time is approximate (not given on the invitation).\nOur Residence\nMap
+ : https://maps.app.goo.gl/uGeo2e6LDgRdMasE8?g_st=iw\nhttps://invitivals.co
+ m/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Mehandi Ceremony – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Mehandi Ceremony – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -93,18 +93,18 @@ UID:20261211T173000-ring-ceremony@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T173000
 DTEND;TZID=Asia/Kolkata:20261211T203000
-SUMMARY:Ring Ceremony – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Ring Ceremony – Dr. Gurdyal & Dr. Alisha
 LOCATION:Hotel The Lamp\, Zirakpur\, Punjab
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 05:30 PM\nThe finis
- hing time is approximate (not given on the invitation).\nHotel The Lamp\, 
- Zirakpur\, Punjab\nMap: https://maps.app.goo.gl/kaapfiSoYjb1Hwzz9?g_st=iw\
- nhttps://invitivals.com/gurdiyal-alisha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 05:30 PM\nThe finish
+ ing time is approximate (not given on the invitation).\nHotel The Lamp\, Z
+ irakpur\, Punjab\nMap: https://maps.app.goo.gl/kaapfiSoYjb1Hwzz9?g_st=iw\n
+ https://invitivals.com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Ring Ceremony – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Ring Ceremony – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -112,16 +112,16 @@ UID:20261212T070000-sehra-bandi@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T070000
 DTEND;TZID=Asia/Kolkata:20261212T083000
-SUMMARY:Sehra Bandi – Dr. Gurdiyal & Dr. Alisha
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 07:00 AM\nThe finis
- hing time is approximate (not given on the invitation).\nhttps://invitival
- s.com/gurdiyal-alisha-wedding/
+SUMMARY:Sehra Bandi – Dr. Gurdyal & Dr. Alisha
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 07:00 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nhttps://invitivals
+ .com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Sehra Bandi – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Sehra Bandi – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -129,16 +129,16 @@ UID:20261212T083000-barat@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T083000
 DTEND;TZID=Asia/Kolkata:20261212T090000
-SUMMARY:Departure of Barat – Dr. Gurdiyal & Dr. Alisha
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 08:30 AM\nThe finis
- hing time is approximate (not given on the invitation).\nhttps://invitival
- s.com/gurdiyal-alisha-wedding/
+SUMMARY:Departure of Barat – Dr. Gurdyal & Dr. Alisha
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 08:30 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nhttps://invitivals
+ .com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Departure of Barat – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Departure of Barat – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -146,18 +146,18 @@ UID:20261212T090000-anand-karaj@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T090000
 DTEND;TZID=Asia/Kolkata:20261212T110000
-SUMMARY:Anand Karaj – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Anand Karaj – Dr. Gurdyal & Dr. Alisha
 LOCATION:https://maps.app.goo.gl/5WhTZszYwDpp5Vbh6?g_st=iw
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 09:00 AM\nThe finis
- hing time is approximate (not given on the invitation).\nMap: https://maps
- .app.goo.gl/5WhTZszYwDpp5Vbh6?g_st=iw\nhttps://invitivals.com/gurdiyal-ali
- sha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 09:00 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nMap: https://maps.
+ app.goo.gl/5WhTZszYwDpp5Vbh6?g_st=iw\nhttps://invitivals.com/gurdiyal-alis
+ ha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Anand Karaj – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Anand Karaj – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -165,19 +165,19 @@ UID:20261213T130000-dham@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T130000
 DTEND;TZID=Asia/Kolkata:20261213T170000
-SUMMARY:Dham – Dr. Gurdiyal & Dr. Alisha
+SUMMARY:Dham – Dr. Gurdyal & Dr. Alisha
 LOCATION:Hotel Pristine Garden\, Near R. Sons Raniban\, Gutkar\, Chhanwari\
  , Distt. Mandi\, H.P.
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 01:00 PM – 05:00 
- PM\nHotel Pristine Garden\, Near R. Sons Raniban\, Gutkar\, Chhanwari\, Di
- stt. Mandi\, H.P.\nMap: https://maps.app.goo.gl/Mzwt3CF9DZiGEd9x5?g_st=iw\
- nhttps://invitivals.com/gurdiyal-alisha-wedding/
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 01:00 PM – 05:00 P
+ M\nHotel Pristine Garden\, Near R. Sons Raniban\, Gutkar\, Chhanwari\, Dis
+ tt. Mandi\, H.P.\nMap: https://maps.app.goo.gl/Mzwt3CF9DZiGEd9x5?g_st=iw\n
+ https://invitivals.com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Dham – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Dham – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 END:VCALENDAR

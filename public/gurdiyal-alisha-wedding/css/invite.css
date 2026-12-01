@@ -756,7 +756,7 @@ html.is-open .intro{opacity:0;pointer-events:none}
 /* section headings break evenly ("With the Blessings of / Our Families", never "… of Our / Families") */
 .sec-head > *{text-wrap:balance}
 
-/* (Dr. Gurdiyal & Dr. Alisha: the names keep the design's own Pinyon Script calligraphy — the Playfair Display italic
+/* (Dr. Gurdyal & Dr. Alisha: the names keep the design's own Pinyon Script calligraphy — the Playfair Display italic
    that one earlier client asked for is not carried over.) */
 /* the invitation's two paragraphs */
 .invite-line{max-width:34ch;margin-left:auto;margin-right:auto;text-wrap:pretty}
@@ -789,9 +789,43 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .rsvp-call{min-width:min(100%,250px);min-height:46px;justify-content:center;letter-spacing:.08em;text-decoration:none}
 .rsvp-call span{font-size:.92rem}
 
-/* ── Dr. Gurdiyal & Dr. Alisha, 2026-12-01: the family's address card — one long line of names that may wrap,
+/* ── Dr. Gurdyal & Dr. Alisha, 2026-12-01: the family's address card — one long line of names that may wrap,
    the village address under it, then the tap-to-call number ── */
 .rsvp .card-rsvp .rsvp-who.rsvp-who-wrap{white-space:normal;font-size:clamp(1.3rem,6vw,1.65rem);line-height:1.35;text-wrap:balance}
 .rsvp-address{margin:10px 0 0;font-style:italic;font-size:1.02rem;line-height:1.45;color:var(--ink-soft)}
 /* the grandparents in the arch: one person to a line (the rule above was written for Gurbani lines only) */
 .blessing-sky .bs-text .bs-line{display:block;text-wrap:balance}
+
+/* ── 2026-12-01 revision: the grandparents' blessing sits in the open sky of the arch. It hung from 27% of the scene,
+   so "With love and blessings" ran under the carved scallops and the block stood high and off the frame's middle.
+   Now the whole block (eyebrow, emblem, names, divider) is centred on the middle of the clear sky between the
+   scallops and the Gurdwara's domes, inside the gap between the flowered pillars, with one even step between its
+   parts. The block is centred on its own middle point (translate -50% both ways), so its height cannot push it off. */
+.blessing-sky{top:var(--sky-mid,49%);transform:translate(-50%,-50%);width:58%;display:flex;flex-direction:column;align-items:center}
+.blessing-sky .bs-eyebrow{letter-spacing:.26em;white-space:nowrap;line-height:1;margin:0;padding-left:.26em}   /* the trailing letter-space balanced on the left */
+.blessing-sky .bs-mark{margin:11px auto 0}
+.blessing-sky .bs-text{margin:11px 0 0;width:100%}
+.blessing-sky .bs-src{margin-top:0;width:100%}
+.blessing-sky .bs-src::before{margin:13px auto 0}
+@media (max-width:359px){
+  .blessing-sky{width:64%}
+  .blessing-sky .bs-eyebrow{letter-spacing:.2em;padding-left:.2em;font-size:.52rem}
+  .blessing-sky .bs-mark{margin-top:9px}
+  .blessing-sky .bs-text{margin-top:9px}
+}
+/* the longer line ("& Late Sardar Narain Singh") keeps clear of the flowers on both pillars */
+.blessing-sky .bs-text{font-size:clamp(.92rem,4.25vw,1.1rem);line-height:1.5}
+
+/* ── 2026-12-01 revision: "The Couple" — the family's photograph, one still picture in an arched frame that answers
+   the blessing arch above it: a cream mat between two fine gold lines, a soft navy shadow, and the names beneath
+   in the design's script. The picture is shown whole at its own proportions (586 x 816): never cropped, never
+   stretched; the arch's corners only round the sky above their heads. */
+.couple-photo{padding-top:36px;padding-bottom:40px}
+.cp-frame{position:relative;width:min(100%,340px);margin:4px auto 0;padding:9px;
+  background:linear-gradient(180deg,var(--cream),var(--ivory));border-radius:170px 170px 12px 12px;
+  box-shadow:0 0 0 1px rgba(184,137,47,.6),0 0 0 5px var(--cream),0 0 0 6px rgba(184,137,47,.38),0 26px 44px -24px rgba(15,26,56,.6)}
+.cp-frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(184,137,47,.42);border-radius:166px 166px 9px 9px;pointer-events:none}
+.cp-mat{position:relative;overflow:hidden;border-radius:161px 161px 5px 5px;box-shadow:0 0 0 1px rgba(184,137,47,.75);background:var(--ivory-2)}
+.cp-mat img{display:block;width:100%;height:auto;aspect-ratio:586/816}
+.cp-names{margin:16px 0 4px;font-family:var(--script);font-size:min(1.8rem,7.4vw);line-height:1.25;color:var(--ink-navy);text-wrap:balance}
+.cp-amp{display:inline-block;margin:0 .32em;color:var(--gold-deep);font-size:.82em}

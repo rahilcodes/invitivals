@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   Dr. Gurdiyal & Dr. Alisha — wedding invitation from the groom's family (client brief 2026-12-01).
+   Dr. Gurdyal & Dr. Alisha — wedding invitation from the groom's family (client brief 2026-12-01).
    A separate page on the design the client chose, /amandeep-ishpreet-wedding/ (never edited for this), built
    from the copy of its engine in public/tejal-jasneet-wedding (also never edited for this). Colours as the design.
 
@@ -31,16 +31,16 @@ const MAP = {
 const at = (d, t) => `2026-12-${d}T${t}:00+05:30`;
 
 export const weddingConfig = {
-  groomName: 'Dr. Gurdiyal',
+  groomName: 'Dr. Gurdyal',
   brideName: 'Dr. Alisha',
-  shortGroom: 'Gurdiyal',
+  shortGroom: 'Gurdyal',
   shortBride: 'Alisha',
   /* the invitation is from the groom's family: the groom and his family stand first, everywhere */
   hostSide: 'groom',
 
   /* no religious wording on this invitation (client's instruction): no invocation, no Gurbani */
   invocation: null,
-  /* the cover: "Wedding Invitation" over "Dr. Gurdiyal weds Dr. Alisha" (client's headings) */
+  /* the cover: "Wedding Invitation" over "Dr. Gurdyal weds Dr. Alisha" (client's headings) */
   hero: { eyebrow: 'Wedding Invitation', joiner: 'weds' },
 
   invite: {
@@ -48,18 +48,18 @@ export const weddingConfig = {
     tagline: ['Two Families', 'One Celebration'],
     eyebrow: ['Wedding Invitation'],
     line: [
-      'Sardani Dhanwant Kaur & Sardar Santokh Singh request the pleasure of your company at the wedding of their son Dr. Gurdiyal with Dr. Alisha, daughter of Smt. Jaswant Kaur & Sh. Inder Singh.',
+      'Sardarni Dhanwant Kaur & Sardar Santokh Singh request the pleasure of your company at the wedding of their son Dr. Gurdyal with Dr. Alisha, daughter of Smt. Jaswant Kaur & Sh. Inder Singh.',
       'Your presence and good wishes will make the celebrations complete.',
     ],
     /* who the invitation is from, as on the card */
-    from: { label: 'Invitation From', lines: ['Sardani Dhanwant Kaur', '& Sardar Santokh Singh'] },
+    from: { label: 'Invitation From', lines: ['Sardarni Dhanwant Kaur', '& Sardar Santokh Singh'] },
   },
 
   sideBorders: null,
 
   /* ?to=Name in the link greets each guest personally; this is used when there is none */
   guestFallback: 'You & Your Family',
-  shareText: 'Wedding Invitation — Dr. Gurdiyal weds Dr. Alisha · Anand Karaj, Saturday 12 December 2026',
+  shareText: 'Wedding Invitation — Dr. Gurdyal weds Dr. Alisha · Anand Karaj, Saturday 12 December 2026',
 
   /* the Anand Karaj — the main ceremony everything counts down to */
   weddingDate: at(12, '09:00'),
@@ -72,7 +72,7 @@ export const weddingConfig = {
     lines: [],
     quote: {
       eyebrow: 'With love and blessings',
-      lines: ['Sardarmi Sant Kaur', '& Late Sardar Narain Singh'],
+      lines: ['Sardarni Sant Kaur', '& Late Sardar Narain Singh'],
       source: '',
     },
   },
@@ -81,11 +81,15 @@ export const weddingConfig = {
   families: {
     heading: 'Our Families',
     sub: '',
-    groom: { label: 'Groom', person: 'Dr. Gurdiyal', relation: 'Son of', parents: ['Sardani Dhanwant Kaur', 'Sardar Santokh Singh'] },
+    groom: { label: 'Groom', person: 'Dr. Gurdyal', relation: 'Son of', parents: ['Sardarni Dhanwant Kaur', 'Sardar Santokh Singh'] },
     bride: { label: 'Bride', person: 'Dr. Alisha', relation: 'Daughter of', parents: ['Smt. Jaswant Kaur', 'Sh. Inder Singh'] },
   },
 
   story: null,
+
+  /* the couple's own photograph (client, 2026-12-01), whole and still, after the families; the original is kept at
+     invites/src/gurdiyal-alisha-wedding/client-couple-photo.jpg (586 x 816, used at its own size) */
+  couplePhoto: { heading: 'The Couple', src: 'assets/couple-photo.webp', width: 586, height: 816, alt: 'Dr. Gurdyal and Dr. Alisha' },
 
   /* the programme in date order, exactly as supplied. `end` = the calendar entry's end (estimated unless supplied);
      `cal` = the calendar's place line. */
@@ -167,7 +171,7 @@ export const weddingConfig = {
   /* the family's address and number, as on the card; the number is a tap-to-call link */
   rsvp: {
     title: 'Our Address',
-    names: ['Sardani Dhanwant Kaur & Sardar Santokh Singh'],
+    names: ['Sardarni Dhanwant Kaur & Sardar Santokh Singh'],
     address: 'V.P.O Ratti, Teh. Balh, Distt. Mandi (H.P.)',
     phone: { label: '94181-41956', tel: '+919418141956' },
   },
@@ -175,7 +179,7 @@ export const weddingConfig = {
   closing: {
     title: ['Thank You'],
     lines: ['for your love and good wishes.', 'We look forward to celebrating', 'with you.'],
-    signoff: 'With Love, Sardani Dhanwant Kaur & Sardar Santokh Singh',
+    signoff: 'With Love, Sardarni Dhanwant Kaur & Sardar Santokh Singh',
     farewell: '',
     credit: 'Designed by Invitivals',
   },

@@ -19,9 +19,9 @@ const whenLine = (ev) => new Date(ev.date).toLocaleDateString('en-GB', { weekday
 const attr = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 export const eventDetails = (cfg, ev) => ({
-  title: `${ev.name} – ${couple(cfg).join(' & ')}`,   // e.g. Anand Karaj – Dr. Gurdiyal & Dr. Alisha
+  title: `${ev.name} – ${couple(cfg).join(' & ')}`,   // e.g. Anand Karaj – Dr. Gurdyal & Dr. Alisha
   start: ev.date,
-  /* the event's own end (Gurdiyal & Alisha: the client asked for a sensible length; `endEstimated` marks ours) */
+  /* the event's own end (Gurdyal & Alisha: the client asked for a sensible length; `endEstimated` marks ours) */
   end: ev.end || (ev.main && cfg.weddingEnd ? cfg.weddingEnd : ev.date),
   /* a short description: whose wedding, the Gurmukhi name of the venue, its map, the invitation's address */
   details: [`${ev.name} · the wedding of ${cfg.groomName} & ${cfg.brideName}.`, ev.time ? `Time: ${ev.time}` : '',

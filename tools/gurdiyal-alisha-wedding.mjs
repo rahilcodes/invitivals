@@ -1,4 +1,4 @@
-/* Calendar files, link-preview picture and sharing tags of public/gurdiyal-alisha-wedding (Dr. Gurdiyal & Dr. Alisha).
+/* Calendar files, link-preview picture and sharing tags of public/gurdiyal-alisha-wedding (Dr. Gurdyal & Dr. Alisha; the address keeps its first spelling, the names read Gurdyal).
 
      node tools/sikh-finish.mjs public/gurdiyal-alisha-wedding      (first: meta tags and cache stamps)
      delete assets/cal/all-with-mehndi.ics and assets/cal/reception.ics, which sikh-finish writes
@@ -8,9 +8,9 @@
    file again with each event's own end from config.js (`end`: the supplied range for the Dham, otherwise a length
    the client asked us to choose — those carry "The finishing time is approximate" in their description):
      assets/cal/<event>.ics                    one event each
-     assets/cal/gurdiyal-alisha-wedding.ics    every timed event ("Add All to Calendar"); all.ics, which the
+     assets/cal/gurdyal-alisha-wedding.ics     every timed event ("Add All to Calendar"); all.ics, which the
                                                finishing tool leaves behind, is made the same file
-   Titles: "Anand Karaj – Dr. Gurdiyal & Dr. Alisha" and so on; places are config.js `cal`. The Reception (no time
+   Titles: "Anand Karaj – Dr. Gurdyal & Dr. Alisha" and so on; places are config.js `cal`. The Reception (no time
    supplied, `noCal`) gets no calendar entry. Times are in Asia/Kolkata (TZID with its VTIMEZONE); lines folded at 75 octets.
    It also draws assets/og.jpg (1200 x 630) on the invitation's own Gurudwara scene, and sets the sharing tags. */
 import fs from 'node:fs';
@@ -23,6 +23,7 @@ const SLUG = 'gurdiyal-alisha-wedding';
 const DIR = path.join(ROOT, 'public', SLUG);
 const { weddingConfig: cfg } = await import(pathToFileURL(path.join(DIR, 'config.js')).href + '?t=' + Date.now());
 const URL_ = `https://invitivals.com/${SLUG}/`;
+const ICS = "gurdyal-alisha-wedding.ics";   // the Add All file guests save: named with the correct spelling
 const TZ = 'Asia/Kolkata';
 const PAIR = `${cfg.shortGroom} & ${cfg.shortBride}`;
 const NAMES_TXT = `${cfg.groomName} & ${cfg.brideName}`;   // the groom first: the groom's family invites
@@ -58,8 +59,8 @@ const CAL = path.join(DIR, 'assets', 'cal');
 fs.mkdirSync(CAL, { recursive: true });
 const CAL_EVENTS = cfg.events.filter((e) => !e.noCal);
 for (const ev of CAL_EVENTS) fs.writeFileSync(path.join(CAL, `${ev.id}.ics`), wrap([ev]));
-for (const f of [`${SLUG}.ics`, 'all.ics']) fs.writeFileSync(path.join(CAL, f), wrap(CAL_EVENTS));
-console.log(`✓ assets/cal — ${CAL_EVENTS.map((e) => e.id).join(', ')} + ${SLUG}.ics (with end times)`);
+for (const f of [ICS, 'all.ics']) fs.writeFileSync(path.join(CAL, f), wrap(CAL_EVENTS));
+console.log(`✓ assets/cal — ${CAL_EVENTS.map((e) => e.id).join(', ')} + ${ICS} (with end times)`);
 
 /* ── link preview ───────────────────────────────────────────── */
 const x = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -95,20 +96,20 @@ const NAMES = `${cfg.groomName} &amp; ${cfg.brideName}`;
 const WEDS = `${cfg.groomName} weds ${cfg.brideName}`;
 set(/<title>[^<]*<\/title>/, `<title>${WEDS} | Wedding Invitation</title>`);
 set(/(<meta property="og:title" content=")[^"]*(")/, `$1${WEDS} | Wedding Invitation$2`);
-set(/(<meta name="description" content=")[^"]*(")/, `$1Sardani Dhanwant Kaur &amp; Sardar Santokh Singh invite you to the wedding of their son ${cfg.groomName} with ${cfg.brideName}, 8 – 13 December 2026: Ring Ceremony at Hotel The Lamp, Zirakpur; Anand Karaj on Saturday, 12 December 2026 at 9:00 AM; Reception at Exotica Farms, Zirakpur; Dham at Hotel Pristine Garden, Mandi.$2`);
+set(/(<meta name="description" content=")[^"]*(")/, `$1Sardarni Dhanwant Kaur &amp; Sardar Santokh Singh invite you to the wedding of their son ${cfg.groomName} with ${cfg.brideName}, 8 – 13 December 2026: Ring Ceremony at Hotel The Lamp, Zirakpur; Anand Karaj on Saturday, 12 December 2026 at 9:00 AM; Reception at Exotica Farms, Zirakpur; Dham at Hotel Pristine Garden, Mandi.$2`);
 set(/(<meta property="og:description" content=")[^"]*(")/, `$1Anand Karaj · Saturday, 12 December 2026 · 9:00 AM. Tap to open the invitation.$2`);
 set(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${WEDS} — Wedding Invitation, 8 – 13 December 2026$2`);
 set(/(<meta name="author" content=")[^"]*(")/, `$1Invitivals$2`);
 set(/(<meta property="og:site_name" content=")[^"]*(")/, `$1Invitivals$2`);
 if (!/rel="canonical"/.test(html)) set(/(<meta property="og:url"[^>]*>)/, `<link rel="canonical" href="${URL_}">\n$1`);
 html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${URL_}$2`);
-html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${URL_}assets/og.jpg?v=1$2`);
+html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${URL_}assets/og.jpg?v=2$2`);
 html = html.replace(/\n<meta name="twitter:title"[^>]*>\n<meta name="twitter:description"[^>]*>\n<meta name="twitter:image"[^>]*>/, '');   // rewritten every time (names can change)
 html = html.replace(/(<meta name="twitter:card"[^>]*>)/, `$1
 <meta name="twitter:title" content="${WEDS} | Wedding Invitation">
 <meta name="twitter:description" content="Anand Karaj · Saturday, 12 December 2026 · 9:00 AM. Tap to open the invitation.">
-<meta name="twitter:image" content="${URL_}assets/og.jpg?v=1">`);
+<meta name="twitter:image" content="${URL_}assets/og.jpg?v=2">`);
 html = html.replace(/(<meta name="apple-mobile-web-app-title" content=")[^"]*(")/, `$1${cfg.shortGroom} &amp; ${cfg.shortBride}$2`);
-if (/tejal|jasneet|kakkar|sareen|grover|navdeep|simerpreet|kahlon|brar|fatehabad|manbir|arshleen|amritsar|balram|anushka|guru granth|waheguru/i.test(html)) throw new Error('index.html still carries an earlier couple or religious wording');
+if (/tejal|jasneet|kakkar|sareen|grover|navdeep|simerpreet|kahlon|brar|fatehabad|manbir|arshleen|amritsar|balram|anushka|guru granth|waheguru/i.test(html) || /gurdiyal|sardarmi|sardani/i.test(html.split(SLUG).join(''))) throw new Error('index.html still carries an earlier couple or religious wording');
 fs.writeFileSync(ix, html);
 console.log('✓ index.html sharing tags');

@@ -1,9 +1,9 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Invitivals//Gurdiyal & Alisha Wedding//EN
+PRODID:-//Invitivals//Gurdyal & Alisha Wedding//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Gurdiyal & Alisha · Wedding
+X-WR-CALNAME:Gurdyal & Alisha · Wedding
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VTIMEZONE
 TZID:Asia/Kolkata
@@ -19,16 +19,16 @@ UID:20261208T100000-akhand-path@gurdiyal-alisha.invitivals.com
 DTSTAMP:20261201T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T100000
 DTEND;TZID=Asia/Kolkata:20261208T110000
-SUMMARY:Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
-DESCRIPTION:Dr. Gurdiyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finis
- hing time is approximate (not given on the invitation).\nhttps://invitival
- s.com/gurdiyal-alisha-wedding/
+SUMMARY:Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
+DESCRIPTION:Dr. Gurdyal & Dr. Alisha · Wedding\nTime: 10:00 AM\nThe finish
+ ing time is approximate (not given on the invitation).\nhttps://invitivals
+ .com/gurdiyal-alisha-wedding/
 URL:https://invitivals.com/gurdiyal-alisha-wedding/
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Shri Akhand Path Sahib – Dr. Gurdiyal & Dr. Alisha
+DESCRIPTION:Shri Akhand Path Sahib – Dr. Gurdyal & Dr. Alisha
 END:VALARM
 END:VEVENT
 END:VCALENDAR
