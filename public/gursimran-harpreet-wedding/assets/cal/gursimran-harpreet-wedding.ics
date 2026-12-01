@@ -1,0 +1,89 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Gursimran & Harpreet Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gursimran & Harpreet · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20270221T103000-baraat@gursimran-harpreet.invitivals.com
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T103000
+DTEND;TZID=Asia/Kolkata:20270221T103000
+SUMMARY:Baraat – Gursimran Kaur & Harpreet Singh
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Gursimran Kaur & Harpreet Singh · Wedding\nTime: 10:30 AM\nVen
+ ue: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google
+ /wrgwoVowu6c69c2Hs\nhttps://invitivals.com/gursimran-harpreet-wedding/
+URL:https://invitivals.com/gursimran-harpreet-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Baraat – Gursimran Kaur & Harpreet Singh
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221T110000-anand-karaj@gursimran-harpreet.invitivals.com
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T110000
+DTEND;TZID=Asia/Kolkata:20270221T110000
+SUMMARY:Anand Karaj – Gursimran Kaur & Harpreet Singh
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Gursimran Kaur & Harpreet Singh · Wedding\nTime: 11:00 AM\nVen
+ ue: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google
+ /wrgwoVowu6c69c2Hs\nhttps://invitivals.com/gursimran-harpreet-wedding/
+URL:https://invitivals.com/gursimran-harpreet-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj – Gursimran Kaur & Harpreet Singh
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221T130000-lunch@gursimran-harpreet.invitivals.com
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T130000
+DTEND;TZID=Asia/Kolkata:20270221T130000
+SUMMARY:Lunch – Gursimran Kaur & Harpreet Singh
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Gursimran Kaur & Harpreet Singh · Wedding\nTime: 1:00 PM\nVenu
+ e: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google/
+ wrgwoVowu6c69c2Hs\nhttps://invitivals.com/gursimran-harpreet-wedding/
+URL:https://invitivals.com/gursimran-harpreet-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Lunch – Gursimran Kaur & Harpreet Singh
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221T160000-doli@gursimran-harpreet.invitivals.com
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T160000
+DTEND;TZID=Asia/Kolkata:20270221T160000
+SUMMARY:Doli – Gursimran Kaur & Harpreet Singh
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Gursimran Kaur & Harpreet Singh · Wedding\nTime: 4:00 PM\nVenu
+ e: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google/
+ wrgwoVowu6c69c2Hs\nhttps://invitivals.com/gursimran-harpreet-wedding/
+URL:https://invitivals.com/gursimran-harpreet-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Doli – Gursimran Kaur & Harpreet Singh
+END:VALARM
+END:VEVENT
+END:VCALENDAR
