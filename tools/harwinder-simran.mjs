@@ -90,7 +90,7 @@ const set = (re, val) => { if (!re.test(html)) throw new Error('tag not found: '
 const NAMES = `${cfg.groomName} &amp; ${cfg.brideName}`;
 set(/<title>[^<]*<\/title>/, `<title>${NAMES} | Wedding Invitation</title>`);
 set(/(<meta property="og:title" content=")[^"]*(")/, `$1${NAMES} | Wedding Invitation$2`);
-set(/(<meta name="description" content=")[^"]*(")/, `$1Sardarni Amarjit Kaur &amp; Sardar Manjeet Singh cordially invite you to the wedding ceremony of their son ${cfg.groomName} with ${cfg.brideName}, Monday, 4th January 2027. Arambh Shri Akhand Path Sahib: Friday, 1 January, 10:00 AM. Bhog: Sunday, 3 January, 10:00 AM. Lunch 1:00 PM and Jagoo 7:00 PM at our residence, Vill. Baghthala (Kurukshetra). Departure of Baraat: Monday, 4 January, 8:00 AM, Punia Farm House, Patiala Cheeka Road, Panjola.$2`);
+set(/(<meta name="description" content=")[^"]*(")/, `$1Sardarni Amarjeet Kaur &amp; Sardar Manjeet Singh cordially invite you to the wedding ceremony of their son ${cfg.groomName} with ${cfg.brideName}, Monday, 4th January 2027. Arambh Shri Akhand Path Sahib: Friday, 1 January, 10:00 AM. Bhog: Sunday, 3 January, 10:00 AM. Lunch 1:00 PM and Jagoo 7:00 PM at our residence, Vill. Baghthala (Kurukshetra). Departure of Baraat: Monday, 4 January, 8:00 AM, Punia Farm House, Patiala Cheeka Road, Panjola.$2`);
 set(/(<meta property="og:description" content=")[^"]*(")/, `$1Wedding Invitation · Monday, 4th January 2027. Tap to open the invitation.$2`);
 set(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${NAMES} — Wedding Invitation, Monday 4 January 2027$2`);
 set(/(<meta name="author" content=")[^"]*(")/, `$1Invitivals$2`);

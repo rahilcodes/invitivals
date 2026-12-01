@@ -38,9 +38,9 @@ export const weddingConfig = {
     tagline: [],
     eyebrow: [],
     /* the client's wording, exactly */
-    line: 'Sardarni Amarjit Kaur & Sardar Manjeet Singh cordially invite you to grace the auspicious occasion of the wedding ceremony of their beloved son Harwinder Singh with Simran.',
+    line: 'Sardarni Amarjeet Kaur & Sardar Manjeet Singh cordially invite you to grace the auspicious occasion of the wedding ceremony of their beloved son Harwinder Singh with Simran.',
     couple: [
-      { name: 'Harwinder Singh', line: 'S/o Sardarni Amarjit Kaur & Sardar Manjeet Singh' },
+      { name: 'Harwinder Singh', line: 'S/o Sardarni Amarjeet Kaur & Sardar Manjeet Singh' },
       { name: 'Simran', line: ['D/o Sardarni Jatinder Kaur & Sardar Sukhwinder Singh', 'Tibba Plot, Vill. Arnoli, Kaithal.'] },
     ],
     coupleJoin: 'with',
