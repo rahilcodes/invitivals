@@ -157,8 +157,17 @@ export const Monogram = (a, b) => `
     ${svg('<circle cx="60" cy="60" r="55"/><circle cx="60" cy="60" r="49.5" stroke-dasharray=".6 3.4" stroke-width="1.6"/>' +
       Array.from({ length: 16 }, (_, i) => `<path transform="rotate(${i * 22.5} 60 60)" d="M60 1.5c2.2 2.4 2.2 5 0 7-2.2-2-2.2-4.6 0-7z"/>`).join(''),
       '0 0 120 120', 'monogram-ring')}
-    <span class="mono-a">${a.charAt(0)}</span><i aria-hidden="true">&amp;</i><span class="mono-b">${b.charAt(0)}</span>
+    <span class="mono-a">${a.charAt(0)}</span>${MonoHeart()}<span class="mono-b">${b.charAt(0)}</span>
   </div>`;
+
+/* 2026-12-03 (client): the heart between the initials — a fine double-line heart in the ring's own gold foil, with a
+   tiny drop at its crown and a dot either side, drawn as SVG so it looks the same on every phone (never an emoji) */
+const MonoHeart = () => svg(
+  '<path d="M16 26.2C9.4 21.3 5.6 17.4 5.6 13.2c0-3.2 2.4-5.6 5.4-5.6 2.2 0 3.9 1.2 5 3.1 1.1-1.9 2.8-3.1 5-3.1 3 0 5.4 2.4 5.4 5.6 0 4.2-3.8 8.1-10.4 13z" stroke-width="1.5"/>' +
+  '<path d="M16 22.6c-4.6-3.6-7.2-6.4-7.2-9.2 0-1.8 1.3-3.1 3-3.1 1.6 0 2.8 1 4.2 3 1.4-2 2.6-3 4.2-3 1.7 0 3 1.3 3 3.1 0 2.8-2.6 5.6-7.2 9.2z" stroke-width=".7" opacity=".85"/>' +
+  '<path d="M16 4.6c.9 1 .9 2 0 2.8-.9-.8-.9-1.8 0-2.8z" fill="url(#foil)" stroke-width=".5"/>' +
+  '<circle cx="2.4" cy="15" r=".9" fill="url(#foil)" stroke="none"/><circle cx="29.6" cy="15" r=".9" fill="url(#foil)" stroke="none"/>',
+  '0 0 32 32', 'mono-heart');
 
 export const ScrollCue = (href = '#invite') =>
   `<a class="scroll-cue" href="${href}" aria-label="Scroll to the invitation"><span>Scroll</span><i></i></a>`;

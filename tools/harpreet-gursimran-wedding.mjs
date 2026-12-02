@@ -7,7 +7,7 @@
 
    tools/sikh-finish.mjs writes calendar files that end three hours after they start. Only start times were supplied, so
    this tool writes every calendar file again WITHOUT an invented end (each entry starts and ends at its stated time):
-     assets/cal/<event>.ics                       one event each (Sukhmani Sahib, Jaago, Haldi, Baraat, Anand Karaj)
+     assets/cal/<event>.ics                       one event each (Sukhmani Sahib, Jaggo, Haldi, Baraat, Anand Karaj)
      assets/cal/harpreet-gursimran-wedding.ics    all four days ("Add All to Calendar"); all.ics is made the same file
    and removes all-with-mehndi.ics, which sikh-finish leaves behind. Each entry: "<event> – Harpreet Singh & Gursimran
    Kaur", its own place, and — only where one was supplied — that venue's own Google Maps link. Times in Asia/Kolkata.
@@ -93,10 +93,10 @@ const ix = path.join(DIR, 'index.html');
 let html = fs.readFileSync(ix, 'utf8');
 const set = (re, val) => { if (!re.test(html)) throw new Error('tag not found: ' + re); html = html.replace(re, val); };
 const WEDS = `${cfg.groomName} &amp; ${cfg.brideName}`;
-const OG_DESC = 'Sukhmani Sahib 18 Feb · Jaago 19 Feb · Haldi &amp; Sehra Bandi 20 Feb · Baraat &amp; Anand Karaj Sunday, 21 February 2027, Hotel Grand Orchard, Ropar Highway. Tap to open the invitation.';
+const OG_DESC = 'Sukhmani Sahib 18 Feb · Jaggo 19 Feb · Haldi &amp; Sehra Bandi 20 Feb · Baraat &amp; Anand Karaj Sunday, 21 February 2027, Hotel Grand Orchard, Ropar Highway. Tap to open the invitation.';
 set(/<title>[^<]*<\/title>/, `<title>${WEDS} | Wedding Invitation</title>`);
 set(/(<meta property="og:title" content=")[^"]*(")/, `$1${WEDS} | Wedding Invitation$2`);
-set(/(<meta name="description" content=")[^"]*(")/, `$1With the blessings of Guru Sahib, you are cordially invited to the wedding of ${cfg.groomName} with ${cfg.brideName}: Sukhmani Sahib (Bhog 12:30 PM) on 18 February 2027 at our residence; Jaago at 7:00 PM on 19 February at Royal Palace, Ferozpur; Haldi followed by Sehra Bandi from 4:00 PM on 20 February at our residence; Baraat 5:00 AM and Anand Karaj 11:00 AM on Sunday, 21 February 2027 at Hotel Grand Orchard, Ropar Highway.$2`);
+set(/(<meta name="description" content=")[^"]*(")/, `$1With the blessings of Guru Sahib, you are cordially invited to the wedding of ${cfg.groomName} with ${cfg.brideName}: Sukhmani Sahib (Bhog 12:30 PM) on 18 February 2027 at our residence; Jaggo at 7:00 PM on 19 February at Royal Palace, Ferozpur; Haldi followed by Sehra Bandi from 4:00 PM on 20 February at our residence; Baraat 5:00 AM and Anand Karaj 11:00 AM on Sunday, 21 February 2027 at Hotel Grand Orchard, Ropar Highway.$2`);
 set(/(<meta property="og:description" content=")[^"]*(")/, `$1${OG_DESC}$2`);
 set(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${WEDS} — Wedding Invitation, 18 – 21 February 2027$2`);
 set(/(<meta name="author" content=")[^"]*(")/, `$1Invitivals$2`);

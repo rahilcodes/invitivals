@@ -85,7 +85,7 @@ export const weddingConfig = {
   schedule: { sub: 'Four days of joy, one blessed union' },
   events: [
     { id: 'sukhmani-sahib', icon: 'faith', menu: 'Sukhmani Sahib', name: 'Sukhmani Sahib', date: at('18', '12:30'), time: 'Bhog · 12:30 PM', venue: 'At Our Residence' },
-    { id: 'jaago', art: 'lantern', menu: 'Jaago', name: 'Jaago', date: at('19', '19:00'), time: '7:00 PM', venue: 'Royal Palace', address: 'Ferozpur', maps: ROYAL_PALACE_MAP },
+    { id: 'jaago', art: 'lantern', menu: 'Jaggo', name: 'Jaggo', date: at('19', '19:00'), time: '7:00 PM', venue: 'Royal Palace', address: 'Ferozpur', maps: ROYAL_PALACE_MAP },
     { id: 'haldi-sehra-bandi', art: 'dhol', menu: 'Haldi & Sehra Bandi', name: 'Haldi followed by Sehra Bandi', date: at('20', '16:00'), time: '4:00 PM onwards', venue: 'At Our Residence' },
     { id: 'baraat', art: 'horse', menu: 'Baraat', name: 'Baraat', date: at('21', '05:00'), time: '5:00 AM', venue: 'Hotel Grand Orchard', address: 'Ropar Highway', maps: GRAND_ORCHARD_MAP },
     { id: 'anand-karaj', art: 'gurudwara', main: true, menu: 'Anand Karaj', name: 'Anand Karaj', date: at('21', '11:00'), time: '11:00 AM', venue: 'Hotel Grand Orchard', address: 'Ropar Highway', maps: GRAND_ORCHARD_MAP },

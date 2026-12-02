@@ -822,6 +822,13 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .closing .monogram-ring{stroke-width:2.3;filter:drop-shadow(0 0 .6px rgba(70,42,8,.95)) drop-shadow(0 0 5px rgba(240,200,120,.45))}
 .closing .monogram span{color:#f7dfa2;text-shadow:0 1px 0 rgba(70,42,8,.85),0 0 1px rgba(70,42,8,.9),0 2px 12px rgba(8,14,34,.75)}
 .closing .monogram i{color:#f0cf86;text-shadow:0 1px 0 rgba(70,42,8,.8)}
+/* 2026-12-03 (client): G ♡ H / H ♡ G — the murky dark shading behind the initials becomes one clean, solid royal-navy
+   disc filling the ring (with a fine gold hairline inside it), and the "&" becomes the gold line heart (decor.js MonoHeart) */
+.closing .monogram::before{inset:3px;background:#1f3166;box-shadow:inset 0 0 0 1px rgba(231,200,122,.38)}
+.closing .monogram{filter:drop-shadow(0 5px 12px rgba(8,14,34,.32))}
+.closing .monogram span{font-size:1.72rem;color:#f7dfa2;text-shadow:0 1px 0 rgba(70,42,8,.7)}
+.mono-heart{flex:none;width:17px;height:17px;margin:0 2px 0 3px;overflow:visible;
+  filter:drop-shadow(0 0 .5px rgba(70,42,8,.9)) drop-shadow(0 0 4px rgba(240,200,120,.4))}
 /* 2 · the opening slide's scroll cue: in view at the lower left (clear of the couple and of the menu and music buttons on
    the right), a slim navy-and-gold capsule with a gently falling chevron; it appears once the doors have opened and stays
    until the guest scrolls (html.cue-away, js/app.js) */

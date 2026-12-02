@@ -37,7 +37,7 @@ UID:20270219T190000-jaago@harpreet-gursimran.invitivals.com
 DTSTAMP:20261202T120000Z
 DTSTART;TZID=Asia/Kolkata:20270219T190000
 DTEND;TZID=Asia/Kolkata:20270219T190000
-SUMMARY:Jaago – Harpreet Singh & Gursimran Kaur
+SUMMARY:Jaggo – Harpreet Singh & Gursimran Kaur
 LOCATION:Royal Palace\, Ferozpur
 DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 7:00 PM\nVenu
  e: Royal Palace\, Ferozpur\nGoogle Maps: https://share.google/N8qeLYw0TwnN
@@ -47,7 +47,7 @@ STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:Jaago – Harpreet Singh & Gursimran Kaur
+DESCRIPTION:Jaggo – Harpreet Singh & Gursimran Kaur
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
