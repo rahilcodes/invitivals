@@ -1,0 +1,17 @@
+# This invitation is corrected in place, so browsers re-check every script,
+# style and picture (a quick "not modified" when nothing changed). The film and
+# the music are large and rarely change, so they keep the site's normal caching.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|webp|jpg|jpeg|png|svg)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+# the storage helper and the test key are never served (rsvp.php and wishes.php are the only scripts guests reach)
+<FilesMatch "^(_store\.php|store\.secret\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
