@@ -122,13 +122,13 @@ const NAMES = (top) => [
 ];
 /* under the names (client, 1 Dec 2026): the tagline, then the date "Saturday / 26.12.2026", all above the couple's
    turban (y ≈ 876) */
+/* (2 Dec 2026 evening, client: the date comes off the first slide of all three invitations; the tagline stays where it was) */
 const coverFoot = (date) => [
   rule(286, 712, 220),
   text(170, 738, 453, 56, 'TOGETHER IN FAITH<br>FOREVER IN LOVE', caps(20, MAROON, .16) + 'line-height:1.45'),
-  text(250, 800, 293, 24, 'SATURDAY', caps(18, MAROON, .26)),
-  text(220, 824, 353, 40, date, caps(31, DEEP, .14) + 'font-weight:600'),
+  ...(date ? [text(250, 800, 293, 24, 'SATURDAY', caps(18, MAROON, .26)), text(220, 824, 353, 40, date, caps(31, DEEP, .14) + 'font-weight:600')] : []),
 ];
-const COVER_FOOT = coverFoot('26.12.2026');
+const COVER_FOOT = coverFoot(null);
 const UNION = text(200, 372, 393, 64, 'CELEBRATING<br>THE UNION OF', caps(21, MAROON, .16) + 'line-height:1.5');
 const UNION_HOLE = [268, 370, 258, 66];            // "Together with our families" as painted
 const TAGLINE_HOLE = [262, 798, 270, 88];          // "Together in faith / forever in love" and the rule under it
@@ -158,7 +158,7 @@ export const PLATES_DEF = {
       { holes: [OLD_SIL], isGround: (r, g, b) => lum(r, g, b) > 105 && sat(r, g, b) < 120, tex: 6 },
     ]);
     return { W: 793, H: 1600, src: clean, photos: [...await mainCouple(), await foreground()], css: RULE_CSS,
-      html: [...NAMES(442), ...coverFoot('26-12-2026')].join('\n') };
+      html: [...NAMES(442), ...coverFoot(null)].join('\n') };
   },
 
   /* ── MAIN for friends: no Bismillah, no "In the name of Allah", no mosques or minarets; the client's own words ── */
