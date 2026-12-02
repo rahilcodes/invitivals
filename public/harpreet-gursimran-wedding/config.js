@@ -114,7 +114,7 @@ export const weddingConfig = {
   },
 
   /* the groom side's own song (client, 2026-12-02) — the bride side keeps its own */
-  music: 'assets/audio/music.mp3',
+  music: 'assets/audio/music-from-0012.mp3',   // 2 Dec 2026 (client): the song from 0:12 (first 12 s cut off; new name so phones never replay the cached copy)
   intro: {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.webp',
