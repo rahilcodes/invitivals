@@ -759,6 +759,24 @@
       e.preventDefault();
       if (sending || !thanks.hidden) return;
       var value = text.value.trim();
+      /* 2 Dec 2026 (client): Send Dua opens WhatsApp to the family's number with the greeting and the guest's own words
+         (opened inside the tap, so phones hand it to the WhatsApp app; desktop gets WhatsApp Web). A copy still reaches
+         dua.php for the family's list. */
+      if (cfg.whatsapp) {
+        var words = (cfg.greeting || '') + (value ? (cfg.greeting ? '\n\n' : '') + value : '');
+        var wa = 'https://wa.me/' + cfg.whatsapp + (words ? '?text=' + encodeURIComponent(words) : '');
+        var win = null;
+        try { win = window.open(wa, '_blank'); } catch (err) { win = null; }
+        if (win) { try { win.opener = null; } catch (err) {} } else location.href = wa;
+        if (value && cfg.endpoint && window.fetch) {
+          try {
+            fetch(cfg.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({ dua: value, couple: CONFIG.couple, sentAt: new Date().toISOString(), via: 'whatsapp' }) }).catch(function () {});
+          } catch (err) {}
+        }
+        done();
+        return;
+      }
       if (!value) { msg.textContent = 'Please write a few words of dua first.'; try { text.focus({ preventScroll: true }); } catch (err) {} return; }
       var payload = { dua: value, couple: CONFIG.couple, sentAt: new Date().toISOString() };
       if (!cfg.endpoint || !window.fetch) { msg.textContent = 'Could not send just now. Please try again.'; return; }

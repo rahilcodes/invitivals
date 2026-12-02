@@ -231,6 +231,17 @@ export const PLATES_DEF = {
     };
   },
 
+  /* ── SCRATCH for friends (client, 2 Dec 2026: the scratch card was missing there). The same painting, but the friends'
+     invitation carries no mosques or minarets, so the domed skyline at the foot is rebuilt into the velvet (the white
+     blossoms and the roses beside it are kept) ── */
+  async scratchFriends() {
+    const base = await PLATES_DEF.scratch();
+    const clean = await rebuild('scratchFriends', base.src, [
+      { holes: [[[150, 1196], [322, 1196], [322, 1220], [598, 1220], [598, 1196], [660, 1196], [660, 1250], [636, 1300], [628, 1470], [150, 1470]]], isGround: DARK(70), keep: (r, g, b) => lum(r, g, b) > 185 && sat(r, g, b) < 95, keepGrow: 3, tex: 6, feather: 14 },
+    ]);
+    return { ...base, src: clean };
+  },
+
   /* ── OUR FUNCTIONS: three plaques (the design's own), evenly spaced; names and dates painted on them ── */
   async functions() {
     const W = 689, H = 1600;

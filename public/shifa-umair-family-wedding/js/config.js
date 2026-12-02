@@ -13,7 +13,9 @@ window.INVITE = {
   "endSection": "dua",
   "icsName": "Shifa-Umair-Dawat-e-Ishq.ics",
   "dua": {
-    "endpoint": "dua.php"
+    "endpoint": "dua.php",
+    "whatsapp": "918169888128",
+    "greeting": "Assalamu Alaikum, sending our heartfelt Duas and best wishes to Shifa and Umair."
   },
   "events": {
     "rangeNoor": {

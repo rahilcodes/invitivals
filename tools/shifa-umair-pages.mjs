@@ -71,7 +71,8 @@ const PAGES = [
       calDetails: `With immense joy, Parvez & Nazima Kazi invite you to celebrate the wedding of their daughter Shifa with Mohammad Umair.` } },
     mainEvent: 'celebration', endSection: 'thanks', icsName: 'Shifa-Umair-Wedding.ics',
     /* 1 Dec 2026: a "Function" slide whose plaque opens the Wedding Celebration page (as the family's functions) */
-    sections: ['main:mainFriends', 'invite:messageFriends', 'functions:functionsFriends', 'countdown:countdown', 'thanks:thanksFriends'],
+    sections: ['main:mainFriends', 'invite:messageFriends', 'scratch:scratchFriends', 'functions:functionsFriends',   // scratch card added 2 Dec 2026
+      'countdown:countdown', 'thanks:thanksFriends'],
     fns: ['celebration'],
     og: { eyebrow: 'WEDDING CELEBRATION', lines: ['SATURDAY · 26 DECEMBER 2026', '7:30 PM · MEWAR VATIKA'] },
   },
@@ -100,6 +101,7 @@ const P = {
   messageFriends: { W: 733, H: 1100, alt: 'You’re invited. With immense joy, we invite you and your family to celebrate the wedding of our daughter Shifa and Mohammad Umair. Your friendship has always meant so much to us, and we would truly love to have you there to bless the couple as they begin this new chapter together. Please consider this as a personal invitation, we can’t wait to celebrate with you! Warmly, Parvez and Nazima Kazi.' },
   messagePersonal: { W: 733, H: 1100, alt: 'I’m so happy to share that I’m getting married! As I step into this new chapter of my life, having you there to celebrate and share your best wishes would mean the world to me. Please accept this as a personal invitation, I can’t wait to celebrate with you! With love, Shifa.' },
   scratch: { W: 900, H: 1600, dark: true, alt: 'A date written for us. Scratch to reveal our special date.' },
+  scratchFriends: { W: 900, H: 1600, dark: true, alt: 'A date written for us. Scratch to reveal our special date.' },   // no skyline (friends)
   functions: { W: 689, H: 1600, alt: 'Our Functions. Three beautiful occasions, one blessed journey: Rang-e-Noor, Tuesday 22 December; Qubool Hai, Thursday 24 December; Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
   functionsFriends: { W: 689, H: 1344, fnTop: 718, tap: true, alt: 'Function. Wedding Celebration, Saturday 26 December. Your presence will make our days more special.' },
   functionsPersonal: { W: 689, H: 1344, fnTop: 718, tap: true, alt: 'Function. Dawat-e-Ishq, Saturday 26 December. Your presence will make our days more special.' },
@@ -124,6 +126,7 @@ const MOTION = {
   main: M_MAIN, mainFriends: M_MAIN, mainPersonal: M_MAIN,
   messageFamily: M_MSG, messageFriends: M_MSG, messagePersonal: M_MSG,
   scratch: { sway: [[0, 95, 165, 450, .37, 1.1, 6.4], [85, 478, 105, 245, .45, 1.6, 4.8]] },
+  scratchFriends: { sway: [[0, 95, 165, 450, .37, 1.1, 6.4], [85, 478, 105, 245, .45, 1.6, 4.8]] },
   functions: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
   functionsFriends: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
   functionsPersonal: { sway: [[0, 210, 104, 290, .48, 1.3, 5.5]] },
@@ -336,7 +339,7 @@ for (const page of PAGES) {
    28 Nov 2026). Dates, times, venues and map links are the client's, exactly as supplied. Weekdays are computed from the dates.
    hours = the calendar entry's length: no end times were supplied, so a default is used; the start is never moved. */
 window.INVITE = ${JSON.stringify({ couple: PAIR, url: URL_, timeZone: 'Asia/Kolkata', utcOffset: '+05:30', music: 'assets/audio/music.mp3', musicVolume: 0.5, musicEndVolume: 0.5,
-    mainEvent: page.mainEvent, endSection: page.endSection, icsName: page.icsName, ...(page.dua ? { dua: { endpoint: 'dua.php' } } : {}), events: page.events }, null, 2)};
+    mainEvent: page.mainEvent, endSection: page.endSection, icsName: page.icsName, ...(page.dua ? { dua: { endpoint: 'dua.php', whatsapp: '918169888128', greeting: 'Assalamu Alaikum, sending our heartfelt Duas and best wishes to Shifa and Umair.' } } : {}), events: page.events }, null, 2)};
 `);
   /* calendar files */
   for (const [id, e] of Object.entries(page.events)) { fs.mkdirSync(path.join(DIR, 'assets/cal'), { recursive: true }); fs.writeFileSync(path.join(DIR, 'assets/cal', id + '.ics'), ics(id, e, URL_)); }
