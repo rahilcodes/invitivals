@@ -1,11 +1,10 @@
 <?php
-/* Laya & Sandeep — the Warm Wishes as a CSV (Excel, Google Sheets), read live at every download. Same sign-in as the
- * Warm Wishes dashboard; signed out it sends no data and leads to the sign-in page. Accepts the dashboard's filters. */
+/* Laya & Sandeep — the Warm Wishes as a CSV (Excel, Google Sheets), read live at every download. Open like its dashboard (no sign-in since
+ * 2026-12-03, client). Accepts the dashboard's filters. */
 define('LS_BASE', '/admin/laya-sandeep-wishes/');
 define('LS_SESSION', 'ls_wishes');
-require dirname(__DIR__) . '/_auth.php';
+require dirname(__DIR__) . '/_lib.php';
 ls_session();
-if (!ls_authed()) { header('Location: ' . LS_BASE, true, 303); exit; }
 
 $hf = LS_ADATA . '/hidden.json';
 $hidden = array_flip(is_file($hf) ? (array)json_decode((string)file_get_contents($hf), true) : []);

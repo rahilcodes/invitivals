@@ -1,8 +1,8 @@
-# Laya & Sandeep Warm Wishes dashboard: only index.php (and export/index.php) are reachable; the sign-in helper, the
-# sign-in secret and the data folder are closed to the web.
+# Laya & Sandeep Warm Wishes dashboard: only index.php (and export/index.php) are reachable; the shared helper
+# (_lib.php) and the data folder are closed to the web. Open access (no sign-in) since 2026-12-03, client.
 Options -Indexes
 DirectoryIndex index.php
-<FilesMatch "^(_auth\.php|auth\.secret\.php)$">
+<FilesMatch "^(_lib\.php|_auth\.php|auth\.secret\.php)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>

@@ -10,7 +10,7 @@ export const HostsSection = (cfg) => `
     ${cfg.invitedBy.hosts.map((h) => `
     <div class="host" data-reveal>
       <p class="host-name">${h.name}</p>
-      ${h.role ? `<p class="host-role">${h.role}</p>` : ''}
+      ${h.role ? `<p class="host-role">${h.role.replace(', ', ',<br>')}</p>` : ''}
     </div>`).join('<span class="host-dot" aria-hidden="true" data-reveal>✦</span>')}
   </div>
 </section>`;

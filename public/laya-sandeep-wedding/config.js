@@ -26,6 +26,8 @@ export const weddingConfig = {
   groomFull: 'Chi. Sandeep Kumar Pathi',
 
   invocation: '// Sri Ganeshaya Namah //',
+  /* the cover's line above the names (client, 3 Dec: "WEDDING OF" in place of "WEDDING INVITATION"; shown in capitals) */
+  heroEyebrow: 'Wedding of',
 
   /* ?to=Name in the link greets each guest personally; this is used when there is none */
   guestFallback: 'You & Your Family',

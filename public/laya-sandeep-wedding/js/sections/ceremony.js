@@ -27,7 +27,6 @@ export const CeremonySection = (cfg) => `
       </div>
     </div>
     ${BrassLamp('ceremony-lamp')}
-    <p class="prose c-words" data-reveal><span class="c-label">${cfg.wedding.label}:</span><br>${cfg.wedding.dateLine}<br>${cfg.wedding.timeLine}</p>
-    <div class="btn-row" data-reveal>${Button({ label: 'Add to Google Calendar', icon: 'calendar', href: weddingCalendarUrl(cfg), cls: 'js-cal-wedding' })}</div>
+    <div class="btn-row ceremony-cal" data-reveal>${Button({ label: 'Add to Google Calendar', icon: 'calendar', href: weddingCalendarUrl(cfg), cls: 'js-cal-wedding' })}</div>
   </div>
 </section>`;

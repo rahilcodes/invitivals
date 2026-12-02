@@ -1,11 +1,10 @@
 <?php
-/* Laya & Sandeep — the RSVP replies as a CSV (Excel, Google Sheets), read live at every download. Same sign-in as
- * the RSVP dashboard; signed out it sends no data and leads to the sign-in page. Accepts the dashboard's filters. */
+/* Laya & Sandeep — the RSVP replies as a CSV (Excel, Google Sheets), read live at every download. Open like its dashboard (no sign-in since
+ * 2026-12-03, client). Accepts the dashboard's filters. */
 define('LS_BASE', '/admin/laya-sandeep-rsvp/');
 define('LS_SESSION', 'ls_rsvp');
-require dirname(__DIR__) . '/_auth.php';
+require dirname(__DIR__) . '/_lib.php';
 ls_session();
-if (!ls_authed()) { header('Location: ' . LS_BASE, true, 303); exit; }
 
 $status = in_array($_GET['status'] ?? '', ['accepts', 'declines'], true) ? $_GET['status'] : 'all';
 $tests = ($_GET['tests'] ?? '') === '1';

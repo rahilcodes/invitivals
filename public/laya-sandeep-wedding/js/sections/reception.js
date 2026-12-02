@@ -16,7 +16,6 @@ export const ReceptionSection = (cfg) => {
   <div class="sec-inner">
     ${Heading(r.label, `${weekday(r.date)}, ${day(r.date)} ${month(r.date)} ${year(r.date)}`, { id: 'reception-h' })}
     <div class="venue-seal" data-reveal>${Kolam('venue-kolam')}${Icon('reception', 'ico venue-pin')}</div>
-    <p class="prose rec-text" data-reveal><span class="c-label">${r.label}:</span><br>${r.text}</p>
     <div class="rec-card" data-reveal>
       <p class="venue-name">${r.venue}</p>
       <p class="venue-addr">${r.address}</p>

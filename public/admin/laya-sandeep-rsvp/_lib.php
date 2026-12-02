@@ -1,11 +1,9 @@
 <?php
-/* Sign-in for one private dashboard of the Laya & Sandeep invitation (same file in /admin/laya-sandeep-rsvp/ and
- * /admin/laya-sandeep-wishes/; each dashboard defines LS_BASE and LS_SESSION first, and has its OWN credentials).
- *   - the sign-in name and the password's bcrypt hash are in auth.secret.php next to this file (not in git, closed to
- *     the web); the plain password is never stored on the server
- *   - a PHP session cookie (HttpOnly, Secure on https, SameSite=Lax) scoped to this dashboard's path only, 12 hours
- *   - every form carries a CSRF token; 8 failed sign-ins from one address in 15 minutes lock that address out
- *   - pages are noindex, never cached, never framed */
+/* Shared helpers for the two dashboards of the Laya & Sandeep invitation (same file in /admin/laya-sandeep-rsvp/ and
+ * /admin/laya-sandeep-wishes/; each dashboard defines LS_BASE and LS_SESSION first).
+ * OPEN ACCESS since 2026-12-03 (client's request): no sign-in. Anyone who has a dashboard's link can see that
+ * dashboard's entries. The links are not on the invitation; the pages are noindex/nofollow, never cached, never framed.
+ * A session cookie scoped to this dashboard's path carries only the CSRF token for the "Set aside / Restore" buttons. */
 if (!defined('LS_BASE')) { http_response_code(404); exit; }
 ini_set('display_errors', '0');
 header('Cache-Control: no-store, private');
@@ -15,11 +13,7 @@ header('X-Frame-Options: DENY');
 header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 
-define('LS_AUTH', __DIR__ . '/auth.secret.php');
 define('LS_ADATA', __DIR__ . '/data');
-const LS_SESSION_HOURS = 12;
-const LS_MAX_FAILS = 8;
-const LS_FAIL_WINDOW = 900;
 
 function ls_e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -30,56 +24,12 @@ function ls_session() {
     if (session_status() !== PHP_SESSION_ACTIVE) session_start();
     if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
 }
-function ls_authed() { return !empty($_SESSION['ok']) && ($_SESSION['dash'] ?? '') === LS_BASE && (int)($_SESSION['exp'] ?? 0) > time(); }
 function ls_csrf_ok() { return is_string($_POST['csrf'] ?? null) && hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf']); }
-function ls_creds() {
-    $c = is_file(LS_AUTH) ? (include LS_AUTH) : null;
-    return is_array($c) && !empty($c['user']) && !empty($c['hash']) ? $c : null;
-}
 function ls_admin_data() {
     if (!is_dir(LS_ADATA)) @mkdir(LS_ADATA, 0755, true);
     $ht = LS_ADATA . '/.htaccess';
     if (!file_exists($ht)) @file_put_contents($ht, "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Deny from all\n</IfModule>\n");
     return LS_ADATA;
-}
-function ls_fails($ip, $add = false) {
-    $fh = @fopen(ls_admin_data() . '/fails.json', 'c+'); if (!$fh) return 0;
-    flock($fh, LOCK_EX);
-    $all = json_decode((string)stream_get_contents($fh), true); if (!is_array($all)) $all = [];
-    $now = time();
-    foreach ($all as $k => $list) { $all[$k] = array_values(array_filter((array)$list, fn($t) => $t > $now - LS_FAIL_WINDOW)); if (!$all[$k]) unset($all[$k]); }
-    $key = hash('sha256', $ip);
-    if ($add) $all[$key][] = $now;
-    ftruncate($fh, 0); rewind($fh); fwrite($fh, json_encode($all));
-    fflush($fh); flock($fh, LOCK_UN); fclose($fh);
-    return count($all[$key] ?? []);
-}
-
-/* handles sign-in / sign-out posts; returns an error message for the sign-in form ('' when none) */
-function ls_handle_auth() {
-    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') return '';
-    $action = $_POST['action'] ?? '';
-    if (!in_array($action, ['login', 'logout'], true)) return '';
-    if (!ls_csrf_ok()) return 'The page had expired. Please try again.';
-    if ($action === 'logout') {
-        $_SESSION = []; session_destroy();
-        header('Location: ' . LS_BASE, true, 303); exit;
-    }
-    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
-    $creds = ls_creds();
-    if (!$creds) return 'Sign-in is not set up on the server.';
-    if (ls_fails($ip) >= LS_MAX_FAILS) return 'Too many attempts. Please wait 15 minutes and try again.';
-    $user = trim((string)($_POST['user'] ?? ''));
-    $pass = (string)($_POST['pass'] ?? '');
-    if (hash_equals(strtolower($creds['user']), strtolower($user)) && password_verify($pass, $creds['hash'])) {
-        session_regenerate_id(true);
-        $_SESSION['ok'] = true; $_SESSION['dash'] = LS_BASE;
-        $_SESSION['exp'] = time() + LS_SESSION_HOURS * 3600;
-        $_SESSION['csrf'] = bin2hex(random_bytes(16));
-        header('Location: ' . LS_BASE, true, 303); exit;
-    }
-    ls_fails($ip, true);
-    return 'The name or password is not correct.';
 }
 
 /* the shared look of both dashboards (the invitation's maroon, ivory and gold) */
@@ -127,13 +77,6 @@ td.n{color:#8b7255;width:42px}
 .msg{white-space:pre-wrap;word-break:break-word;max-width:560px;line-height:1.5}
 .muted{color:#8b7255;font-style:italic}
 .empty{padding:28px;text-align:center;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:14px}
-.login{max-width:400px;margin:8vh auto 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 26px;box-shadow:0 10px 30px rgba(80,40,20,.12)}
-.login h2{margin:0 0 4px;font:600 21px 'Cinzel',serif;color:var(--maroon);text-align:center}
-.login p{margin:0 0 18px;text-align:center;color:var(--soft)}
-.login label{display:block;font-weight:700;margin:12px 0 6px}
-.login input{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:500 17px 'Cormorant Garamond',Georgia,serif;background:#fff}
-.login .btn{width:100%;margin-top:18px}
-.err{color:var(--maroon);font-weight:700;text-align:center;margin:12px 0 0}
 @media (max-width:760px){
   .stats{grid-template-columns:repeat(2,1fr)}
   form.find{margin-left:0;width:100%}.find input[type=search]{flex:1;width:auto;min-width:0}
@@ -147,28 +90,14 @@ td.n{color:#8b7255;width:42px}
 </style></head><body>
 <?php }
 
-function ls_topbar($title, $sub, $authed, $extra = '') { ?>
+function ls_topbar($title, $sub, $extra = '') { ?>
 <header class="top"><div class="in">
   <h1><?= ls_e($title) ?><small><?= ls_e($sub) ?></small></h1>
   <span class="sp"></span>
-  <?php if ($authed): ?>
   <?= $extra ?>
-  <form method="post" style="margin:0"><input type="hidden" name="csrf" value="<?= ls_e($_SESSION['csrf']) ?>"><button class="btn light" name="action" value="logout">Sign out</button></form>
-  <?php endif; ?>
 </div></header>
 <?php }
 
-function ls_login_form($what, $error) { ?>
-  <form class="login" method="post" autocomplete="on">
-    <h2>Sign in</h2>
-    <p><?= ls_e($what) ?></p>
-    <input type="hidden" name="csrf" value="<?= ls_e($_SESSION['csrf']) ?>">
-    <label for="user">Name</label><input id="user" name="user" autocomplete="username" required>
-    <label for="pass">Password</label><input id="pass" name="pass" type="password" autocomplete="current-password" required>
-    <button class="btn solid" name="action" value="login">Sign in</button>
-    <?php if ($error): ?><p class="err" role="alert"><?= ls_e($error) ?></p><?php endif; ?>
-  </form>
-<?php }
 
 /* the invitation's stored rows (data/<file>.php of /laya-sandeep-wedding/), this invitation's id only, newest first */
 function ls_read_rows($file) {

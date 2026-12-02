@@ -1,16 +1,16 @@
 <?php
-/* Dr. Laya Bitla & Chi. Sandeep Kumar Pathi — private Warm Wishes dashboard (2026-12-03). Wishes ONLY (RSVP replies
- * have their own dashboard, /admin/laya-sandeep-rsvp/, with its own sign-in).
- * Signed out: the sign-in page only, no guest data. Signed in: totals, Showing / Set aside / All, search by name or
- * words, sort, every wish with its name and date and time (India time), CSV (export/).
+/* Dr. Laya Bitla & Chi. Sandeep Kumar Pathi — Warm Wishes dashboard. Wishes ONLY (RSVP replies have their own
+ * dashboard, /admin/laya-sandeep-rsvp/). OPEN ACCESS since 2026-12-03 at the client's request: no sign-in, the wishes
+ * show directly to anyone who has this link (it is not on the invitation; noindex/nofollow).
+ * Totals, Wishes / Set aside / All, search by name or words, sort, every wish with its name and date and time
+ * (India time), CSV (export/).
  * Managing messages: "Set aside" moves a wish out of the main list (spam, a duplicate) and "Restore" brings it back.
  * Nothing is ever deleted: the guests' wishes file is only appended to; set-aside ids live in this dashboard's own
  * data/hidden.json (closed to the web). Rows sent in test mode are left out unless ?tests=1. */
 define('LS_BASE', '/admin/laya-sandeep-wishes/');
 define('LS_SESSION', 'ls_wishes');
-require __DIR__ . '/_auth.php';
+require __DIR__ . '/_lib.php';
 ls_session();
-$error = ls_handle_auth();
 
 function wish_hidden($change = null) {
     $fh = @fopen(ls_admin_data() . '/hidden.json', 'c+'); if (!$fh) return [];
@@ -35,16 +35,14 @@ function wish_params() {
     ];
 }
 
-/* set aside / restore (signed in, CSRF-checked, back to the same view) */
-if (ls_authed() && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && in_array($_POST['action'] ?? '', ['hide', 'show'], true)) {
+/* set aside / restore (CSRF-checked, back to the same view) */
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && in_array($_POST['action'] ?? '', ['hide', 'show'], true)) {
     if (ls_csrf_ok() && preg_match('/^[a-f0-9]{16}$/', (string)($_POST['id'] ?? ''))) wish_hidden([$_POST['id'], $_POST['action'] === 'hide']);
     $back = (string)($_POST['back'] ?? '');
     header('Location: ' . LS_BASE . (preg_match('/^\?[\w=&%+.\-]*$/', $back) ? $back : ''), true, 303); exit;
 }
 header('Content-Type: text/html; charset=utf-8');
-$authed = ls_authed();
-
-if ($authed) {
+{
     $p = wish_params();
     $hidden = array_flip(wish_hidden());
     $all = array_values(array_filter(ls_read_rows('wishes'), fn($r) => $p['tests'] === '1' || !$r['test']));
@@ -67,11 +65,10 @@ if ($authed) {
     $back = ls_query($p);
 }
 ls_head('Warm Wishes · Laya & Sandeep');
-ls_topbar('Laya & Sandeep · Warm Wishes', 'Blessings from the wedding invitation · private, for the family only', $authed,
-    $authed ? '<a class="btn solid" href="export/' . ls_e(ls_query($p)) . '">Download CSV</a>' : '');
+ls_topbar('Laya & Sandeep · Warm Wishes', 'Blessings from the wedding invitation',
+    '<a class="btn solid" href="export/' . ls_e(ls_query($p)) . '">Download CSV</a>');
 ?>
 <main>
-<?php if (!$authed): ls_login_form('The Warm Wishes sent from the wedding invitation of Dr. Laya Bitla & Chi. Sandeep Kumar Pathi.', $error); else: ?>
   <?php if ($p['tests'] === '1'): ?><p class="note">Showing test wishes too (marked “Test”). <a href="<?= ls_e(LS_BASE . ls_query($p, ['tests' => ''])) ?>">Hide them</a></p><?php endif; ?>
   <section class="stats">
     <?php foreach ($stats as $label => $n): ?><div class="stat"><b><?= (int)$n ?></b><span><?= ls_e($label) ?></span></div><?php endforeach; ?>
@@ -113,6 +110,5 @@ ls_topbar('Laya & Sandeep · Warm Wishes', 'Blessings from the wedding invitatio
     </tbody>
   </table>
   <?php endif; ?>
-<?php endif; ?>
 </main>
 </body></html>

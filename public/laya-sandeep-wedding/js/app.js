@@ -51,5 +51,8 @@ initIntro({
     initParticles();
   },
 });
+/* the cover's scroll cue bows out once the guest starts scrolling (and comes back at the very top) */
+const cue = () => document.documentElement.classList.toggle('cue-away', window.scrollY > 40);
+window.addEventListener('scroll', cue, { passive: true });
 // late-loading images change section heights; keep parallax anchors honest
 window.addEventListener('load', () => remeasure?.());
