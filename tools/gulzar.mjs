@@ -50,8 +50,9 @@ for (const event of config.events || []) {
   }
   if (event.venue?.mapUrl && !isWebUrl(event.venue.mapUrl)) issues.push(`${event.id}: mapUrl must use HTTP or HTTPS.`);
 }
-if (!/^\d{4}-\d{2}-\d{2}$/.test(config.rsvp?.deadline || '') || !validDate(config.rsvp.deadline + 'T12:00:00Z')) issues.push('rsvp.deadline must be a valid YYYY-MM-DD date.');
-if (!Number.isInteger(config.rsvp?.maxGuests) || config.rsvp.maxGuests < 1 || config.rsvp.maxGuests > 30) issues.push('rsvp.maxGuests must be a whole number from 1 to 30.');
+// the deadline and guest limit are optional: the two-field WhatsApp RSVP (Noor Basha & Noor e Ayen) has neither
+if (config.rsvp?.deadline && (!/^\d{4}-\d{2}-\d{2}$/.test(config.rsvp.deadline) || !validDate(config.rsvp.deadline + 'T12:00:00Z'))) issues.push('rsvp.deadline must be a valid YYYY-MM-DD date.');
+if (config.rsvp?.maxGuests !== undefined && (!Number.isInteger(config.rsvp.maxGuests) || config.rsvp.maxGuests < 1 || config.rsvp.maxGuests > 30)) issues.push('rsvp.maxGuests must be a whole number from 1 to 30.');
 if (config.venue?.mapUrl && !isWebUrl(config.venue.mapUrl)) issues.push('venue.mapUrl must use HTTP or HTTPS.');
 if (config.rsvp?.whatsappNumber && !/^\d{8,15}$/.test(String(config.rsvp.whatsappNumber))) issues.push('rsvp.whatsappNumber must be digits only, with the country code and no +.');
 if (issues.length) { console.error(issues.map((issue) => '- ' + issue).join('\n')); process.exit(1); }
@@ -68,7 +69,8 @@ if (!site.pathname.endsWith('/')) site.pathname += '/';
 const names = `${config.couple.first} & ${config.couple.second}`;
 const date = new Intl.DateTimeFormat(config.locale || 'en-IN', { timeZone: config.timeZone, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(config.weddingDate));
 const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const description = `With love and joy, join ${names} for their wedding celebrations on ${date}.`;
+const venueLine = [config.venue?.name, config.venue?.city].filter(Boolean).join(', ');
+const description = `You are cordially invited to the Nikah ceremonies of ${names} · ${config.weddingDateLabel || date}${venueLine ? ', ' + venueLine : ''}.`;
 
 // the picture WhatsApp shows: an absolute address, or a file in the folder (default: the venue painting)
 const imageArg = readArg('--image') || 'assets/webp/venue-palace.webp';
@@ -83,15 +85,15 @@ if (!isWebUrl(imageArg)) {
 
 const file = path.join(home, 'index.html');
 let html = await fs.readFile(file, 'utf8');
-html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escape(names)} · The Palace Garden</title>`);
+html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>Nikah of ${escape(names)}</title>`);
 const fields = [
   ['name', 'description', description],
-  ['property', 'og:title', names + ' · A wedding celebration'],
+  ['property', 'og:title', 'Nikah of ' + names],
   ['property', 'og:description', description],
   ['property', 'og:type', 'website'],
   ['property', 'og:url', site.href],
   ['property', 'og:image', image],
-  ['property', 'og:image:alt', 'An illustrated palace garden in ivory, teal and antique gold'],
+  ['property', 'og:image:alt', `Nikah of ${names} — an illustrated palace garden invitation`],
   ...(size ? [['property', 'og:image:width', String(size[0])], ['property', 'og:image:height', String(size[1])]] : []),
   ['name', 'twitter:card', 'summary_large_image'],
 ];

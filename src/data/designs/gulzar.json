@@ -4,29 +4,29 @@
   "occasions": ["nikah"],
   "order": 2,
   "demo": true,
-  "names": "Ayaan & Inaya",
-  "date": "19 December 2027 · Bengaluru",
+  "names": "Noor Basha & Noor e Ayen",
+  "date": "2 October 2026 · Gadwal",
   "href": "/showcase/gulzar/index.html",
   "door": "/showcase/previews/gulzar-door.webp",
   "open": "/showcase/previews/gulzar.webp",
   "share": "/showcase/previews/gulzar.jpg",
   "bg": "#214F50",
   "palette": ["#214F50", "#A78851", "#B87977"],
-  "languages": ["English"],
-  "intro": "A hand-painted palace garden in deep teal, warm ivory, antique gold and dusty rose. The couple's initials sit on the medallion of two carved doors; one tap and they hinge open on the courtyard, and the same arch, pillars, floral canopy, lanterns and peacocks carry the names inside. One continuous ivory scroll then unfolds the Mehndi, Nikah and Walima on illustrated cards, the venue, the family's note and an RSVP the guest reviews before sending.",
+  "languages": ["English", "Arabic"],
+  "intro": "A hand-painted palace garden in deep teal, warm ivory, antique gold and dusty rose. The couple's initials sit on the medallion of two carved doors; a tap on the door swings them open, with a soft sound and the family's own song, and the same arch, pillars, floral canopy, lanterns and peacocks carry the names inside. One continuous ivory scroll follows: the Bismillah and verse, both families, the Nikah date under a scratch card, the Nikah and Valima on illustrated cards with their own venues, blessings and du'as, and a two-tap RSVP on WhatsApp.",
   "events": [
-    { "name": "Mehndi", "when": "18 Dec · 6 pm" },
-    { "name": "Nikah", "when": "19 Dec · 4 pm" },
-    { "name": "Walima", "when": "20 Dec · 7 pm" }
+    { "name": "Nikah", "when": "2 Oct · 11.30 am" },
+    { "name": "Valima", "when": "4 Oct · 1.30 pm" }
   ],
   "included": [
-    "Painted palace doors with your initials on the medallion, opening on the first tap into the same arch",
-    "Your names and the blessing inside the arch, the date and venue beneath it, and a countdown",
-    "Mehndi, Nikah and Walima on illustrated cards with the full start–end times and each one's own venue",
-    "Save one celebration or the whole schedule to the calendar in a tap",
-    "Venue panel with directions, the address copied in one tap, and a way to reach the family",
-    "RSVP with a guest count, the celebrations each guest will attend and a message, reviewed before it is sent on WhatsApp",
-    "Events, Venue and RSVP shortcuts that follow the guest down the page",
-    "Gentle music the guest can turn on, motion that respects each phone's settings, and the doors can be opened again"
+    "Painted palace doors with the couple's initials on the medallion, opened with a tap on the door itself",
+    "The names inside the arch, letter by letter, with the Bismillah and the verse the family chose",
+    "Both families named, and the Nikah date hidden under a scratch card with the monogram",
+    "Save the Date straight into Google Calendar, or every celebration in one calendar file",
+    "Each celebration on its own illustrated card with its Hijri date, timing, venue and map link",
+    "Blessings and du'as the guest can send to the couple on WhatsApp",
+    "A countdown to the Nikah, to the second",
+    "RSVP in two taps: a name, accept or decline, and the reply opens in WhatsApp",
+    "The family's own song from the first slide, with a mute control that remembers the guest's choice"
   ]
 }

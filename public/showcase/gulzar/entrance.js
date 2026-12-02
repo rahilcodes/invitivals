@@ -104,7 +104,7 @@
     travel = stage.animate([
       { transform: 'translate3d(0,0,0) scale(1)' },
       { transform: `translate3d(${dx}px,${dy}px,0) scale(${scale})` }
-    ], { duration: 1160, easing: 'cubic-bezier(.2,.68,.18,1)', fill: 'forwards' });
+    ], { duration: 1400, easing: 'cubic-bezier(.2,.68,.18,1)', fill: 'forwards' });
     try { await travel.finished; } catch { return; }
     if (token === generation && state === 'opening') dock();
   }
@@ -114,6 +114,8 @@
     state = 'opening';
     const token = ++generation;
     button.disabled = true;
+    // The guest's tap is the gesture that lets sound play: the door sound now, the song at the first slide.
+    fire('gulzar:unlock');
     status.textContent = 'Preparing your invitation';
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.body.classList.add('is-entering');
@@ -136,10 +138,11 @@
     stage.style.cssText = `left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px;`;
     stage.classList.add('is-unsealing');
     entrance.classList.add('is-leaving');
-    later(() => stage.classList.add('is-door-open'), 160);
-    later(() => cameraPush(token), 1150);
+    later(() => stage.classList.add('is-door-open'), 220);
+    // The leaves swing for 2.3 s; the camera follows once they are most of the way open.
+    later(() => cameraPush(token), 1900);
     // A backgrounded page or cancelled browser animation must never trap the guest.
-    later(() => { if (state === 'opening' && token === generation) dock(); }, 4300);
+    later(() => { if (state === 'opening' && token === generation) dock(); }, 5600);
   }
 
   function replay() {
@@ -172,7 +175,7 @@
   }
 
   button.addEventListener('click', openInvitation);
-  document.querySelector('#replay-entrance').addEventListener('click', replay);
+  document.querySelector('#replay-entrance')?.addEventListener('click', replay);
   // Resolve to a complete static composition if the viewport changes mid-flight.
   window.addEventListener('resize', () => { if (state === 'opening') { ++generation; dock(); } fitNames(); }, { passive: true });
   reducedMotion.addEventListener?.('change', () => { if (reducedMotion.matches && state === 'opening') { ++generation; dock(); } });

@@ -9,7 +9,7 @@
   if(new Date(event.end)<=new Date(event.start))throw new Error('Calendar end must follow start');
   const names=config.couple.first+' & '+config.couple.second;
   const venue=resolveVenue(event,config);
-  const place=[event.area,venue.name,venue.address,venue.city].filter(Boolean).join(', ');
+  const place=[event.area,venue.name,venue.address,String(venue.address||'').toLowerCase().includes(String(venue.city||'').toLowerCase())?'':venue.city].filter(Boolean).join(', ');
   const identity=String(config.invitationId??'').trim()||JSON.stringify([config.couple.first,config.couple.second,config.couple.firstFamily,config.couple.secondFamily,config.weddingDate,config.venue.name,config.venue.city]);
   const uid=encodeURIComponent(identity)+'--'+encodeURIComponent(String(event.id))+'@gulzar.example';
   const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gulzar//Wedding Invitation//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+escape(uid),'DTSTAMP:'+utcStamp(created),'DTSTART:'+utcStamp(event.start),'DTEND:'+utcStamp(event.end),'SUMMARY:'+escape(names+' · '+event.title),'LOCATION:'+escape(place),'DESCRIPTION:'+escape(event.description+'\n'+config.closing),'STATUS:CONFIRMED','TRANSP:OPAQUE','END:VEVENT','END:VCALENDAR'];

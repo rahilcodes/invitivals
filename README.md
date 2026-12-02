@@ -189,38 +189,40 @@ ivory scroll of ceremony cards, the venue panel, the RSVP and a swan pond.
 
 ## Gulzar — The Palace Garden (`public/showcase/gulzar/`)
 
-A second design demo in the gallery (`/invitations/nikah/gulzar/`), from the designer's separate "Gulzar" v2 pack:
-deep teal doors on warm ivory paper, antique gold and dusty rose, Mehndi, Nikah and Walima. Ayaan & Inaya, the Rahman
-and Hussain families, 18–20 December 2027 and "The Noor Courtyard, Bengaluru" are the pack's sample details
-(`"demo": true` in `src/data/designs/gulzar.json`). The cover shows only "You are invited", the initials on the
-medallion, Open and "Tap to begin the celebration"; the doors hinge open on the courtyard and the very same arch,
-pillars, canopy, lanterns and peacocks travel into the hero, where the names appear. Then one ivory scroll: the
-families and a countdown, the three celebrations on illustrated cards with full time ranges, the venue, the family's
-note, the RSVP, and the closing garden.
+The designer's "Gulzar" v2 pack (deep teal doors on warm ivory, antique gold, dusty rose) as a gallery demo
+(`/invitations/nikah/gulzar/`, `"demo": true` in `src/data/designs/gulzar.json`). Since 2 Dec 2026 it carries the
+Nikah of **Noor Basha & Noor e Ayen**: every fact (names, parents, the N & M monogram, Bismillah and Qur'an 78:8, the
+Nikah on 2 Oct 2026 11:30 AM at Prince Function Hall, Gadwal, the Valima on 4 Oct 2026 1:30 PM at A.B Convention Hall,
+Guntakal, both map links, the Hijri dates, the du'as and the closing words) is taken from the family's own page
+`public/nikah-noorbasha/`, never from the pack's sample. The design stays the pack's; the experience is the 2 Dec
+rebuild:
 
-- `invitation-config.js` — the only file a couple's details go into: `invitationId` (keep it unchanged once shared;
-  calendar entries and local RSVP drafts key on it), names, families, monogram, `weddingDate` + `timeZone`, blessing and
-  wording, venue (`address`, exact `mapUrl`), events with `id`, `start`/`end` and an optional own `venue`, host contacts,
-  RSVP deadline / `maxGuests` / `whatsappNumber` or `email` / host message, entrance words, music. Keep the event id
-  `nikah`: the hero's Save the Date targets it.
-- `node tools/gulzar.mjs <folder> --url https://invitivals.com/<folder>/ [--image <url>]` checks the config and writes
-  the static title, description, Open Graph and Twitter tags for that address (the page sets title and description
-  again at runtime from the same config). The demo's image is `showcase/previews/gulzar.jpg`, the venue painting on
-  the paper at 1200×630, which is also the design's `share`.
-- the stylesheets load in the pack's order (`assets/fonts/fonts.css`, `styles`, `guest-experience`, `palace-entrance`),
-  the scripts too (`invitation-config`, `template-utils`, `app`, `entrance`); every path is relative
-- `assets/webp/` — the 17 runtime WebP layers; `assets/fonts/` — Cormorant Garamond and Pinyon Script as woff with
-  their OFL notices. The full pack — the zip, the 17 original PNGs, the ttf fonts, `asset-gallery.html`,
-  `design-review.html`, docs and the original scripts — is kept in `invites/src/gulzar/` (not committed).
-- RSVP: no server. With `rsvp.whatsappNumber` (digits only) the reviewed reply opens a prefilled WhatsApp message;
-  with `rsvp.email` a mail draft; with neither (the demo) the guest can share, copy or save the reply. The page never
-  says a reply was delivered. Map and contact buttons say what they can do: with no `mapUrl` the venue button reads
-  "Location Details" and opens a sheet; with no phone or email the contact sheet asks the guest to reply to whoever
-  shared the link.
-- `?opened=1` lands on the opened page; the footer's "Open the doors again" replays the entrance
-- gallery pictures by `node --experimental-websocket tools/capture-preview.mjs http://localhost:4399/showcase/gulzar/index.html gulzar --click=#open-invitation --wait=6`
-- for a couple: copy `public/showcase/gulzar/` to their own folder, edit `invitation-config.js`, run `tools/gulzar.mjs`
-  with the final address, test, then `node tools/deploy-folder.mjs <folder>` (after copying it into `dist/`)
+- the cover is only "You are invited" and the door: a tap on the door itself (the "Tap to open" pill on the handles)
+  swings the leaves open over 2.3 s with a soft synthesised swell and two bells (`doorSound()` in `app.js`, no file);
+  the decorations stay still until then
+- the family's song (`assets/music.mp3`, the supplied `Video-87497_1.mp3`, 2:37, a copy in `invites/src/gulzar/`) is
+  unlocked by that tap (the `gulzar:unlock` event, played silently) and heard from its first note as the first slide
+  docks; the note button pauses and resumes it and the choice is remembered in localStorage; if a browser still blocks
+  it, the button pulses and a toast says to tap it
+- the names arrive letter by letter inside the arch; "Scroll to explore" sits under the frame and fades once the guest
+  scrolls; every section reveals in a calm stagger (`.reveal`, `.reveal-stagger`)
+- the second slide: the verse, both families, then the Nikah date under a scratch card (a canvas, the monogram on gold,
+  revealed after about four strokes), Save the Date into Google Calendar, and a countdown to the second (the Nikah has
+  passed, so it reads "Alhamdulillah — the blessed days are here!", as the family's page does)
+- Nikah and Valima on illustrated cards with their Hijri date, the timing lines as printed, each one's own venue, map
+  link and Google Calendar link; "Add all events to calendar" writes one .ics; The Venues lists both halls with
+  Get Directions and Copy Address; Blessings & Du'as lets the guest pick wishes and send them on WhatsApp
+- RSVP is a name and Joyfully Accept / Regretfully Decline; Send opens WhatsApp to +91 7997001900 with the prefilled
+  reply (nothing claims success before the guest sends it); the guest-notes block and "Open the doors again" are gone
+- `experience.css` loads last and holds the whole pass (entrance, spacing, scratch card, du'as, RSVP, reveals);
+  `invitation-config.js` holds every word and fact; `?guest=Name` greets the guest by name; the stylesheet and script
+  links carry `?v=<date>` so phones that cached the old files fetch the new ones
+- `node tools/gulzar.mjs showcase/gulzar --url https://invitivals.com/showcase/gulzar/ --image https://invitivals.com/showcase/previews/gulzar.jpg`
+  writes the title, description, Open Graph and Twitter tags; the banner itself is drawn by
+  `node --experimental-websocket tools/gulzar-og.mjs` from `tools/gulzar-og.html` (the doors with the medallion beside
+  the names, date and venue, 1200×630); gallery pictures by
+  `node --experimental-websocket tools/capture-preview.mjs http://localhost:4321/showcase/gulzar/index.html gulzar --click=#open-invitation --wait=8`
+- the family's 16 "Journey so far" photographs are the one thing not carried over: the gallery never shows real people
 
 ## Publishing a site change without the full build
 

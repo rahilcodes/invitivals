@@ -1,62 +1,88 @@
 /*
- * GULZAR · THE PALACE GARDEN
- * Edit this file to personalise the entire invitation.
- * This file runs locally; no build step or account is required.
- * All names, dates and the venue below are demonstration content.
+ * GULZAR · THE PALACE GARDEN — Noor Basha & Noor e Ayen
+ * Every fact below is taken from https://invitivals.com/nikah-noorbasha/ (the family's own invitation).
+ * Edit this file to personalise the entire invitation; no build step is required.
  */
 window.INVITATION_CONFIG = {
-  // Choose a unique value for each client's invitation; keep it unchanged after sharing.
-  // It keeps each celebration's calendar identity stable when names or times are edited.
-  invitationId: 'gulzar-ayaan-inaya-2027-12-19',
-  couple: { first: 'Ayaan', second: 'Inaya', firstFamily: 'Rahman', secondFamily: 'Hussain', initials: 'A & I' },
-  weddingDate: '2027-12-19T16:00:00+05:30',
+  // Keep unchanged after sharing: calendar identities and local drafts key on it.
+  invitationId: 'gulzar-noor-basha-noor-e-ayen-2026-10-02',
+  couple: {
+    first: 'Noor Basha',
+    second: 'Noor e Ayen',
+    firstParent: 'Son of Nayaz Basha',
+    secondParent: 'Daughter of Late Mohamed Iliyas Sahab',
+    // The monogram exactly as the family's invitation shows it.
+    initials: 'N & M'
+  },
+  // The Nikah — the moment the countdown and Save the Date point to.
+  weddingDate: '2026-10-02T11:30:00+05:30',
+  weddingDateLabel: '2nd October 2026',
+  hijriLabel: "20th Rabi' us Sani 1448 AH",
   timeZone: 'Asia/Kolkata',
   locale: 'en-IN',
-  blessing: ['With gratitude to Allah', 'and the blessings of our families'],
-  invitationLine: 'to celebrate the Nikah of',
-  welcome: 'With love and joy, we invite you to share in our wedding celebrations.',
-  closing: 'Your presence and prayers would mean so much to us.',
+  bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  verse: { text: '“And We created you in pairs”', source: 'Qur’an 78:8' },
+  eyebrow: 'You are cordially invited',
+  invitationLine: 'to the Nikah ceremonies of',
+  familiesLine: 'Together with their families',
+  welcome: 'Request the honour of your presence and blessings as they unite in marriage',
+  closingArabic: 'جزاك الله خيرًا',
+  closing: 'Your presence and prayers are the greatest gifts to us. We await you with open hearts.',
+  // The principal venue (the Nikah). Each celebration below carries its own venue and exact map link.
   venue: {
-    name: 'The Noor Courtyard',
-    city: 'Bengaluru',
-    address: '',
-    // Paste the exact Google Maps share link for your real venue here.
-    mapUrl: '',
-    description: 'A garden setting for our most cherished moments.',
-    attire: 'Festive traditional wear'
+    name: 'Prince Function Hall',
+    city: 'Gadwal',
+    address: 'Ganjipet Road, Gadwal',
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Prince+Function+Hall+Ganjipet+Road+Gadwal',
+    description: ''
   },
-  // Optional on any event: venue: { name, city, address, mapUrl }.
-  // Omitted fields inherit the global venue; a changed location never inherits its map link.
-  // Supply the exact mapUrl for a different event venue when available.
   events: [
-    { id: 'mehndi', title: 'Mehndi', start: '2027-12-18T18:00:00+05:30', end: '2027-12-18T22:00:00+05:30', area: 'Rose Courtyard', description: 'Henna, colour and celebration', artwork: 'mehndi-tray', alt: 'Hand-painted brass henna tray with roses and bangles' },
-    { id: 'nikah', title: 'Nikah', start: '2027-12-19T16:00:00+05:30', end: '2027-12-19T18:00:00+05:30', area: 'Garden Pavilion', description: 'The beginning of our forever', artwork: 'nikah-pavilion', alt: 'An ivory wedding pavilion with roses and two ceremonial chairs' },
-    { id: 'walima', title: 'Walima', start: '2027-12-20T19:00:00+05:30', end: '2027-12-20T22:00:00+05:30', area: 'Grand Ballroom', description: 'Dinner, blessings and togetherness', artwork: 'walima-table', alt: 'A candlelit wedding table with dusty rose flowers' }
+    {
+      id: 'nikah', title: 'Nikah',
+      start: '2026-10-02T11:30:00+05:30', end: '2026-10-02T15:00:00+05:30',
+      hijri: "20 Rabi' us Sani",
+      timeLabel: ['Nikah · 11:30 AM', 'Lunch · Follows'],
+      description: 'The most beautiful chapter begins.',
+      artwork: 'nikah-pavilion', alt: 'An ivory wedding pavilion with roses and two ceremonial chairs',
+      venue: { name: 'Prince Function Hall', city: 'Gadwal', address: 'Ganjipet Road, Gadwal', mapUrl: 'https://www.google.com/maps/search/?api=1&query=Prince+Function+Hall+Ganjipet+Road+Gadwal' }
+    },
+    {
+      id: 'valima', title: 'Valima',
+      start: '2026-10-04T13:30:00+05:30', end: '2026-10-04T16:30:00+05:30',
+      hijri: "22 Rabi' us Sani",
+      timeLabel: ['Lunch · 1:30 PM'],
+      description: 'A joyous gathering to celebrate the newlyweds.',
+      artwork: 'walima-table', alt: 'A candlelit wedding table with dusty rose flowers',
+      venue: { name: 'A.B Convention Hall', city: 'Guntakal', address: 'Kasapuram Road, Near SSGS Degree College, Guntakal, Anantapur, Andhra Pradesh', mapUrl: 'https://maps.app.goo.gl/Ni1CLgiv3PB6tPhAA' }
+    }
   ],
-  rsvp: {
-    deadline: '2027-12-10',
-    maxGuests: 8,
-    // International number, digits only, without +, spaces or dashes.
-    // When supplied, Send RSVP opens a prefilled WhatsApp reply to this number.
-    whatsappNumber: '',
-    // Used as an alternative when WhatsApp is not configured.
-    email: '',
-    // Without a destination, guests can share, copy or download their response.
-    message: 'We cannot wait to celebrate with you.'
+  duas: {
+    arabic: 'بارك الله لكما وبارك عليكما وجمع بينكما في خير',
+    transliteration: 'Barakallahu lakuma wa baraka ’alaykuma',
+    wishes: [
+      'May Allah bless your union with love, mercy & barakah',
+      'May your home be filled with sakinah, mawaddah & rahmah',
+      'May He unite you in goodness, here & in Jannah',
+      'Two souls, one path — may Allah guide every step'
+    ]
   },
-  host: { name: 'The Rahman & Hussain families', phone: '', email: '' },
+  rsvp: {
+    // International number, digits only: the reply opens as a prefilled WhatsApp message to it.
+    whatsappNumber: '917997001900'
+  },
+  host: { name: 'The families of Noor Basha & Noor e Ayen' },
   brand: { name: 'Invitivals', url: 'https://invitivals.com/' },
   entrance: {
     heading: 'You are invited',
-    button: 'Open',
-    instruction: 'Tap to begin the celebration',
+    tap: 'Tap to open',
     showPeacocks: true,
-    // Always replay on a fresh visit; the footer also provides a replay control.
+    // The doors open on every visit; ?opened=1 docks straight into the page.
     rememberOpening: false
   },
   music: {
-    // Optional licensed audio URL/path. Blank uses a gentle original synth ambience.
-    src: '',
-    enabled: true
+    // The family's own song, supplied as Video-87497_1.mp3; it starts as the first slide appears.
+    src: 'assets/music.mp3',
+    enabled: true,
+    volume: 0.7
   }
 };
