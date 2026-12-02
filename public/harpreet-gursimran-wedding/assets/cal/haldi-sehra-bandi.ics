@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Harpreet & Gursimran Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Harpreet & Gursimran · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20270220T160000-haldi-sehra-bandi@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270220T160000
+DTEND;TZID=Asia/Kolkata:20270220T160000
+SUMMARY:Haldi followed by Sehra Bandi – Harpreet Singh & Gursimran Kaur
+LOCATION:At Our Residence
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 4:00 PM onwar
+ ds\nVenue: At Our Residence\nhttps://invitivals.com/harpreet-gursimran-wed
+ ding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Haldi followed by Sehra Bandi – Harpreet Singh & Gursimran Ka
+ ur
+END:VALARM
+END:VEVENT
+END:VCALENDAR

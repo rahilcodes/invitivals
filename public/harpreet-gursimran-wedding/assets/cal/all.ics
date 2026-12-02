@@ -1,0 +1,108 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Harpreet & Gursimran Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Harpreet & Gursimran · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20270218T123000-sukhmani-sahib@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270218T123000
+DTEND;TZID=Asia/Kolkata:20270218T123000
+SUMMARY:Sukhmani Sahib – Harpreet Singh & Gursimran Kaur
+LOCATION:At Our Residence
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: Bhog · 12:30
+  PM\nVenue: At Our Residence\nhttps://invitivals.com/harpreet-gursimran-we
+ dding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sukhmani Sahib – Harpreet Singh & Gursimran Kaur
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219T190000-jaago@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270219T190000
+DTEND;TZID=Asia/Kolkata:20270219T190000
+SUMMARY:Jaago – Harpreet Singh & Gursimran Kaur
+LOCATION:Royal Palace\, Ferozpur
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 7:00 PM\nVenu
+ e: Royal Palace\, Ferozpur\nGoogle Maps: https://share.google/N8qeLYw0TwnN
+ Nu9YV\nhttps://invitivals.com/harpreet-gursimran-wedding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Jaago – Harpreet Singh & Gursimran Kaur
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220T160000-haldi-sehra-bandi@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270220T160000
+DTEND;TZID=Asia/Kolkata:20270220T160000
+SUMMARY:Haldi followed by Sehra Bandi – Harpreet Singh & Gursimran Kaur
+LOCATION:At Our Residence
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 4:00 PM onwar
+ ds\nVenue: At Our Residence\nhttps://invitivals.com/harpreet-gursimran-wed
+ ding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Haldi followed by Sehra Bandi – Harpreet Singh & Gursimran Ka
+ ur
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221T050000-baraat@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T050000
+DTEND;TZID=Asia/Kolkata:20270221T050000
+SUMMARY:Baraat – Harpreet Singh & Gursimran Kaur
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 5:00 AM\nVenu
+ e: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google/
+ JEvZBjg0CzM7ZoDT4\nhttps://invitivals.com/harpreet-gursimran-wedding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Baraat – Harpreet Singh & Gursimran Kaur
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221T110000-anand-karaj@harpreet-gursimran.invitivals.com
+DTSTAMP:20261202T120000Z
+DTSTART;TZID=Asia/Kolkata:20270221T110000
+DTEND;TZID=Asia/Kolkata:20270221T110000
+SUMMARY:Anand Karaj – Harpreet Singh & Gursimran Kaur
+LOCATION:Hotel Grand Orchard\, Ropar Highway
+DESCRIPTION:Harpreet Singh & Gursimran Kaur · Wedding\nTime: 11:00 AM\nVen
+ ue: Hotel Grand Orchard\, Ropar Highway\nGoogle Maps: https://share.google
+ /JEvZBjg0CzM7ZoDT4\nhttps://invitivals.com/harpreet-gursimran-wedding/
+URL:https://invitivals.com/harpreet-gursimran-wedding/
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj – Harpreet Singh & Gursimran Kaur
+END:VALARM
+END:VEVENT
+END:VCALENDAR
