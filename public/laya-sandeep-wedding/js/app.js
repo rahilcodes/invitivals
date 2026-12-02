@@ -49,8 +49,30 @@ initIntro({
     initReveals();
     remeasure = initParallax();
     initParticles();
+    requestAnimationFrame(placeCue);   // again now that the parallax has set the couple's place
   },
 });
+/* the cover's scroll cue sits in the open sky between the date and the couple (client, 3 Dec, marked on the cover):
+   centred in that gap; where a screen leaves too little room, the words above move up just enough (never the couple).
+   The date is measured with offsets (its entrance transform ignored); the couple where it is drawn at the top of
+   the page (its parallax included, its entrance lift left out). */
+const placeCue = () => {
+  const stage = document.querySelector('.hero-stage'), copy = document.querySelector('.hero-copy');
+  const date = document.querySelector('.hero-date'), couple = document.querySelector('.hero-couple'), el = document.querySelector('.scroll-cue');
+  if (!stage || !copy || !date || !couple || !el || window.scrollY > 10) return;
+  copy.style.marginTop = '';
+  const lift = new DOMMatrixReadOnly(getComputedStyle(couple).transform === 'none' ? undefined : getComputedStyle(couple).transform).m42;
+  const coupleTop = couple.getBoundingClientRect().top - stage.getBoundingClientRect().top - lift;
+  const h = el.offsetHeight, need = h + 16;
+  let dateBottom = copy.offsetTop + date.offsetTop + date.offsetHeight;
+  const short = need - (coupleTop - dateBottom);
+  if (short > 0) { const up = Math.min(short, Math.max(0, copy.offsetTop - 40)); copy.style.marginTop = `${-up}px`; dateBottom -= up; }
+  el.style.top = `${Math.round(dateBottom + Math.max(4, (coupleTop - dateBottom - h) / 2))}px`;
+  el.classList.add('is-placed');
+};
+placeCue();
+document.fonts?.ready.then(placeCue);
+window.addEventListener('resize', placeCue);
 /* the cover's scroll cue bows out once the guest starts scrolling (and comes back at the very top) */
 const cue = () => document.documentElement.classList.toggle('cue-away', window.scrollY > 40);
 window.addEventListener('scroll', cue, { passive: true });

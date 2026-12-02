@@ -792,7 +792,6 @@ html.is-sealed .scroll-cue { opacity: 0; transition: none; }
 html.is-open .scroll-cue { animation: cueIn .9s ease 2.8s both; }
 @keyframes cueIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 html.cue-away .scroll-cue { opacity: 0 !important; pointer-events: none; animation: none; transform: translate(-50%, 6px); }
-@media (max-height: 700px) { .scroll-cue span { display: none; } .scroll-cue { padding: 7px 9px 5px; } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue b { animation: none; } }
 
 /* one continuous sheet: short stitches between sections instead of tall threads */
@@ -812,3 +811,16 @@ html.cue-away .scroll-cue { opacity: 0 !important; pointer-events: none; animati
 /* the ceremony: the lamp now sits lower, clear of the arch, above the calendar button */
 .ceremony-lamp { margin: 18px auto 0; }
 .ceremony-cal { margin: 10px 0 6px; }
+
+/* ── 3 Dec (client, marked on the cover): the scroll cue moves up into the sky between the date and the couple —
+   the word SCROLL, a small gold arrow below it, and a gentle effect (the word glows softly, two chevrons fall in turn).
+   No capsule; js/app.js placeCue() sets its top. Hidden until placed, gone once the guest scrolls (html.cue-away). */
+.scroll-cue { top: 0; bottom: auto; padding: 4px 10px; gap: 1px; background: none; border: 0; box-shadow: none; border-radius: 0;
+  font-size: 10px; font-weight: 600; letter-spacing: .38em; color: var(--maroon); visibility: hidden; }
+.scroll-cue.is-placed { visibility: visible; }
+.scroll-cue span { padding-left: .38em; text-shadow: 0 0 8px rgba(255, 246, 225, .95), 0 0 2px rgba(255, 246, 225, .9); animation: cueGlow 2.6s ease-in-out infinite; }
+@keyframes cueGlow { 0%, 100% { opacity: .78; } 50% { opacity: 1; text-shadow: 0 0 10px rgba(255, 236, 190, 1), 0 0 3px rgba(255, 246, 225, 1); } }
+.scroll-cue b { position: relative; width: 9px; height: 9px; margin-top: 2px; border-right: 1.7px solid var(--gold-deep); border-bottom: 1.7px solid var(--gold-deep);
+  filter: drop-shadow(0 0 2px rgba(255, 246, 225, .9)); animation: cueFall 1.9s ease-in-out infinite; }
+.scroll-cue b::after { content: ''; position: absolute; right: -5px; bottom: -5px; width: 9px; height: 9px; border-right: 1.7px solid var(--gold-deep); border-bottom: 1.7px solid var(--gold-deep); opacity: .55; }
+@media (prefers-reduced-motion: reduce) { .scroll-cue span, .scroll-cue b { animation: none; } }
