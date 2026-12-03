@@ -169,8 +169,35 @@ const CSS = `
 .thanks { font-family: var(--script); color: var(--maroon); font-size: calc(var(--cq) * 10.4); line-height: 1.1; white-space: nowrap; }
 `;
 
+/* ── the tall paper for the 8 January page (client, 3 Dec: its floral side borders must not curve in mid-page) ──
+   That page's words run far below the bottom of the design's painting p4, whose two vine borders end in sprays curling
+   inwards. bg/p4-tall.webp is the same painting made taller: its own top (rows 0–1148: top sprays and the straight
+   vines), then the straight stretch of vine (rows 676–1148) again and again, each repeat cross-faded into the one before
+   over 14 rows at a point where the vine meets itself, so no seam shows — and no curling bottom sprays at all. The page cuts it where its words end. */
+const TALL = { top: 1148, from: 676, to: 1148, xf: 14, height: 3300 };   // the joins: rows where the vine lines up with itself best (searched)
+async function buildTall() {
+  const { default: sharp } = await import('sharp');
+  const { data, info } = await sharp(path.join(REF, 'assets/bg/p4.webp')).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W = info.width, row = W * 3, out = Buffer.alloc(row * TALL.height);
+  data.copy(out, 0, 0, row * TALL.top);
+  let y = TALL.top;
+  while (y < TALL.height) {
+    /* the repeat starts xf rows early, cross-fading from what is already there into the straight stretch */
+    const start = y - TALL.xf;
+    for (let k = 0; start + k < TALL.height && k < TALL.to - TALL.from; k++) {
+      const dst = (start + k) * row, src = (TALL.from + k) * row, w = k < TALL.xf ? (k + 1) / (TALL.xf + 1) : 1;
+      for (let i = 0; i < row; i++) out[dst + i] = Math.round(out[dst + i] * (1 - w) + data[src + i] * w);
+    }
+    y = start + (TALL.to - TALL.from);
+  }
+  await sharp(out, { raw: { width: W, height: TALL.height, channels: 3 } }).webp({ quality: 86 }).toFile(path.join(D, 'assets/bg/p4-tall.webp'));
+  console.log('✓ bg/p4-tall.webp', W, '×', TALL.height);
+}
+if (process.argv[2] === 'tall') { await buildTall(); process.exit(0); }
+
 /* ── init: the folder from the reference, and the client's two pictures ─────────────── */
 if (process.argv[2] === 'init') {
+  await buildTall();
   const { default: sharp } = await import('sharp');
   for (const d of ['assets/bg', 'assets/el', 'assets/media', 'assets/cal', 'css', 'js']) fs.mkdirSync(path.join(D, d), { recursive: true });
   for (const f of ['bg/p1', 'bg/p2', 'bg/p4', 'bg/p6', 'el/bell', 'el/bell2', 'el/garland', 'el/bird', 'el/tasselA', 'el/tasselB'])
@@ -395,7 +422,7 @@ const evItem = (e, k) => { const v = e.venue && VENUES[e.venue], c = entryOf(e);
               <p class="ev__dress"><span>Dress code</span><br>${esc(e.dress)}</p>` : ''}
               <p class="ev__acts"><a class="ev__pill" href="${gcal(c)}" target="_blank" rel="noopener" data-gcal="${e.id}" aria-label="Add ${esc(fullName(e))} to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${CAL}</svg>Google Calendar</a>${v ? `<a class="ev__pill ev__pill--map" data-maps="${e.venue}" target="_blank" rel="noopener" aria-label="${esc(e.venueText)} on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true">${PIN}</svg>Google Maps</a>` : ''}</p></div></li>`; };
 const dayPage = (id, heading, dd, bgKind) => {
-  const bg = bgKind === 'p4' ? `<img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+  const bg = bgKind === 'p4' ? `<img class="bg" src="assets/bg/p4-tall.webp" alt="" width="941" height="${TALL.height}" loading="lazy" decoding="async">
       ${P4BELLS}` : `<img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
       ${TASSELS}`;
   return `
