@@ -7,15 +7,17 @@
      node tools/siddhi-yash-wedding.mjs init        papers, ornaments, stylesheet, page script, song (from the reference),
                                                     the client's logo and couple photograph
      SLUG=siddhi-yash-wedding MARK=ys node tools/saicharan-lakshmi-cl.mjs                   the envelope's seal + el/ys-logo.webp
-     SLUG=siddhi-yash-wedding MARK=ys FFMPEG=… node tools/saicharan-lakshmi-film.mjs        then cut -t 4.0 → opening-ys-v2.mp4
+     SLUG=siddhi-yash-wedding MARK=ys FFMPEG=… node tools/saicharan-lakshmi-film.mjs        then cut -t 4.0 → opening-ys-v3.mp4
      node tools/siddhi-yash-wedding.mjs             index.html, config.js, assets/cal/*.ics (after every change of words)
      node tools/siddhi-yash-wedding.mjs cover       the link-preview picture (tools/siddhi-yash-wedding-og.html)
 
    Client assets (invites/src/siddhi-yash-wedding/):
      logo-original.jpg            the couple's logo (YŚ in a ring, flowers, mountains, the Royal Enfield, #SiddhisaidYass),
                                   shown whole on the cover — only resized; its white ground melts into the paper (multiply)
-     ys-letters-on-black.jpg      just the logo's own blue YŚ letters, cut from it by colour (nothing redrawn), on black
-                                  for the seal tool (copied as invites/src/saicharan-lakshmi-engagement/ys-logo.jpg)
+     ys-gold-monogram-original.jpg the client's golden Y S monogram in its laurel ring, on black (client, 3 Dec) — ONLY on the
+                                  wax seal (opening still + film) and the Save the Date scratch foil; the seal tool keys the black
+                                  out (copied as invites/src/saicharan-lakshmi-engagement/ys-logo.jpg). Nowhere else on the page.
+     ys-letters-on-black.jpg      the first seal's blue YŚ (cut from the logo); replaced by the golden monogram on 3 Dec
      couple-photo-original.jpg    the couple's photograph, whole (2:3), only resized
    Jain wedding: "|| Shri Mahaviraya Namah ||" opens the cover; no Ganesha anywhere.
    Every name, event, time, venue, description and dress code is the client's. Hathdaan and Ghodi Banna have no venue
@@ -203,7 +205,7 @@ if (process.argv[2] === 'init') {
     await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).webp({ quality: 90, alphaQuality: 100 }).toFile(path.join(D, 'assets/el/logo.webp'));
   }
   await sharp(path.join(SRC, 'couple-photo-original.jpg')).resize(1000, 1500).webp({ quality: 86 }).toFile(path.join(D, 'assets/el/couple.webp'));
-  fs.copyFileSync(path.join(SRC, 'ys-letters-on-black.jpg'), path.join(ROOT, 'invites/src/saicharan-lakshmi-engagement/ys-logo.jpg'));
+  fs.copyFileSync(path.join(SRC, 'ys-gold-monogram-original.jpg'), path.join(ROOT, 'invites/src/saicharan-lakshmi-engagement/ys-logo.jpg'));
   console.log('✓ init', SLUG);
   process.exit(0);
 }
@@ -305,7 +307,7 @@ const cover = `
   <section class="page page--1" id="p1">
     <div class="art art--fit" style="--h:177.68">
       <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" decoding="async">${bells(false)}
-      <div class="flow" style="--top:14;--side:13;--bottom:3">
+      <div class="flow" style="--top:18;--side:13;--bottom:3">
         <p class="invoc rise" style="--d:.2s">|| Shri Mahaviraya Namah ||</p>
         <img class="orn rise" style="width:calc(var(--cq) * 22);margin:calc(var(--cq) * 1.6) auto 0;--d:.35s" src="assets/el/garland.webp" alt="">
         <img class="logo pop" style="--w:54;--d:.5s" src="assets/el/logo.webp" alt="The couple's logo: the letters Y and S in a blue ring with flowers, mountains, the sea, a Royal Enfield motorcycle and #SiddhisaidYass" width="900" height="900" decoding="async">
@@ -323,7 +325,7 @@ const cover = `
   </section>`;
 
 const save = `
-  <!-- 2 · Save the Date: the design's gold-foil scratch card (the logo's own YŚ on it); underneath, the five days -->
+  <!-- 2 · Save the Date: the design's gold-foil scratch card (the client's golden Y S monogram on it); underneath, the five days -->
   <section class="page" id="p-save">
     <div class="art art--fit" style="--h:169.29">
       <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
@@ -376,7 +378,7 @@ const photo = `
       <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
       ${P4BELLS}
       <div class="flow" style="--top:24;--side:14">
-        <h2 class="script script--lg rise">Hand in Hand</h2>
+        <h2 class="script script--md rise">A Beautiful Beginning</h2>
         ${GARLAND(18, '.15s')}
         <figure class="frame frame--couple pop" style="--d:.3s"><span class="ph"><img src="assets/el/couple.webp" alt="Siddhi and Yash, forehead to forehead, before the board from their engagement with their childhood photograph: These kids said yes to each other" width="1000" height="1500" loading="lazy" decoding="async"></span></figure>
       </div>
@@ -535,10 +537,10 @@ const html = `<!DOCTYPE html>
 </head>
 <body class="is-closed">
 
-<!-- opening: the sealed envelope with the logo's own YŚ pressed into its wax seal; one tap plays the film, which fades into the cover -->
+<!-- opening: the sealed envelope with the client's golden Y S monogram on its wax seal; one tap plays the film, which fades into the cover -->
 <div class="opening" id="opening">
-  <img class="opening__art" src="assets/bg/opening-ys.webp" alt="A sealed cream envelope with the couple's Y S monogram on its wax seal" width="941" height="1672" decoding="async" fetchpriority="high">
-  <video class="opening__film" id="film" playsinline webkit-playsinline muted preload="auto" src="assets/media/opening-ys-v2.mp4" aria-hidden="true"></video>
+  <img class="opening__art" src="assets/bg/opening-ys.webp" alt="A sealed cream envelope with the couple's golden Y S monogram on its wax seal" width="941" height="1672" decoding="async" fetchpriority="high">
+  <video class="opening__film" id="film" playsinline webkit-playsinline muted preload="auto" src="assets/media/opening-ys-v3.mp4" aria-hidden="true"></video>
   <button class="tap" id="tap" type="button"><span class="tap__ring" aria-hidden="true"></span><span>Tap to Open</span></button>
 </div>
 
