@@ -16,7 +16,7 @@ const MAP = {
   baraat: 'https://maps.app.goo.gl/ZFy4kuZ7wVWQvcF18?g_st=iw',   // Departure of Baraat only
   home: 'https://maps.app.goo.gl/uEmrpX9QTTzV4aiA9?g_st=iw',     // every other event
 };
-const HOME = { venue: 'At Our Residence', address: 'Vill. Baghthala (Kurukshetra)', cal: 'At Our Residence, Vill. Baghthala (Kurukshetra)' };
+const HOME = { venue: 'At Our Residence', address: 'Vill. Bagthala (Kurukshetra)', cal: 'At Our Residence, Vill. Bagthala (Kurukshetra)' };
 
 export const weddingConfig = {
   groomName: 'Harwinder Singh',
@@ -44,7 +44,7 @@ export const weddingConfig = {
       { name: 'Simran', line: ['D/o Sardarni Jatinder Kaur & Sardar Sukhwinder Singh', 'Tibba Plot, Vill. Arnoli, Kaithal.'] },
     ],
     coupleJoin: 'with',
-    from: { label: 'Invitation From', lines: ['S. Manjeet Singh', 'Vill. Baghthala (Kurukshetra)'], phones: [{ label: '90531-47737', tel: '+919053147737' }, { label: '94166-57723', tel: '+919416657723' }] },
+    from: { label: 'Invitation From', lines: ['S. Manjeet Singh', 'Vill. Bagthala (Kurukshetra)'], phones: [{ label: '90531-47737', tel: '+919053147737' }, { label: '94166-57723', tel: '+919416657723' }] },
   },
   /* the cover's date in the Save the Date card, without naming one ceremony */
   saveTheDate: { details: false, calendar: false, event: { date: '2027-01-04T08:00:00+05:30' } },   // the wedding day (client, 29 Nov)
@@ -84,7 +84,7 @@ export const weddingConfig = {
       ...HOME, maps: MAP.home,
     },
     {
-      id: 'jagoo', name: 'Jagoo', menu: 'Jagoo', art: 'lantern',
+      id: 'jaago', name: 'Jaago', menu: 'Jaago', art: 'lantern',
       date: '2027-01-03T19:00:00+05:30', time: '7:00 PM',
       ...HOME, maps: MAP.home,
     },
