@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!-- written by tools/siddhi-yash-wedding.mjs — edit the tool, not this file -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Siddhi &amp; Yash | Wedding Invitation</title>
+<meta name="description" content="The wedding celebrations of Siddhi &amp; Yash · 5 – 9 January 2027 · Mewara Palace &amp; Kogta Paradise, Bijainagar.">
+<meta name="author" content="Invitivals">
+<meta name="theme-color" content="#eacfb3">
+<link rel="canonical" href="https://invitivals.com/siddhi-yash-wedding/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Invitivals">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://invitivals.com/siddhi-yash-wedding/">
+<meta property="og:title" content="Siddhi &amp; Yash | Wedding Invitation">
+<meta property="og:description" content="The wedding celebrations of Siddhi &amp; Yash · 5 – 9 January 2027 · Mewara Palace &amp; Kogta Paradise, Bijainagar.">
+<meta property="og:image" content="https://invitivals.com/siddhi-yash-wedding/assets/cover-siddhi-yash.jpg?v=1">
+<meta property="og:image:secure_url" content="https://invitivals.com/siddhi-yash-wedding/assets/cover-siddhi-yash.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siddhi &amp; Yash · Wedding Invitation · 5 – 9 January 2027 · Bijainagar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Siddhi &amp; Yash | Wedding Invitation">
+<meta name="twitter:description" content="The wedding celebrations of Siddhi &amp; Yash · 5 – 9 January 2027 · Mewara Palace &amp; Kogta Paradise, Bijainagar.">
+<meta name="twitter:image" content="https://invitivals.com/siddhi-yash-wedding/assets/cover-siddhi-yash.jpg?v=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/bg/opening-ys.webp" fetchpriority="high">
+<link rel="modulepreload" href="js/app.js?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/invite.css?v=1">
+</head>
+<body class="is-closed">
+
+<!-- opening: the sealed envelope with the logo's own YŚ pressed into its wax seal; one tap plays the film, which fades into the cover -->
+<div class="opening" id="opening">
+  <img class="opening__art" src="assets/bg/opening-ys.webp" alt="A sealed cream envelope with the couple's Y S monogram on its wax seal" width="941" height="1672" decoding="async" fetchpriority="high">
+  <video class="opening__film" id="film" playsinline webkit-playsinline muted preload="auto" src="assets/media/opening-ys-v2.mp4" aria-hidden="true"></video>
+  <button class="tap" id="tap" type="button"><span class="tap__ring" aria-hidden="true"></span><span>Tap to Open</span></button>
+</div>
+
+<audio id="music" loop preload="none"></audio>
+<button class="mute" id="mute" type="button" aria-pressed="false" aria-label="Pause music" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="mute__note" d="M9 18.5a2.5 2.5 0 1 1-2-2.45V6l10-2v11.5a2.5 2.5 0 1 1-2-2.45V7.4l-6 1.2z"/><path class="mute__bar" d="M4 4l16 16"/></svg>
+</button>
+<canvas class="petals" id="petals" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage" aria-label="Wedding invitation: Siddhi and Yash">
+
+  <!-- 1 · the cover: the family's opening words, the couple's own logo, Siddhi & Yash, the five days, the scroll cue -->
+  <section class="page page--1" id="p1">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="">
+      <div class="flow" style="--top:14;--side:13;--bottom:3">
+        <p class="invoc rise" style="--d:.2s">|| Shri Mahaviraya Namah ||</p>
+        <img class="orn rise" style="width:calc(var(--cq) * 22);margin:calc(var(--cq) * 1.6) auto 0;--d:.35s" src="assets/el/garland.webp" alt="">
+        <img class="logo pop" style="--w:54;--d:.5s" src="assets/el/logo.webp" alt="The couple's logo: the letters Y and S in a blue ring with flowers, mountains, the sea, a Royal Enfield motorcycle and #SiddhisaidYass" width="900" height="900" decoding="async">
+        <p class="caps caps--sm gap-s rise" style="--d:.7s">The Wedding of</p>
+        <h1 class="couple-names">
+          <span class="script script--xl rise" style="--d:.85s">Siddhi</span>
+          <span class="amp rise" style="--d:1s" aria-label="and"><span class="amp__line" aria-hidden="true"></span><span class="amp__and" aria-hidden="true">&amp;</span><span class="amp__line" aria-hidden="true"></span></span>
+          <span class="script script--xl rise" style="--d:1.15s">Yash</span>
+        </h1>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:1.3s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <p class="datebar rise" style="--d:1.45s">5 – 9 January 2027<small>Bijainagar</small></p>
+        <button class="cue rise" id="cue" type="button" style="--d:1.8s" aria-label="Scroll down to the rest of the invitation">Scroll to explore<svg viewBox="0 0 22 20" aria-hidden="true"><path d="M4 3l7 6 7-6"/><path d="M4 10l7 6 7-6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Save the Date: the design's gold-foil scratch card (the logo's own YŚ on it); underneath, the five days -->
+  <section class="page" id="p-save">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:33;--side:14">
+        <h2 class="script script--lg rise">Save the Date</h2>
+        <div class="scard rise" id="scard" style="--d:.3s">
+          <div class="scard__face" id="scardFace">
+            <p class="scard__kicker">Our Wedding Celebrations</p>
+            <p class="scard__day">Tuesday – Saturday</p>
+            <p class="scard__num">5<span>–</span>9</p>
+            <p class="scard__month">January <span>2027</span></p>
+            <img class="scard__orn" src="assets/el/garland.webp" alt="" loading="lazy">
+            <p class="scard__place">Bijainagar</p>
+          </div>
+          <canvas class="scard__foil" id="foil" role="button" tabindex="0" aria-label="Scratch card: rub it with your finger or the mouse to reveal our wedding dates. Press Enter to reveal." aria-describedby="scardNote"></canvas>
+          <span class="scard__hint" id="scardHint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.2V5.5a1.5 1.5 0 0 1 3 0v4.7l.1-1.2a1.5 1.5 0 0 1 3 .1v1.3a1.5 1.5 0 0 1 3 .2V12a1.5 1.5 0 0 1 2.9.3v3.4c0 3.5-2.6 6.3-6.2 6.3h-1.3c-2 0-3.4-.8-4.7-2.4L5.7 15.6a1.6 1.6 0 0 1 2.3-2.2z"/></svg></span>
+          <p class="sr-only" id="scardNote" aria-live="polite">Scratch the card to reveal the dates.</p>
+        </div>
+        <button class="maps cal-btn rise" type="button" data-sheet="sheet-all" style="--d:.4s" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg><span>Add to Calendar</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · the blessings: grandparents and parents, the bride's side first, exactly as supplied; then Siddhi & Yash -->
+  <section class="page" id="p-bless">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:12">
+        <h2 class="script script--md rise">With the Blessings of</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
+        
+        <div class="bless rise" style="--d:.2s">
+          <p class="bless__side">Bride's Family</p>
+          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v">Shri Bhawarlal ji &amp; Pushpa Devi ji Mehta</p></div>
+          <div class="bless__row"><p class="bless__k">Parents</p><p class="bless__v">Ajay - Snehlata Mehta</p></div>
+        </div><span class="bless-sep rise" aria-hidden="true"></span>
+        <div class="bless rise" style="--d:.2s">
+          <p class="bless__side">Groom's Family</p>
+          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v">Late Shri Kansingh ji - Premlata ji Chhajed</p></div>
+          <div class="bless__row"><p class="bless__k">Parents</p><p class="bless__v">Jitendra - Preeti Chhajed</p></div>
+        </div>
+        <div class="pair rise" style="--d:.2s">
+          <p class="caps caps--sm">Bride &amp; Groom</p>
+          <p class="script script--lg">Siddhi <span>&amp;</span> Yash</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · the couple's own photograph, whole -->
+  <section class="page" id="p-photo">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:14">
+        <h2 class="script script--lg rise">Hand in Hand</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <figure class="frame frame--couple pop" style="--d:.3s"><span class="ph"><img src="assets/el/couple.webp" alt="Siddhi and Yash, forehead to forehead, before the board from their engagement with their childhood photograph: These kids said yes to each other" width="1000" height="1500" loading="lazy" decoding="async"></span></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 January 2027, 6 January 2027, 7 January 2027: Hathdaan, Ghodi Banna, The Bonfire Bhangra -->
+  <section class="page" id="p-d5">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:31;--side:13">
+        <h2 class="script script--md rise">The Celebrations Begin</h2>
+        <p class="datebar dayhead rise" style="--d:.1s">Tuesday<small>5 January 2027</small></p>
+        <ol class="tl tl--day">
+          <li class="rise" id="ev-hathdaan" style="--d:0.10s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 42V24c0-2 3-2 3 0v-11c0-2 3-2 3 0v10-13c0-2 3-2 3 0v13-10c0-2 3-2 3 0v13-5c0-2 3-2 3 0v13c0 6-4 10-9 10s-9-3-9-6z"/><circle cx="25" cy="31" r="3"/><path d="M25 25v3M25 34v3M19 31h3M28 31h3"/></svg></span>
+            <div><h3 class="ev__name">Hathdaan</h3>
+              <p class="ev__time">11:15 AM</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hathdaan+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270105T111500%2F20270105T131500&amp;ctz=Asia%2FKolkata&amp;details=Tuesday%2C+5+January+2027+%C2%B7+11%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="hathdaan" aria-label="Add Hathdaan to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></p></div></li>
+        </ol>
+        <p class="datebar dayhead rise" style="--d:.1s">Wednesday<small>6 January 2027</small></p>
+        <ol class="tl tl--day">
+          <li class="rise" id="ev-ghodi-banna" style="--d:0.10s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 40c-4-5-6-11-6-17 0-9 7-15 16-15s16 6 16 15c0 6-2 12-6 17"/><path d="M14 40h6M34 40h-6"/><path d="M20 40c-3-4-5-10-5-16 0-6 4-10 9-10s9 4 9 10c0 6-2 12-5 16"/><circle cx="12" cy="24" r="1"/><circle cx="36" cy="24" r="1"/><circle cx="14" cy="16" r="1"/><circle cx="34" cy="16" r="1"/></svg></span>
+            <div><h3 class="ev__name">Ghodi Banna</h3>
+              <p class="ev__time">1:15 PM</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ghodi+Banna+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270106T131500%2F20270106T151500&amp;ctz=Asia%2FKolkata&amp;details=Wednesday%2C+6+January+2027+%C2%B7+1%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="ghodi-banna" aria-label="Add Ghodi Banna to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a></p></div></li>
+        </ol>
+        <p class="datebar dayhead rise" style="--d:.1s">Thursday<small>7 January 2027</small></p>
+        <ol class="tl tl--day">
+          <li class="rise" id="ev-bonfire-bhangra" style="--d:0.10s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 34c-6-2-8-8-4-14 0 4 2 5 3 6 0-5 1-9 5-13 1 6 6 9 5 15-1 4-4 6-9 6z"/><path d="M10 42l28-6M38 42L10 36"/></svg></span>
+            <div><h3 class="ev__name">The Bonfire Bhangra</h3>
+              <p class="ev__time">6:00 PM onwards</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mewara Palace, Bijainagar</span></p>
+              <p class="ev__desc">As the bonfire lights up and the dhol takes over, get ready to dance and celebrate the Punjabi way! An evening filled with bhangra, laughter, warmth and unforgettable desi celebrations.</p>
+              <p class="ev__dress"><span>Dress code</span><br>Farshi salwar &amp; Punjabi suits for the ladies; Kurta, Patiala &amp; shawl for the gentlemen.</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Bonfire+Bhangra+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270107T180000%2F20270107T200000&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Thursday%2C+7+January+2027+%C2%B7+6%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Farshi+salwar+%26+Punjabi+suits+for+the+ladies%3B+Kurta%2C+Patiala+%26+shawl+for+the+gentlemen.%0AVenue%3A+Mewara+Palace%2C+Bijainagar%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="bonfire-bhangra" aria-label="Add The Bonfire Bhangra to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="mewara" target="_blank" rel="noopener" aria-label="Mewara Palace, Bijainagar on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 January 2027: Mangal Kalash, The Petal Party, The Filmy Edit -->
+  <section class="page" id="p-d8">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:13">
+        <h2 class="script script--lg rise">Festivities</h2>
+        <p class="datebar dayhead rise" style="--d:.1s">Friday<small>8 January 2027</small></p>
+        <ol class="tl tl--day">
+          <li class="rise" id="ev-mangal-kalash" style="--d:0.10s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 30c0 8 4.5 13 10 13s10-5 10-13c0-4-3-7-6-8h-8c-3 1-6 4-6 8z"/><path d="M18 19h12M19 22h10"/><ellipse cx="24" cy="12" rx="4.5" ry="6"/><path d="M19.5 18c-4-1-8-4-9.5-8 4 0 8 2 9.5 6M28.5 18c4-1 8-4 9.5-8-4 0-8 2-9.5 6M17 30c4 2 10 2 14 0M20 35h8"/></svg></span>
+            <div><h3 class="ev__name">Mangal Kalash</h3>
+              <p class="ev__time">8:15 AM</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Kogta Paradise</span></p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mangal+Kalash+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T081500%2F20270108T101500&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+8%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="mangal-kalash" aria-label="Add Mangal Kalash to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="kogta" target="_blank" rel="noopener" aria-label="Kogta Paradise on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+          <li class="rise" id="ev-petal-party" style="--d:0.20s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 30h32c0 7-7 12-16 12S8 37 8 30z"/><path d="M13 30c1-4 5-6 11-6s10 2 11 6"/><path d="M16 8c3 0 4 3 2 6-3 0-4-3-2-6zM30 5c3 1 3 4 0 6-2-1-2-4 0-6zM24 14c2 2 1 5-2 5-1-2 0-4 2-5zM36 15c3 0 3 3 1 5-2 0-3-3-1-5z"/></svg></span>
+            <div><h3 class="ev__name">The Petal Party</h3>
+              <p class="ev__time">11:15 AM onwards</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mewara Palace</span></p>
+              <p class="ev__desc">A shower of petals, a splash of haldi and a whole lot of happiness! Celebrate our phoolon ki haldi with sunshine, laughter, vibrant colours and beautiful flower-filled moments.</p>
+              <p class="ev__dress"><span>Dress code</span><br>Subtle florals and soft festive hues — yellow, orange, pink and golden-white.</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Petal+Party+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T111500%2F20270108T131500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+11%3A15+AM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Subtle+florals+and+soft+festive+hues+%E2%80%94+yellow%2C+orange%2C+pink+and+golden-white.%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="petal-party" aria-label="Add The Petal Party to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="mewara" target="_blank" rel="noopener" aria-label="Mewara Palace on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+          <li class="rise" id="ev-filmy-edit" style="--d:0.30s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="20" rx="2"/><path d="M8 20l2-9 30-3-1 9"/><path d="M15 10.5l4 8M23 9.7l4 8M31 8.9l4 8"/><path d="M14 27h20M14 33h14"/></svg></span>
+            <div><h3 class="ev__name">The Filmy Edit<small>Aaye haaye kya scene hai!</small></h3>
+              <p class="ev__time">7:00 PM onwards</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Kogta Paradise, Bijainagar</span></p>
+              <p class="ev__desc">Lights, camera, shaadi! From dramatic entries to iconic hook steps, get ready for an evening of dance, dhamaka and filmi flair. Groove, cheer and make memories worthy of the big screen!</p>
+              <p class="ev__dress"><span>Dress code</span><br>Glitter &amp; Glam.</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Filmy+Edit%3A+Aaye+haaye+kya+scene+hai%21+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T190000%2F20270108T210000&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+7%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Glitter+%26+Glam.%0AVenue%3A+Kogta+Paradise%2C+Bijainagar%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="filmy-edit" aria-label="Add The Filmy Edit: Aaye haaye kya scene hai! to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="kogta" target="_blank" rel="noopener" aria-label="Kogta Paradise, Bijainagar on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 January 2027: Nanihaal Ka Pitaara, Band, Baaja, Baraat, Kalyaanam, Jashn-e-shaam -->
+  <section class="page" id="p-d9">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:31;--side:13">
+        <h2 class="script script--md rise">The Wedding Day</h2>
+        <p class="datebar dayhead rise" style="--d:.1s">Saturday<small>9 January 2027</small></p>
+        <ol class="tl tl--day">
+          <li class="rise" id="ev-nanihaal-ka-pitaara" style="--d:0.10s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="20" width="30" height="21" rx="1"/><path d="M6 14h36v6H6zM24 14v27"/><path d="M24 14c-3-6-10-8-10-3 0 3 6 3 10 3zM24 14c3-6 10-8 10-3 0 3-6 3-10 3z"/></svg></span>
+            <div><h3 class="ev__name">Nanihaal Ka Pitaara</h3>
+              <p class="ev__time">9:15 AM</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mewara Palace</span></p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nanihaal+Ka+Pitaara+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T091500%2F20270109T111500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+9%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="nanihaal-ka-pitaara" aria-label="Add Nanihaal Ka Pitaara to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="mewara" target="_blank" rel="noopener" aria-label="Mewara Palace on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+          <li class="rise" id="ev-band-baaja-baraat" style="--d:0.20s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 18c-2 0-3 3-3 6s1 6 3 6M38 18c2 0 3 3 3 6s-1 6-3 6"/><path d="M10 18c6-3 22-3 28 0M10 30c6 3 22 3 28 0"/><path d="M10 18v12M38 18v12M17 17v14M24 16.5v15M31 17v14"/><path d="M16 12l3-4M30 12l-3-4"/></svg></span>
+            <div><h3 class="ev__name">Band, Baaja, Baraat</h3>
+              <p class="ev__time">12:15 PM</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Kogta Paradise</span></p>
+              <p class="ev__desc">Get ready for a celebration on wheels, packed with music, madness, dancing and unstoppable baraati energy!</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Band%2C+Baaja%2C+Baraat+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T121500%2F20270109T141500&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+12%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="band-baaja-baraat" aria-label="Add Band, Baaja, Baraat to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="kogta" target="_blank" rel="noopener" aria-label="Kogta Paradise on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+          <li class="rise" id="ev-kalyaanam" style="--d:0.30s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40h32M11 40v-6h26v6"/><path d="M14 34v-4h20v4"/><path d="M24 29c-6-3-6-9-1-14 0 4 2 5 3 6 1-3 0-6-1-9 5 3 9 9 4 17"/><path d="M18 29c-2-2-2-5 0-7M30 29c2-2 2-5 0-7"/></svg></span>
+            <div><h3 class="ev__name">Kalyaanam<small>The Eternal Knot</small></h3>
+              <p class="ev__time">2:15 PM</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mewara Palace</span></p>
+              <p class="ev__desc">Join us for a soulful yet joyous celebration of the varmala and musical pheras, as two hearts come together to begin their forever.</p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kalyaanam%3A+The+Eternal+Knot+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T141500%2F20270109T161500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+2%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="kalyaanam" aria-label="Add Kalyaanam: The Eternal Knot to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="mewara" target="_blank" rel="noopener" aria-label="Mewara Palace on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+          <li class="rise" id="ev-jashn-e-shaam" style="--d:0.40s"><span class="medal" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="19" cy="29" r="9"/><circle cx="29" cy="29" r="9"/><path d="M25 16l4-5 4 5-4 4z"/><path d="M25 16h8"/></svg></span>
+            <div><h3 class="ev__name">Jashn-e-shaam<small>Happily ever after!</small></h3>
+              <p class="ev__time">5:00 PM onwards</p>
+              <p class="ev__venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Kogta Paradise</span></p>
+              <p class="ev__acts"><a class="ev__pill" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jashn-e-shaam%3A+Happily+ever+after%21+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T170000%2F20270109T190000&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+5%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="jashn-e-shaam" aria-label="Add Jashn-e-shaam: Happily ever after! to Google Calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>Google Calendar</a><a class="ev__pill ev__pill--map" data-maps="kogta" target="_blank" rel="noopener" aria-label="Kogta Paradise on Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Google Maps</a></p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- the two venues, each with the family's own map link -->
+  <section class="page" id="p-venue">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:26;--side:13">
+        <h2 class="script script--lg rise">The Venues</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.1s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <div class="venues">
+          <div class="rise" style="--d:.2s">
+            <p class="venue">Mewara Palace</p>
+            <p class="addr">Bijainagar</p>
+            <p class="venue-of">The Bonfire Bhangra · The Petal Party · Nanihaal Ka Pitaara · Kalyaanam: The Eternal Knot</p>
+            <a class="maps maps--wide" data-maps="mewara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>View on Google Maps</span></a>
+          </div>
+          <div class="rise" style="--d:.2s">
+            <p class="venue">Kogta Paradise</p>
+            <p class="addr">Bijainagar</p>
+            <p class="venue-of">Mangal Kalash · The Filmy Edit: Aaye haaye kya scene hai! · Band, Baaja, Baraat · Jashn-e-shaam: Happily ever after!</p>
+            <a class="maps maps--wide" data-maps="kogta" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>View on Google Maps</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the countdown (2027-01-09T14:15:00+05:30), worked out live -->
+  <section class="page" id="p-countdown">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:26;--side:14">
+        <p class="caps caps--sm rise">Counting down to</p>
+        <h2 class="script script--lg gap-s rise" style="--d:.1s">Our Big Day</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.2s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <div class="cd rise" id="countdown" data-target="2027-01-09T14:15:00+05:30" style="--d:.3s" role="timer" aria-live="off">
+          <div class="cd__u"><b data-cd="d">--</b><span>Days</span></div>
+          <div class="cd__u"><b data-cd="h">--</b><span>Hours</span></div>
+          <div class="cd__u"><b data-cd="m">--</b><span>Minutes</span></div>
+          <div class="cd__u"><b data-cd="s">--</b><span>Seconds</span></div>
+        </div>
+        <p class="script script--md cd__done" id="cdDone" hidden>The Big Day Is Here!</p>
+        <p class="datebar gap-m rise" style="--d:.4s">Kalyaanam · 2:15 PM<small>Saturday, 9 January 2027</small></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- the families: every group and name exactly as supplied, and the two contact numbers -->
+  <section class="page" id="p-family">
+    <div class="art art--fit" style="--h:177.68">
+      <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
+      <img class="el swing" style="left:12%;top:calc(var(--cq) * 9.8);width:5%;--d:0.9s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:24;--side:12">
+        <h2 class="script script--lg rise">With Love From</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Warm Regards</p>
+          <p class="kin__t">Jeevan Singh, Pradeep, Dilip, Parakram, Avni, Mahendra, Hemant, Manoj, Sanjeev, Shrey, Chirag &amp; Chhajed Family.</p>
+        </div>
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Looking Forward to Your Presence</p>
+          <ul class="kin__list"><li class="kin__t">Hemlata - Rajendra,</li><li class="kin__t">Rekha Mehta,</li><li class="kin__t">Sunita - Jitendra Ji Gugalia</li><li class="kin__t">Virendra Kumar Chhajed.</li></ul>
+        </div>
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Awaiting you at the celebration</p>
+          <p class="kin__t">Geetika - Harshit, Vaibhav, Soumya, Princy, Shruti, Bhavya</p>
+        </div>
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Maternal Family</p>
+          <p class="kin__t">Late Shri Subhash Kumar Ji, Prabhash Kumar Ji, Ashok Kumar Ji, Komal Singh Ji, Sanjay Ji, Dharamveer Ji, Amit Ji, Deepak Ji, Sumit Ji, Kuldeep Ji, Manish Ji &amp; Choudhary Family.</p>
+          <p class="kin__place">Bhilwara</p>
+        </div>
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Samdhi Family</p>
+          <p class="kin__t">Shri Bhawarlal ji, Parasmal ji, Thansingh Ji, Pukhraj ji, Ganpat ji, Mahaveer ji, Anil ji, Mahendra ji, Pradeep ji, Ajay ji, Narendra ji, Sanjay ji, Ajay ji (Sonu), Amit ji, Siddharth ji &amp; Mehta Family.</p>
+          <p class="kin__place">Bhilwara - Jabarkiya.</p>
+        </div>
+        <div class="kin rise" style="--d:.15s">
+          <p class="kin__h">Contact Details</p>
+          <p class="kin__tel"><a href="tel:+919460111038" aria-label="Call 9460111038"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>9460111038</a><a href="tel:+919929166149" aria-label="Call 9929166149"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>9929166149</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the last page: With Love; "Thank You" in the painted arch -->
+  <section class="page page--end" id="p-end">
+    <div class="art" style="--h:150">
+      <img class="bg" src="assets/bg/p6.webp" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+      <img class="el glide" style="left:6%;top:12%;width:15%;--d:.4s" src="assets/el/bird.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:6;--side:20;--bottom:0">
+        <h2 class="script script--xl rise">With Love</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);margin:calc(var(--cq) * 1.2) auto calc(var(--cq) * 2);--d:.2s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <p class="message rise" style="--d:.3s">Your gracious presence and blessings will make this joyous occasion truly memorable.</p>
+      </div>
+      <div class="arch-words"><p class="thanks rise" style="--d:.3s">Thank You</p><img class="orn rise" style="width:calc(var(--cq) * 13);margin:calc(var(--cq) * .6) auto 0;--d:.45s" src="assets/el/garland.webp" alt="" loading="lazy"></div>
+      <p class="credit">Created by <a href="https://invitivals.com/?utm_source=invitation&amp;utm_medium=footer&amp;utm_campaign=siddhi-yash-wedding" target="_blank" rel="noopener">Invitivals</a></p>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet-all" hidden>
+  <div class="sheet__veil" data-close></div>
+  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-all-t">
+    <p class="sheet__kicker">5 – 9 January 2027 · Bijainagar</p>
+    <h2 class="sheet__title" id="sheet-all-t">Add to Calendar</h2>
+    <a class="sheet__btn sheet__btn--primary" href="assets/cal/all.ics" download="siddhi-yash-all.ics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></svg>All 10 events · Apple / Outlook (.ics)</a>
+    <p class="sheet__day">Tuesday, 5 January 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Hathdaan<small>11:15 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hathdaan+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270105T111500%2F20270105T131500&amp;ctz=Asia%2FKolkata&amp;details=Tuesday%2C+5+January+2027+%C2%B7+11%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="hathdaan" aria-label="Hathdaan: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/hathdaan.ics" download="hathdaan.ics" data-ics="hathdaan" aria-label="Hathdaan: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__day">Wednesday, 6 January 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Ghodi Banna<small>1:15 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ghodi+Banna+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270106T131500%2F20270106T151500&amp;ctz=Asia%2FKolkata&amp;details=Wednesday%2C+6+January+2027+%C2%B7+1%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="ghodi-banna" aria-label="Ghodi Banna: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/ghodi-banna.ics" download="ghodi-banna.ics" data-ics="ghodi-banna" aria-label="Ghodi Banna: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__day">Thursday, 7 January 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">The Bonfire Bhangra<small>6:00 PM onwards</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Bonfire+Bhangra+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270107T180000%2F20270107T200000&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Thursday%2C+7+January+2027+%C2%B7+6%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Farshi+salwar+%26+Punjabi+suits+for+the+ladies%3B+Kurta%2C+Patiala+%26+shawl+for+the+gentlemen.%0AVenue%3A+Mewara+Palace%2C+Bijainagar%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="bonfire-bhangra" aria-label="The Bonfire Bhangra: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/bonfire-bhangra.ics" download="bonfire-bhangra.ics" data-ics="bonfire-bhangra" aria-label="The Bonfire Bhangra: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__day">Friday, 8 January 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Mangal Kalash<small>8:15 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mangal+Kalash+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T081500%2F20270108T101500&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+8%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="mangal-kalash" aria-label="Mangal Kalash: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/mangal-kalash.ics" download="mangal-kalash.ics" data-ics="mangal-kalash" aria-label="Mangal Kalash: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">The Petal Party<small>11:15 AM onwards</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Petal+Party+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T111500%2F20270108T131500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+11%3A15+AM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Subtle+florals+and+soft+festive+hues+%E2%80%94+yellow%2C+orange%2C+pink+and+golden-white.%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="petal-party" aria-label="The Petal Party: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/petal-party.ics" download="petal-party.ics" data-ics="petal-party" aria-label="The Petal Party: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">The Filmy Edit: Aaye haaye kya scene hai!<small>7:00 PM onwards</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=The+Filmy+Edit%3A+Aaye+haaye+kya+scene+hai%21+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270108T190000%2F20270108T210000&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Friday%2C+8+January+2027+%C2%B7+7%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0ADress+code%3A+Glitter+%26+Glam.%0AVenue%3A+Kogta+Paradise%2C+Bijainagar%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="filmy-edit" aria-label="The Filmy Edit: Aaye haaye kya scene hai!: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/filmy-edit.ics" download="filmy-edit.ics" data-ics="filmy-edit" aria-label="The Filmy Edit: Aaye haaye kya scene hai!: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__day">Saturday, 9 January 2027</p>
+      <div class="sheet__row"><p class="sheet__ev">Nanihaal Ka Pitaara<small>9:15 AM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Nanihaal+Ka+Pitaara+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T091500%2F20270109T111500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+9%3A15+AM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="nanihaal-ka-pitaara" aria-label="Nanihaal Ka Pitaara: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/nanihaal-ka-pitaara.ics" download="nanihaal-ka-pitaara.ics" data-ics="nanihaal-ka-pitaara" aria-label="Nanihaal Ka Pitaara: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Band, Baaja, Baraat<small>12:15 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Band%2C+Baaja%2C+Baraat+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T121500%2F20270109T141500&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+12%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="band-baaja-baraat" aria-label="Band, Baaja, Baraat: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/band-baaja-baraat.ics" download="band-baaja-baraat.ics" data-ics="band-baaja-baraat" aria-label="Band, Baaja, Baraat: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Kalyaanam: The Eternal Knot<small>2:15 PM</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Kalyaanam%3A+The+Eternal+Knot+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T141500%2F20270109T161500&amp;ctz=Asia%2FKolkata&amp;location=Mewara+Palace%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+2%3A15+PM%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Mewara+Palace%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2F6AsjwR3FV7FzAh7J6%3Fg_st%3Dic%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="kalyaanam" aria-label="Kalyaanam: The Eternal Knot: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/kalyaanam.ics" download="kalyaanam.ics" data-ics="kalyaanam" aria-label="Kalyaanam: The Eternal Knot: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+      <div class="sheet__row"><p class="sheet__ev">Jashn-e-shaam: Happily ever after!<small>5:00 PM onwards</small></p>
+        <a class="sheet__pill sheet__pill--g" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jashn-e-shaam%3A+Happily+ever+after%21+%E2%80%94+Siddhi+%26+Yash&amp;dates=20270109T170000%2F20270109T190000&amp;ctz=Asia%2FKolkata&amp;location=Kogta+Paradise%2C+Bijainagar&amp;details=Saturday%2C+9+January+2027+%C2%B7+5%3A00+PM+onwards%0AThe+wedding+celebrations+of+Siddhi+%26+Yash%0AVenue%3A+Kogta+Paradise%0AMap%3A+https%3A%2F%2Fmaps.app.goo.gl%2FTpWXavNxFeP4FQCV7%0A%0Ahttps%3A%2F%2Finvitivals.com%2Fsiddhi-yash-wedding%2F" target="_blank" rel="noopener" data-gcal="jashn-e-shaam" aria-label="Jashn-e-shaam: Happily ever after!: add to Google Calendar">Google</a>
+        <a class="sheet__pill sheet__pill--f" href="assets/cal/jashn-e-shaam.ics" download="jashn-e-shaam.ics" data-ics="jashn-e-shaam" aria-label="Jashn-e-shaam: Happily ever after!: calendar file for Apple Calendar or Outlook">Apple · Outlook</a></div>
+    <p class="sheet__hint">Each event is added on its own, at its start time (India time).</p>
+    <button class="sheet__close" type="button" data-close>Close</button>
+  </div>
+</div>
+<noscript><p style="padding:40px 24px;text-align:center;font-family:Georgia,serif;color:#5a3a30">Please enable JavaScript to open this invitation.</p></noscript>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Siddhi & Yash Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Siddhi & Yash · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-hathdaan@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T111500
+DTEND;TZID=Asia/Kolkata:20270105T131500
+SUMMARY:Hathdaan — Siddhi & Yash
+DESCRIPTION:Tuesday\, 5 January 2027 · 11:15 AM\nThe wedding celebration
+ s of Siddhi & Yash\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Hathdaan — Siddhi & Yash
+END:VALARM
+END:VEVENT
+END:VCALENDAR

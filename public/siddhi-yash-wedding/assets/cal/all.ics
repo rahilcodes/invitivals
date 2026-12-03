@@ -1,0 +1,188 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Siddhi & Yash Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Siddhi & Yash · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-hathdaan@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T111500
+DTEND;TZID=Asia/Kolkata:20270105T131500
+SUMMARY:Hathdaan — Siddhi & Yash
+DESCRIPTION:Tuesday\, 5 January 2027 · 11:15 AM\nThe wedding celebration
+ s of Siddhi & Yash\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Hathdaan — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-ghodi-banna@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T131500
+DTEND;TZID=Asia/Kolkata:20270106T151500
+SUMMARY:Ghodi Banna — Siddhi & Yash
+DESCRIPTION:Wednesday\, 6 January 2027 · 1:15 PM\nThe wedding celebratio
+ ns of Siddhi & Yash\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Ghodi Banna — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-bonfire-bhangra@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T180000
+DTEND;TZID=Asia/Kolkata:20270107T200000
+SUMMARY:The Bonfire Bhangra — Siddhi & Yash
+LOCATION:Mewara Palace\, Bijainagar
+DESCRIPTION:Thursday\, 7 January 2027 · 6:00 PM onwards\nThe wedding cel
+ ebrations of Siddhi & Yash\nDress code: Farshi salwar & Punjabi suits fo
+ r the ladies\; Kurta\, Patiala & shawl for the gentlemen.\nVenue: Mewara
+  Palace\, Bijainagar\nMap: https://maps.app.goo.gl/6AsjwR3FV7FzAh7J6?g_s
+ t=ic\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:The Bonfire Bhangra — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-mangal-kalash@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T081500
+DTEND;TZID=Asia/Kolkata:20270108T101500
+SUMMARY:Mangal Kalash — Siddhi & Yash
+LOCATION:Kogta Paradise\, Bijainagar
+DESCRIPTION:Friday\, 8 January 2027 · 8:15 AM\nThe wedding celebrations 
+ of Siddhi & Yash\nVenue: Kogta Paradise\nMap: https://maps.app.goo.gl/Tp
+ WXavNxFeP4FQCV7\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mangal Kalash — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-petal-party@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T111500
+DTEND;TZID=Asia/Kolkata:20270108T131500
+SUMMARY:The Petal Party — Siddhi & Yash
+LOCATION:Mewara Palace\, Bijainagar
+DESCRIPTION:Friday\, 8 January 2027 · 11:15 AM onwards\nThe wedding cele
+ brations of Siddhi & Yash\nDress code: Subtle florals and soft festive h
+ ues — yellow\, orange\, pink and golden-white.\nVenue: Mewara Palace\n
+ Map: https://maps.app.goo.gl/6AsjwR3FV7FzAh7J6?g_st=ic\n\nhttps://inviti
+ vals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:The Petal Party — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-filmy-edit@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T190000
+DTEND;TZID=Asia/Kolkata:20270108T210000
+SUMMARY:The Filmy Edit: Aaye haaye kya scene hai! — Siddhi & Yash
+LOCATION:Kogta Paradise\, Bijainagar
+DESCRIPTION:Friday\, 8 January 2027 · 7:00 PM onwards\nThe wedding celeb
+ rations of Siddhi & Yash\nDress code: Glitter & Glam.\nVenue: Kogta Para
+ dise\, Bijainagar\nMap: https://maps.app.goo.gl/TpWXavNxFeP4FQCV7\n\nhtt
+ ps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:The Filmy Edit: Aaye haaye kya scene hai! — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-nanihaal-ka-pitaara@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T091500
+DTEND;TZID=Asia/Kolkata:20270109T111500
+SUMMARY:Nanihaal Ka Pitaara — Siddhi & Yash
+LOCATION:Mewara Palace\, Bijainagar
+DESCRIPTION:Saturday\, 9 January 2027 · 9:15 AM\nThe wedding celebration
+ s of Siddhi & Yash\nVenue: Mewara Palace\nMap: https://maps.app.goo.gl/6
+ AsjwR3FV7FzAh7J6?g_st=ic\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Nanihaal Ka Pitaara — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-band-baaja-baraat@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T121500
+DTEND;TZID=Asia/Kolkata:20270109T141500
+SUMMARY:Band\, Baaja\, Baraat — Siddhi & Yash
+LOCATION:Kogta Paradise\, Bijainagar
+DESCRIPTION:Saturday\, 9 January 2027 · 12:15 PM\nThe wedding celebratio
+ ns of Siddhi & Yash\nVenue: Kogta Paradise\nMap: https://maps.app.goo.gl
+ /TpWXavNxFeP4FQCV7\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Band\, Baaja\, Baraat — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-kalyaanam@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T141500
+DTEND;TZID=Asia/Kolkata:20270109T161500
+SUMMARY:Kalyaanam: The Eternal Knot — Siddhi & Yash
+LOCATION:Mewara Palace\, Bijainagar
+DESCRIPTION:Saturday\, 9 January 2027 · 2:15 PM\nThe wedding celebration
+ s of Siddhi & Yash\nVenue: Mewara Palace\nMap: https://maps.app.goo.gl/6
+ AsjwR3FV7FzAh7J6?g_st=ic\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Kalyaanam: The Eternal Knot — Siddhi & Yash
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-jashn-e-shaam@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T170000
+DTEND;TZID=Asia/Kolkata:20270109T190000
+SUMMARY:Jashn-e-shaam: Happily ever after! — Siddhi & Yash
+LOCATION:Kogta Paradise\, Bijainagar
+DESCRIPTION:Saturday\, 9 January 2027 · 5:00 PM onwards\nThe wedding cel
+ ebrations of Siddhi & Yash\nVenue: Kogta Paradise\nMap: https://maps.app
+ .goo.gl/TpWXavNxFeP4FQCV7\n\nhttps://invitivals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Jashn-e-shaam: Happily ever after! — Siddhi & Yash
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Siddhi & Yash Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Siddhi & Yash · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:siddhi-yash-wedding-petal-party@invitivals.com
+DTSTAMP:20261203T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T111500
+DTEND;TZID=Asia/Kolkata:20270108T131500
+SUMMARY:The Petal Party — Siddhi & Yash
+LOCATION:Mewara Palace\, Bijainagar
+DESCRIPTION:Friday\, 8 January 2027 · 11:15 AM onwards\nThe wedding cele
+ brations of Siddhi & Yash\nDress code: Subtle florals and soft festive h
+ ues — yellow\, orange\, pink and golden-white.\nVenue: Mewara Palace\n
+ Map: https://maps.app.goo.gl/6AsjwR3FV7FzAh7J6?g_st=ic\n\nhttps://inviti
+ vals.com/siddhi-yash-wedding/
+URL:https://invitivals.com/siddhi-yash-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:The Petal Party — Siddhi & Yash
+END:VALARM
+END:VEVENT
+END:VCALENDAR
