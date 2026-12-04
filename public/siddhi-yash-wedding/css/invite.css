@@ -303,6 +303,9 @@ p, h1, h2, h3 { margin: 0; }
 .bless__row { display: grid; gap: calc(var(--cq) * .3); }
 .bless__k { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--soft); font-size: calc(var(--cq) * 3.6); }
 .bless__v { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 4.5); line-height: 1.25; text-wrap: balance; }
+/* both sides' grandparents each on one line, in the same size (client, 4 Dec 2026); the size is the one at which the
+   longer line (Late Shri Kansingh ji - Premlata ji Chhajed) fits between the flowers on every screen (cq scales with it) */
+.bless__v--one { white-space: nowrap; font-size: calc(var(--cq) * 4.1); }
 .bless-sep { margin: calc(var(--cq) * 3.4) 0; width: calc(var(--cq) * 30); height: 1px; background: linear-gradient(to right, transparent, var(--gold-light), transparent); }
 .pair { margin-top: calc(var(--cq) * 3); }
 .pair .caps { margin-bottom: calc(var(--cq) * .4); }
@@ -366,5 +369,30 @@ p, h1, h2, h3 { margin: 0; }
 @media (max-width: 360px) { .sheet__pill { padding: 8px 9px; font-size: 11px; } .sheet__ev { font-size: 16px; } }
 /* the scratch card's dates: five days */
 .scard__num span { margin: 0 .08em; }
+/* RSVP (client, 4 Dec 2026): the guest's name and one of two answers, in the invitation's own maroon, ivory and gold */
+.rsvp { width: 100%; display: grid; gap: calc(var(--cq) * 2); justify-items: center; margin-top: calc(var(--cq) * 1.6); }
+.rsvp__label { font-family: var(--caps); font-weight: 600; text-transform: uppercase; letter-spacing: .22em; padding-left: .22em; color: var(--gold); font-size: calc(var(--cq) * 2.9); }
+.rsvp__input { width: 100%; min-height: 48px; padding: calc(var(--cq) * 2.2) calc(var(--cq) * 3); border: 0; border-bottom: 1.5px solid rgba(160, 110, 40, .6);
+  background: rgba(255, 250, 238, .55); border-radius: calc(var(--cq) * 1.4) calc(var(--cq) * 1.4) 0 0; text-align: center;
+  font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: max(16px, calc(var(--cq) * 4.6)); }
+.rsvp__input::placeholder { color: rgba(90, 58, 48, .5); font-style: italic; font-weight: 500; }
+.rsvp__input:focus { outline: none; border-bottom-color: var(--maroon); background: rgba(255, 250, 238, .85); }
+.rsvp__choice { border: 0; margin: calc(var(--cq) * 1.6) 0 0; padding: 0; width: 100%; display: grid; gap: calc(var(--cq) * 2); justify-items: center; }
+.rsvp__choice legend { margin: 0 auto calc(var(--cq) * 1.2); }
+.rsvp__opt { width: 100%; cursor: pointer; }
+.rsvp__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.rsvp__opt span { display: flex; align-items: center; justify-content: center; gap: calc(var(--cq) * 2); min-height: 48px; padding: calc(var(--cq) * 2.4) calc(var(--cq) * 4);
+  border-radius: 999px; background: #f8ecd6; box-shadow: inset 0 0 0 1.5px rgba(160, 110, 40, .55);
+  font-family: var(--serif); font-weight: 700; color: var(--maroon); font-size: calc(var(--cq) * 4.6); transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.rsvp__opt span::before { content: ''; flex: none; width: calc(var(--cq) * 3.4); height: calc(var(--cq) * 3.4); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--gold); background: #fffaf0; transition: background .25s ease, box-shadow .25s ease; }
+.rsvp__opt input:checked + span { background: linear-gradient(#80203b, var(--maroon-deep)); color: #f8e9c9; box-shadow: inset 0 0 0 1.5px #cfa64f; }
+.rsvp__opt input:checked + span::before { background: #e7c268; box-shadow: inset 0 0 0 3px #f8e9c9; }
+.rsvp__opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.rsvp__send { margin-top: calc(var(--cq) * 2.4); }
+.rsvp__send:disabled, .rsvp.is-busy .rsvp__send { opacity: .65; }
+.rsvp__msg { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--maroon); font-size: calc(var(--cq) * 3.9); }
+.rsvp__thanks { margin-top: calc(var(--cq) * 2); }
+.rsvp__thanks:focus { outline: none; }
+#p-rsvp .bless-sep { margin: calc(var(--cq) * 6) 0 calc(var(--cq) * 4); }
 /* the last page: "Thank You" in the painted arch */
 .thanks { font-family: var(--script); color: var(--maroon); font-size: calc(var(--cq) * 10.4); line-height: 1.1; white-space: nowrap; }

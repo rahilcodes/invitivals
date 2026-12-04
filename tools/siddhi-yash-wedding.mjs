@@ -74,13 +74,14 @@ const BLESSINGS = [
   { side: "Bride's Family", rows: [['Grandparents', 'Shri Bhawarlal ji & Pushpa Devi ji Mehta'], ['Parents', 'Ajay - Snehlata Mehta']] },
   { side: "Groom's Family", rows: [['Grandparents', 'Late Shri Kansingh ji - Premlata ji Chhajed'], ['Parents', 'Jitendra - Preeti Chhajed']] },
 ];
-/* the family section (brief §4), every group, name and line exactly as supplied */
+/* the family section (brief §4), every group, name and line exactly as supplied; the honorific is "ji" in lower case
+   throughout (client, 4 Dec 2026: "Subhash Kumar Ji" → "Subhash Kumar ji" and so on) */
 const FAMILY = [
   { h: 'Warm Regards', lines: ['Jeevan Singh, Pradeep, Dilip, Parakram, Avni, Mahendra, Hemant, Manoj, Sanjeev, Shrey, Chirag & Chhajed Family.'] },
-  { h: 'Looking Forward to Your Presence', list: ['Hemlata - Rajendra,', 'Rekha Mehta,', 'Sunita - Jitendra Ji Gugalia', 'Virendra Kumar Chhajed.'] },
+  { h: 'Looking Forward to Your Presence', list: ['Hemlata - Rajendra,', 'Rekha Mehta,', 'Sunita - Jitendra ji Gugalia', 'Virendra Kumar Chhajed.'] },
   { h: 'Awaiting you at the celebration', lines: ['Geetika - Harshit, Vaibhav, Soumya, Princy, Shruti, Bhavya'] },
-  { h: 'Maternal Family', lines: ['Late Shri Subhash Kumar Ji, Prabhash Kumar Ji, Ashok Kumar Ji, Komal Singh Ji, Sanjay Ji, Dharamveer Ji, Amit Ji, Deepak Ji, Sumit Ji, Kuldeep Ji, Manish Ji & Choudhary Family.'], place: 'Bhilwara' },
-  { h: 'Samdhi Family', lines: ['Shri Bhawarlal ji, Parasmal ji, Thansingh Ji, Pukhraj ji, Ganpat ji, Mahaveer ji, Anil ji, Mahendra ji, Pradeep ji, Ajay ji, Narendra ji, Sanjay ji, Ajay ji (Sonu), Amit ji, Siddharth ji & Mehta Family.'], place: 'Bhilwara - Jabarkiya.' },
+  { h: 'Maternal Family', lines: ['Late Shri Subhash Kumar ji, Prabhash Kumar ji, Ashok Kumar ji, Komal Singh ji, Sanjay ji, Dharamveer ji, Amit ji, Deepak ji, Sumit ji, Kuldeep ji, Manish ji & Choudhary Family.'], place: 'Bhilwara' },
+  { h: 'Samdhi Family', lines: ['Shri Bhawarlal ji, Parasmal ji, Thansingh ji, Pukhraj ji, Ganpat ji, Mahaveer ji, Anil ji, Mahendra ji, Pradeep ji, Ajay ji, Narendra ji, Sanjay ji, Ajay ji (Sonu), Amit ji, Siddharth ji & Mehta Family.'], place: 'Bhilwara - Jabarkiya.' },
 ];
 const PHONES = ['9460111038', '9929166149'];
 const TITLE = 'Siddhi & Yash | Wedding Invitation';
@@ -102,6 +103,9 @@ const CSS = `
 .bless__row { display: grid; gap: calc(var(--cq) * .3); }
 .bless__k { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--soft); font-size: calc(var(--cq) * 3.6); }
 .bless__v { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 4.5); line-height: 1.25; text-wrap: balance; }
+/* both sides' grandparents each on one line, in the same size (client, 4 Dec 2026); the size is the one at which the
+   longer line (Late Shri Kansingh ji - Premlata ji Chhajed) fits between the flowers on every screen (cq scales with it) */
+.bless__v--one { white-space: nowrap; font-size: calc(var(--cq) * 4.1); }
 .bless-sep { margin: calc(var(--cq) * 3.4) 0; width: calc(var(--cq) * 30); height: 1px; background: linear-gradient(to right, transparent, var(--gold-light), transparent); }
 .pair { margin-top: calc(var(--cq) * 3); }
 .pair .caps { margin-bottom: calc(var(--cq) * .4); }
@@ -165,6 +169,31 @@ const CSS = `
 @media (max-width: 360px) { .sheet__pill { padding: 8px 9px; font-size: 11px; } .sheet__ev { font-size: 16px; } }
 /* the scratch card's dates: five days */
 .scard__num span { margin: 0 .08em; }
+/* RSVP (client, 4 Dec 2026): the guest's name and one of two answers, in the invitation's own maroon, ivory and gold */
+.rsvp { width: 100%; display: grid; gap: calc(var(--cq) * 2); justify-items: center; margin-top: calc(var(--cq) * 1.6); }
+.rsvp__label { font-family: var(--caps); font-weight: 600; text-transform: uppercase; letter-spacing: .22em; padding-left: .22em; color: var(--gold); font-size: calc(var(--cq) * 2.9); }
+.rsvp__input { width: 100%; min-height: 48px; padding: calc(var(--cq) * 2.2) calc(var(--cq) * 3); border: 0; border-bottom: 1.5px solid rgba(160, 110, 40, .6);
+  background: rgba(255, 250, 238, .55); border-radius: calc(var(--cq) * 1.4) calc(var(--cq) * 1.4) 0 0; text-align: center;
+  font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: max(16px, calc(var(--cq) * 4.6)); }
+.rsvp__input::placeholder { color: rgba(90, 58, 48, .5); font-style: italic; font-weight: 500; }
+.rsvp__input:focus { outline: none; border-bottom-color: var(--maroon); background: rgba(255, 250, 238, .85); }
+.rsvp__choice { border: 0; margin: calc(var(--cq) * 1.6) 0 0; padding: 0; width: 100%; display: grid; gap: calc(var(--cq) * 2); justify-items: center; }
+.rsvp__choice legend { margin: 0 auto calc(var(--cq) * 1.2); }
+.rsvp__opt { width: 100%; cursor: pointer; }
+.rsvp__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.rsvp__opt span { display: flex; align-items: center; justify-content: center; gap: calc(var(--cq) * 2); min-height: 48px; padding: calc(var(--cq) * 2.4) calc(var(--cq) * 4);
+  border-radius: 999px; background: #f8ecd6; box-shadow: inset 0 0 0 1.5px rgba(160, 110, 40, .55);
+  font-family: var(--serif); font-weight: 700; color: var(--maroon); font-size: calc(var(--cq) * 4.6); transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.rsvp__opt span::before { content: ''; flex: none; width: calc(var(--cq) * 3.4); height: calc(var(--cq) * 3.4); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--gold); background: #fffaf0; transition: background .25s ease, box-shadow .25s ease; }
+.rsvp__opt input:checked + span { background: linear-gradient(#80203b, var(--maroon-deep)); color: #f8e9c9; box-shadow: inset 0 0 0 1.5px #cfa64f; }
+.rsvp__opt input:checked + span::before { background: #e7c268; box-shadow: inset 0 0 0 3px #f8e9c9; }
+.rsvp__opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.rsvp__send { margin-top: calc(var(--cq) * 2.4); }
+.rsvp__send:disabled, .rsvp.is-busy .rsvp__send { opacity: .65; }
+.rsvp__msg { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--maroon); font-size: calc(var(--cq) * 3.9); }
+.rsvp__thanks { margin-top: calc(var(--cq) * 2); }
+.rsvp__thanks:focus { outline: none; }
+#p-rsvp .bless-sep { margin: calc(var(--cq) * 6) 0 calc(var(--cq) * 4); }
 /* the last page: "Thank You" in the painted arch */
 .thanks { font-family: var(--script); color: var(--maroon); font-size: calc(var(--cq) * 10.4); line-height: 1.1; white-space: nowrap; }
 `;
@@ -203,7 +232,9 @@ if (process.argv[2] === 'init') {
   for (const f of ['bg/p1', 'bg/p2', 'bg/p4', 'bg/p6', 'el/bell', 'el/bell2', 'el/garland', 'el/bird', 'el/tasselA', 'el/tasselB'])
     fs.copyFileSync(path.join(REF, `assets/${f}.webp`), path.join(D, `assets/${f}.webp`));
   for (const f of ['favicon.svg', 'assets/media/music.mp3']) fs.copyFileSync(path.join(REF, f), path.join(D, f));
-  fs.writeFileSync(path.join(D, '.htaccess'), fs.readFileSync(path.join(REF, '.htaccess'), 'utf8').replace(/\r\n/g, '\n').replace('|svg)$"', '|svg|ics)$"') + '<IfModule mod_mime.c>\n  AddType text/calendar .ics\n</IfModule>\n');
+  fs.writeFileSync(path.join(D, '.htaccess'), fs.readFileSync(path.join(REF, '.htaccess'), 'utf8').replace(/\r\n/g, '\n').replace('|svg)$"', '|svg|ics)$"') + '<IfModule mod_mime.c>\n  AddType text/calendar .ics\n</IfModule>\n'
+    /* the RSVP's storage helper and its test key are never served (rsvp.php is the only script guests reach) */
+    + '<FilesMatch "^(_store\\.php|store\\.secret\\.php)$">\n  <IfModule mod_authz_core.c>\n    Require all denied\n  </IfModule>\n  <IfModule !mod_authz_core.c>\n    Deny from all\n  </IfModule>\n</FilesMatch>\n');
   fs.writeFileSync(path.join(D, 'css/invite.css'), fs.readFileSync(path.join(REF, 'css/invite.css'), 'utf8').replace(/\r\n/g, '\n')
     .replace('Lokesh & Akansha — the wedding, groom side (shared by lokesh-akansha-wedding and lokesh-akansha-wedding-day;\n   written by tools/lokesh-akansha-wedding.mjs from this file).', 'Siddhi & Yash — the wedding (set up by tools/siddhi-yash-wedding.mjs init; this copy is this page\'s own).') + CSS);
   /* the page script: the same opening, music, scroll cue, petals, scratch card and countdown; every "Add to Calendar"
@@ -388,7 +419,7 @@ const blessings = `
         ${BLESSINGS.map((b, i) => `${i ? '<span class="bless-sep rise" aria-hidden="true"></span>' : ''}
         <div class="bless rise" style="--d:.2s">
           <p class="bless__side">${esc(b.side)}</p>${b.rows.map(([k, v]) => `
-          <div class="bless__row"><p class="bless__k">${esc(k)}</p><p class="bless__v">${esc(v).replace(/ - /g, ' - ')}</p></div>`).join('')}
+          <div class="bless__row"><p class="bless__k">${esc(k)}</p><p class="bless__v${k === 'Grandparents' ? ' bless__v--one' : ''}">${esc(v).replace(/ - /g, ' - ')}</p></div>`).join('')}
         </div>`).join('')}
         <div class="pair rise" style="--d:.2s">
           <p class="caps caps--sm">Bride &amp; Groom</p>
@@ -405,7 +436,7 @@ const photo = `
       <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
       ${P4BELLS}
       <div class="flow" style="--top:24;--side:14">
-        <h2 class="script script--md rise">A Beautiful Beginning</h2>
+        <h2 class="script script--md rise">A Beautiful Journey</h2>
         ${GARLAND(18, '.15s')}
         <figure class="frame frame--couple pop" style="--d:.3s"><span class="ph"><img src="assets/el/couple.webp" alt="Siddhi and Yash, forehead to forehead, before the board from their engagement with their childhood photograph: These kids said yes to each other" width="1000" height="1500" loading="lazy" decoding="async"></span></figure>
       </div>
@@ -487,9 +518,9 @@ const family = `
   <section class="page" id="p-family">
     <div class="art art--fit" style="--h:177.68">
       <img class="bg" src="assets/bg/p1.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">${bells(true)}
-      <div class="flow" style="--top:24;--side:12">
-        <h2 class="script script--lg rise">With Love From</h2>
-        ${GARLAND(18, '.15s')}${FAMILY.map((g) => `
+      <div class="flow" style="--top:22;--side:12">
+        <h2 class="sr-only">Our Families</h2>
+        ${GARLAND(18, '.15s', 'margin-top:0;')}${FAMILY.map((g) => `
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">${esc(g.h)}</p>${g.lines ? g.lines.map((l) => `
           <p class="kin__t">${esc(l)}</p>`).join('') : `
@@ -520,11 +551,81 @@ const end = `
     </div>
   </section>`;
 
+/* RSVP (client, 4 Dec 2026): name + Joyfully Accept / Regretfully Decline, stored by rsvp.php (js/rsvp.js sends it);
+   then Warm Wishes: one button straight into WhatsApp with the family's number and a message the guest can edit */
+const WA_NUMBER = '917073720488';
+const WA_TEXT = 'Congratulations, Siddhi & Yash! Wishing you both a lifetime of love, happiness and togetherness.';
+const WA_ICON = '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>';
+const rsvp = `
+  <!-- RSVP, then Warm Wishes on WhatsApp -->
+  <section class="page" id="p-rsvp">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      ${TASSELS}
+      <div class="flow" style="--top:31;--side:14">
+        <h2 class="script script--md rise" id="rsvp-h">Kindly Confirm<br>Your Attendance</h2>
+        ${GARLAND(18, '.1s')}
+        <form class="rsvp rise" id="rsvpForm" style="--d:.2s" novalidate aria-labelledby="rsvp-h">
+          <label class="rsvp__label" for="rsvpName">Guest Name</label>
+          <input class="rsvp__input" id="rsvpName" name="name" autocomplete="name" maxlength="80" placeholder="Your full name" required>
+          <fieldset class="rsvp__choice">
+            <legend class="rsvp__label">Attendance</legend>
+            <label class="rsvp__opt"><input type="radio" name="attending" value="yes" required><span>Joyfully Accept</span></label>
+            <label class="rsvp__opt"><input type="radio" name="attending" value="no"><span>Regretfully Decline</span></label>
+          </fieldset>
+          <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="maps rsvp__send" type="submit" id="rsvpSend"><span>Submit RSVP</span></button>
+          <p class="rsvp__msg" id="rsvpMsg" role="status" aria-live="polite" hidden></p>
+        </form>
+        <p class="message rsvp__thanks" id="rsvpThanks" tabindex="-1" hidden></p>
+        <span class="bless-sep rise" aria-hidden="true"></span>
+        <h2 class="script script--md rise">Warm Wishes</h2>
+        <p class="venue-of rise" style="--d:.1s">Send your blessings to Siddhi &amp; Yash on WhatsApp</p>
+        <a class="maps rise" style="--d:.2s" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_TEXT)}" target="_blank" rel="noopener" data-wa="${WA_NUMBER}"><svg viewBox="0 0 24 24" aria-hidden="true">${WA_ICON}</svg><span>Send Warm Wishes</span></a>
+      </div>
+    </div>
+  </section>`;
+
 const PAGES = [cover, save, blessings, photo,
   dayPage('p-d5', 'The Celebrations Begin', [days[0], days[1], days[2]], 'p2'),
   dayPage('p-d8', 'Festivities', [days[3]], 'p4'),
   dayPage('p-d9', 'The Wedding Day', [days[4]], 'p2'),
-  venues, countdown, family, end];
+  venues, countdown, rsvp, family, end];
+
+/* the RSVP's own small script (the design's app.js is left as it is) */
+fs.writeFileSync(path.join(D, 'js/rsvp.js'), `/* written by tools/siddhi-yash-wedding.mjs — Siddhi & Yash RSVP: name + attendance, stored by rsvp.php (this site only).
+   The button is locked while sending and the form is replaced by the thank-you once the reply is stored, so a reply is
+   not sent twice by accident (rsvp.php also stores the same reply only once within two minutes). */
+const form = document.getElementById('rsvpForm');
+if (form) {
+  const msg = document.getElementById('rsvpMsg'), send = document.getElementById('rsvpSend'), thanks = document.getElementById('rsvpThanks');
+  const say = (t) => { msg.textContent = t; msg.hidden = !t; };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let busy = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const name = form.elements.name.value.trim().replace(/\\s+/g, ' ');
+    const choice = form.querySelector('input[name="attending"]:checked');
+    if (name.length < 2) { say('Please enter your name.'); form.elements.name.focus(); return; }
+    if (!choice) { say('Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    busy = true; send.disabled = true; form.classList.add('is-busy'); say('Sending…');
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch('rsvp.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+        body: JSON.stringify({ invitation: 'siddhi-yash-wedding', name, attending: choice.value, website: form.elements.website.value }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'Your reply could not be sent just now. Please try again.');
+      thanks.innerHTML = choice.value === 'yes'
+        ? \`Thank you, \${esc(name)}! Your RSVP has been received — we can't wait to celebrate with you.\`
+        : \`Thank you, \${esc(name)}. Your RSVP has been received — you will be missed, and in our hearts.\`;
+      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
+    } catch (err) {
+      say(err.name === 'AbortError' || err instanceof TypeError ? 'No connection just now. Please check your internet and try again.' : err.message);
+    } finally { clearTimeout(timer); busy = false; send.disabled = false; form.classList.remove('is-busy'); }
+  });
+}
+`);
 const OGI = `${URL_}assets/${COVER}?v=${V}`;
 const html = `<!DOCTYPE html>
 <!-- written by tools/siddhi-yash-wedding.mjs — edit the tool, not this file -->
@@ -583,6 +684,7 @@ ${PAGES.join('\n')}
 ${SHEET}
 <noscript><p style="padding:40px 24px;text-align:center;font-family:Georgia,serif;color:#5a3a30">Please enable JavaScript to open this invitation.</p></noscript>
 <script type="module" src="js/app.js?v=${V}"></script>
+<script type="module" src="js/rsvp.js?v=${V}"></script>
 </body>
 </html>
 `;

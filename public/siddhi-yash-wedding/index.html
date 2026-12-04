@@ -116,12 +116,12 @@
         
         <div class="bless rise" style="--d:.2s">
           <p class="bless__side">Bride's Family</p>
-          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v">Shri Bhawarlal ji &amp; Pushpa Devi ji Mehta</p></div>
+          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v bless__v--one">Shri Bhawarlal ji &amp; Pushpa Devi ji Mehta</p></div>
           <div class="bless__row"><p class="bless__k">Parents</p><p class="bless__v">Ajay - Snehlata Mehta</p></div>
         </div><span class="bless-sep rise" aria-hidden="true"></span>
         <div class="bless rise" style="--d:.2s">
           <p class="bless__side">Groom's Family</p>
-          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v">Late Shri Kansingh ji - Premlata ji Chhajed</p></div>
+          <div class="bless__row"><p class="bless__k">Grandparents</p><p class="bless__v bless__v--one">Late Shri Kansingh ji - Premlata ji Chhajed</p></div>
           <div class="bless__row"><p class="bless__k">Parents</p><p class="bless__v">Jitendra - Preeti Chhajed</p></div>
         </div>
         <div class="pair rise" style="--d:.2s">
@@ -139,7 +139,7 @@
       <img class="el swing" style="left:12%;top:calc(var(--cq) * 26.7);width:5.5%;--d:.5s" src="assets/el/bell.webp" alt="" loading="lazy">
       <img class="el swing" style="right:11%;top:calc(var(--cq) * 35.5);width:5.5%;--d:.6s" src="assets/el/bell.webp" alt="" loading="lazy">
       <div class="flow" style="--top:24;--side:14">
-        <h2 class="script script--md rise">A Beautiful Beginning</h2>
+        <h2 class="script script--md rise">A Beautiful Journey</h2>
         <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
         <figure class="frame frame--couple pop" style="--d:.3s"><span class="ph"><img src="assets/el/couple.webp" alt="Siddhi and Yash, forehead to forehead, before the board from their engagement with their childhood photograph: These kids said yes to each other" width="1000" height="1500" loading="lazy" decoding="async"></span></figure>
       </div>
@@ -304,6 +304,36 @@
     </div>
   </section>
 
+  <!-- RSVP, then Warm Wishes on WhatsApp -->
+  <section class="page" id="p-rsvp">
+    <div class="art art--fit" style="--h:169.29">
+      <img class="bg" src="assets/bg/p2.webp" alt="" width="964" height="1632" loading="lazy" decoding="async">
+      <img class="el swing" style="left:5.5%;top:calc(var(--cq) * 60.9);width:8%;--d:.6s" src="assets/el/tasselB.webp" alt="" loading="lazy">
+      <img class="el swing" style="right:5.5%;top:calc(var(--cq) * 64.3);width:7%;--d:.8s" src="assets/el/tasselA.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:31;--side:14">
+        <h2 class="script script--md rise" id="rsvp-h">Kindly Confirm<br>Your Attendance</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.1s" src="assets/el/garland.webp" alt="" loading="lazy">
+        <form class="rsvp rise" id="rsvpForm" style="--d:.2s" novalidate aria-labelledby="rsvp-h">
+          <label class="rsvp__label" for="rsvpName">Guest Name</label>
+          <input class="rsvp__input" id="rsvpName" name="name" autocomplete="name" maxlength="80" placeholder="Your full name" required>
+          <fieldset class="rsvp__choice">
+            <legend class="rsvp__label">Attendance</legend>
+            <label class="rsvp__opt"><input type="radio" name="attending" value="yes" required><span>Joyfully Accept</span></label>
+            <label class="rsvp__opt"><input type="radio" name="attending" value="no"><span>Regretfully Decline</span></label>
+          </fieldset>
+          <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="maps rsvp__send" type="submit" id="rsvpSend"><span>Submit RSVP</span></button>
+          <p class="rsvp__msg" id="rsvpMsg" role="status" aria-live="polite" hidden></p>
+        </form>
+        <p class="message rsvp__thanks" id="rsvpThanks" tabindex="-1" hidden></p>
+        <span class="bless-sep rise" aria-hidden="true"></span>
+        <h2 class="script script--md rise">Warm Wishes</h2>
+        <p class="venue-of rise" style="--d:.1s">Send your blessings to Siddhi &amp; Yash on WhatsApp</p>
+        <a class="maps rise" style="--d:.2s" href="https://wa.me/917073720488?text=Congratulations%2C%20Siddhi%20%26%20Yash!%20Wishing%20you%20both%20a%20lifetime%20of%20love%2C%20happiness%20and%20togetherness." target="_blank" rel="noopener" data-wa="917073720488"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Send Warm Wishes</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- the families: every group and name exactly as supplied, and the two contact numbers -->
   <section class="page" id="p-family">
     <div class="art art--fit" style="--h:177.68">
@@ -312,16 +342,16 @@
       <img class="el swing" style="left:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.1s" src="assets/el/bell.webp" alt="" loading="lazy">
       <img class="el swing" style="right:12%;top:calc(var(--cq) * 9.8);width:5%;--d:1s" src="assets/el/bell.webp" alt="" loading="lazy">
       <img class="el swing" style="right:6%;top:calc(var(--cq) * 20.4);width:5.6%;--d:1.2s" src="assets/el/bell.webp" alt="" loading="lazy">
-      <div class="flow" style="--top:24;--side:12">
-        <h2 class="script script--lg rise">With Love From</h2>
-        <img class="orn rise" style="width:calc(var(--cq) * 18);--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
+      <div class="flow" style="--top:22;--side:12">
+        <h2 class="sr-only">Our Families</h2>
+        <img class="orn rise" style="width:calc(var(--cq) * 18);margin-top:0;--d:.15s" src="assets/el/garland.webp" alt="" loading="lazy">
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">Warm Regards</p>
           <p class="kin__t">Jeevan Singh, Pradeep, Dilip, Parakram, Avni, Mahendra, Hemant, Manoj, Sanjeev, Shrey, Chirag &amp; Chhajed Family.</p>
         </div>
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">Looking Forward to Your Presence</p>
-          <ul class="kin__list"><li class="kin__t">Hemlata - Rajendra,</li><li class="kin__t">Rekha Mehta,</li><li class="kin__t">Sunita - Jitendra Ji Gugalia</li><li class="kin__t">Virendra Kumar Chhajed.</li></ul>
+          <ul class="kin__list"><li class="kin__t">Hemlata - Rajendra,</li><li class="kin__t">Rekha Mehta,</li><li class="kin__t">Sunita - Jitendra ji Gugalia</li><li class="kin__t">Virendra Kumar Chhajed.</li></ul>
         </div>
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">Awaiting you at the celebration</p>
@@ -329,12 +359,12 @@
         </div>
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">Maternal Family</p>
-          <p class="kin__t">Late Shri Subhash Kumar Ji, Prabhash Kumar Ji, Ashok Kumar Ji, Komal Singh Ji, Sanjay Ji, Dharamveer Ji, Amit Ji, Deepak Ji, Sumit Ji, Kuldeep Ji, Manish Ji &amp; Choudhary Family.</p>
+          <p class="kin__t">Late Shri Subhash Kumar ji, Prabhash Kumar ji, Ashok Kumar ji, Komal Singh ji, Sanjay ji, Dharamveer ji, Amit ji, Deepak ji, Sumit ji, Kuldeep ji, Manish ji &amp; Choudhary Family.</p>
           <p class="kin__place">Bhilwara</p>
         </div>
         <div class="kin rise" style="--d:.15s">
           <p class="kin__h">Samdhi Family</p>
-          <p class="kin__t">Shri Bhawarlal ji, Parasmal ji, Thansingh Ji, Pukhraj ji, Ganpat ji, Mahaveer ji, Anil ji, Mahendra ji, Pradeep ji, Ajay ji, Narendra ji, Sanjay ji, Ajay ji (Sonu), Amit ji, Siddharth ji &amp; Mehta Family.</p>
+          <p class="kin__t">Shri Bhawarlal ji, Parasmal ji, Thansingh ji, Pukhraj ji, Ganpat ji, Mahaveer ji, Anil ji, Mahendra ji, Pradeep ji, Ajay ji, Narendra ji, Sanjay ji, Ajay ji (Sonu), Amit ji, Siddharth ji &amp; Mehta Family.</p>
           <p class="kin__place">Bhilwara - Jabarkiya.</p>
         </div>
         <div class="kin rise" style="--d:.15s">
@@ -408,5 +438,6 @@
 </div>
 <noscript><p style="padding:40px 24px;text-align:center;font-family:Georgia,serif;color:#5a3a30">Please enable JavaScript to open this invitation.</p></noscript>
 <script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/rsvp.js?v=1"></script>
 </body>
 </html>
