@@ -1,0 +1,30 @@
+/* Motion: scroll reveals, the first slide's staggered entrance, petals, the
+   keyframes the chapters use, and the reduced-motion alternatives. */
+
+[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .85s var(--ease) var(--d, 0ms), transform .85s var(--ease) var(--d, 0ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+.h-in { opacity: 0; transform: translateY(12px); }
+html.is-open .h-in { opacity: 1; transform: none; transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(.15s + var(--h, 0) * .11s); }
+
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 4; }
+.petal { position: absolute; top: -6%; width: 9px; height: 12px; opacity: 0; transform: scale(var(--s)); border-radius: 62% 62% 0 62%; background: radial-gradient(120% 120% at 30% 20%, #fffdf6, #f1e7cf 60%, #d9c6a1); animation: fall var(--d) linear var(--delay) infinite; }
+.petal--leaf { width: 7px; height: 12px; border-radius: 80% 0 80% 0; background: radial-gradient(120% 120% at 30% 20%, #b9c4a5, #89977A 60%, #59664C); }
+
+@keyframes fall { 0% { transform: translate3d(0, 0, 0) rotate(0) scale(var(--s)); opacity: 0; } 8% { opacity: .9; } 50% { transform: translate3d(14px, 50vh, 0) rotate(180deg) scale(var(--s)); } 100% { transform: translate3d(-12px, 104vh, 0) rotate(360deg) scale(var(--s)); opacity: 0; } }
+@keyframes bloom { 0% { box-shadow: 0 0 0 0 rgba(245, 240, 229, .6); } 70% { box-shadow: 0 0 0 34px rgba(245, 240, 229, 0); } 100% { box-shadow: 0 0 0 34px rgba(245, 240, 229, 0); } }
+@keyframes cue { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(.6); opacity: .5; transform-origin: top; } }
+@keyframes invite { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+@keyframes scratchHint { 0%, 100% { transform: translate(-10px, 0) rotate(-6deg); } 50% { transform: translate(10px, -4px) rotate(6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .intro, .intro.is-leaving { transition-duration: .5s; }
+  .intro__bloom, .scroll-cue i, .music .bars i, .music.is-inviting::after, .ico-hand { animation: none; }
+  .petal { display: none; }
+  [data-reveal], .h-in { opacity: 1; transform: none; transition: none; }
+  [data-parallax] { transform: none !important; }
+  .photo__img { transform: none; transition: none; }
+  .std__canvas { transition: none; }
+  .std.is-revealed .std__reveal > * { transition: none; }
+}

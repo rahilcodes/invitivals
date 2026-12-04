@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:20270101T063000Z-akhand-path-and-bangle-ceremony-arshleen-manbir@invitivals.com
+DTSTAMP:20261204T055036Z
+DTSTART:20270101T063000Z
+DTEND:20270101T063000Z
+SUMMARY:Akhand Path and Bangle Ceremony — Arshleen & Manbir
+DESCRIPTION:Akhand Path 12:00 PM · Bangle Ceremony 3:00 PM
+LOCATION:At Residence
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Akhand Path and Bangle Ceremony — Arshleen & Manbir
+END:VALARM
+END:VEVENT
+END:VCALENDAR
