@@ -55,21 +55,22 @@ export const config = {
     { key: 'finale',      enabled: true },
   ],
 
-  /* the design's opening film, unchanged */
+  /* the design's opening film; the client's song starts on the same tap (4 Dec), so the film's own soundtrack is off */
   intro: {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.jpeg',
-    soundtrack: 'assets/Audio/intro-soundtrack.mp4',
+    soundtrack: null,   // one sound only: the song starts with the opening tap
     playSeconds: 4,
     tapLabel: 'Tap to open',
     skipLabel: 'Skip',
     loadingLabel: 'Opening',
   },
 
-  /* the design's song (as on the Sikh Heritage Sage page the client chose) */
+  /* the client's song (4 Dec 2026), as supplied; it starts with the first slide: on load where the browser allows,
+     otherwise on the opening tap */
   music: {
     enabled: true,
-    src: 'assets/Audio/rabb-ne-banaiyan.mp3',
+    src: 'assets/Audio/song-2026-12-04.mp3',
     startAt: 0, endAt: null, loop: true, volume: 0.5,
     hint: 'Tap ♪ for music',
   },
@@ -88,14 +89,15 @@ export const config = {
 
     invocation: { text: 'ੴ', meaning: 'Ik Onkar' },
 
-    /* the first screen: the couple's own wedding portrait (client, 4 Dec 2026) */
+    /* the first screen: the couple seated together on the red sofa (client, 4 Dec 2026: at the very beginning) */
     hero: {
-      image: 'assets/Events/client-wedding.webp',
-      imageAlt: 'Arshleen and Manbir in their wedding attire beneath chandeliers and roses',
-      imagePosition: '50% 22%',
-      /* the link-preview card's arch: the Haldi portrait, whose faces sit below the card's floral crown */
-      ogImage: 'assets/Events/client-haldi.webp',
-      ogPosition: '50% 42%',
+      image: 'assets/Events/client-couple-sofa.webp',
+      imageAlt: 'Arshleen and Manbir seated together on a red sofa, she in a bright suit and dupatta, he in a pink turban',
+      imagePosition: '50% 45%',
+      /* the link-preview card's arch: the same sofa portrait (client, 4 Dec), with its own cream background mirrored above
+         it so the card's floral crown sits over paper, never over the couple's faces */
+      ogImage: 'assets/Events/og-couple-sofa.webp',
+      ogPosition: '50% 0%',
       motto: ['Together in Faith', 'Forever in Love'],
       eyebrow: 'The Wedding of',
       line: 'Two Souls, One Journey, Blessed by Guru Sahib',   // the family's tagline
@@ -161,7 +163,7 @@ export const config = {
         start: '2027-01-15T11:00:00+05:30', time: '11:00 AM',
         venue: 'Riviera', address: 'Airport Road, Amritsar',
         maps: MAP.shagun,
-        scene: 'assets/Events/client-sagan.webp', scenePosition: '45% 40%',
+        scene: 'assets/Events/client-pink-couple.webp', scenePosition: '50% 28%',   // the couple in pink and black (client, 4 Dec: Din Shagna Da)
       },
       {
         id: 'haldi', menu: 'The Golden Glow', art: 'heart',
@@ -190,7 +192,7 @@ export const config = {
         start: '2027-01-19T10:00:00+05:30', time: '10:00 AM',
         venue: 'Gurudwara Chhevin Patshahi', address: 'ਗੁਰਦੁਆਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ',
         maps: MAP.wedding,
-        scene: 'assets/Events/client-wedding.webp', scenePosition: '50% 30%',
+        scene: 'assets/Events/client-hands.webp', scenePosition: '45% 40%',   // the hands, mehndi and chooda (client, 4 Dec: Anand Karaj)
       },
       {
         id: 'wedding-celebration', menu: 'Wedding Celebration', art: 'hall',

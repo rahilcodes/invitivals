@@ -59,7 +59,7 @@ export function mount(root, ctx) {
     gate.disabled = true;
     node.classList.add('is-playing');
     if (navigator.vibrate) navigator.vibrate(12);
-    if (music && music.prime) music.prime();                 // inside the gesture: unlock the main music for later
+    if (music && music.play) music.play();                   // Arshleen & Manbir (4 Dec): the song starts here, with the first slide, inside the tap
     if (reduced || video.error) { dissolve(); return; }
     video.addEventListener('playing', () => {
       playing = true;

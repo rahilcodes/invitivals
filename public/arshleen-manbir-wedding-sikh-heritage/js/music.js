@@ -37,6 +37,7 @@ export function createMusic(cfg, { onBlocked } = {}) {
   };
   const start = () => {
     if (failed) return;
+    if (!audio.paused && !stopping) { reflect(); return; }   // already playing (started on load or at the tap): never restart or dip it
     stopping = false; btn.classList.add('is-loading');
     try { audio.volume = 0; if (startAt && audio.readyState) audio.currentTime = Math.max(audio.currentTime, startAt); } catch { /* not seekable */ }
     audio.play().then(() => { btn.classList.remove('is-loading'); fadeTo(target); reflect(); })
@@ -56,6 +57,12 @@ export function createMusic(cfg, { onBlocked } = {}) {
       audio.play().then(() => { audio.pause(); try { audio.currentTime = startAt; } catch {} audio.muted = false; }).catch(() => { audio.muted = false; });
     },
     play() { wants = true; start(); },
+    /* on load: try to start at once; most phones refuse sound before a tap, and then the opening tap starts it */
+    tryAutoplay() {
+      if (failed || !audio.paused) return;
+      audio.preload = 'auto'; try { audio.volume = 0; } catch {}
+      audio.play().then(() => { wants = true; fadeTo(target); reflect(); }).catch(() => { /* blocked: the tap will start it */ });
+    },
     pause() { if (!audio.paused) { wants = false; stop(); } },
     show() { document.body.appendChild(btn); requestAnimationFrame(() => btn.classList.add('is-shown')); },
   };

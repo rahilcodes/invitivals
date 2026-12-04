@@ -58,7 +58,7 @@ setTag(/(<meta name="twitter:title" content=")[^"]*(")/, config.site.title);
 setTag(/(<meta name="twitter:description" content=")[^"]*(")/, config.site.shareText);
 setTag(/(<meta name="twitter:image" content=")[^"]*(")/, config.site.siteUrl + 'assets/og.jpg');
 fs.writeFileSync(IDX, html);
-html = html.replace(/<link rel="preload" as="image" href="assets\/Couple\/[^"]*">/, `<link rel="preload" as="image" href="${config.wedding.hero.image}">`);   // the hero is the client's portrait
+html = html.replace(/<link rel="preload" as="image" href="assets\/(?:Couple|Events)\/[^"]*">/, `<link rel="preload" as="image" href="${config.wedding.hero.image}">`);   // the hero is the client's portrait
 fs.writeFileSync(IDX, html);
 const leftover = html.match(/Amandeep|Ishpreet|Sidhu|Sandhu|New Delhi|sikh-heritage-sage\//);
 if (leftover) throw new Error('index.html still carries the demo: ' + leftover[0]);
