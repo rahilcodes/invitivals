@@ -23,7 +23,7 @@ const FILM = path.join(ROOT, 'public', 'aashna-sanket-wedding', 'assets');
 const SRC = path.join(ROOT, 'invites', 'src', SLUG);
 const OUT = path.join(ROOT, 'public', SLUG);
 const URL_ = `https://invitivals.com/${SLUG}/`;
-const V = 2;                                   // raise when a picture or the film changes
+const V = 3;                                  // raise when a picture or the film changes
 
 /* ── the client's details ─────────────────────────────────────────────────────────────── */
 const GROOM = { short: 'Ritik', full: 'Ayushman Rebatiraman' };
@@ -44,10 +44,14 @@ const EVENTS = [
   { date: '2027-01-29', name: 'Bibaha Panigrahana', time: '10:25 PM to 11:13 PM', icon: 'agni', start: '2225', end: '2313' },
   { date: '2027-01-30', name: 'Reception', time: '07:30 PM onwards', icon: 'reception', start: '1930' },   // no end supplied: start = end
 ];
+/* the client's five photographs of 5 Dec (they replace the three of 20 Nov), in the order they were sent; the first is
+   also the arch picture. Landscape ones (wide) are shown whole in the gallery, never cropped. */
 const PHOTOS = [
-  { id: 'photo-3', alt: 'Ritik and Aradhana together in front of a temple at night, he in an ivory sherwani and she in a blush pink saree' },
-  { id: 'photo-1', alt: 'Ritik and Aradhana holding hands on the beach, he in an ivory kurta and she in a sky blue saree' },
-  { id: 'photo-2', alt: 'Ritik and Aradhana walking hand in hand through the waves, both in brown' },
+  { id: 'couple-1', w: 853, h: 1280, alt: 'Ritik and Aradhana holding hands on rainbow-painted steps as pigeons fly overhead, she in a pink floral saree' },
+  { id: 'couple-2', w: 853, h: 1280, alt: 'Ritik and Aradhana standing in the doorway of a souvenir shop, both in winter coats' },
+  { id: 'couple-3', w: 853, h: 1280, alt: 'Ritik and Aradhana beside garden benches in front of a cottage, both in long coats' },
+  { id: 'couple-4', w: 1536, h: 1024, wide: true, alt: 'Ritik and Aradhana smiling from a red-pillared balcony, framed like a film photograph' },
+  { id: 'couple-5', w: 1536, h: 1024, wide: true, alt: 'Ritik and Aradhana walking hand in hand, both in white, against drifting smoke' },
 ];
 
 /* ── helpers ──────────────────────────────────────────────────────────────────────────── */
@@ -82,7 +86,7 @@ const programme = days.map((d) => `
       <div class="day reveal">
         <div class="day-h"><span class="rule"></span><span>${fmtDay(d)}</span><span class="rule"></span></div>
         <ol class="events">${EVENTS.filter((e) => e.date === d).map((e) => `
-          <li class="ev reveal">
+          <li class="ev reveal${e.name === 'Reception' ? ' ev--hl' : ''}">
             <div class="ev-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[e.icon]}</svg></div>
             <div class="ev-b">
               <h3>${esc(e.name)}</h3>
@@ -95,7 +99,7 @@ const programme = days.map((d) => `
       </div>`).join('');
 
 const gallery = PHOTOS.map((p, i) => `
-        <figure class="g-item"><button type="button" class="g-btn" data-i="${i}" aria-label="View photo ${i + 1} larger"><img src="assets/${p.id}.webp?v=${V}" alt="${esc(p.alt)}" style="object-position:50% 50%" loading="lazy" decoding="async" width="960" height="1280"></button></figure>`).join('');
+        <figure class="g-item${p.wide ? ' wide' : ''}"><button type="button" class="g-btn" data-i="${i}" aria-label="View photo ${i + 1} larger"><img src="assets/${p.id}.webp?v=${V}" alt="${esc(p.alt)}" style="object-position:50% 50%" loading="lazy" decoding="async" width="${p.w}" height="${p.h}"></button></figure>`).join('');
 
 /* ── the design's own stylesheet and script, taken from the template as they are ───────── */
 const tpl = fs.readFileSync(path.join(TPL, 'index.html'), 'utf8');
@@ -130,7 +134,14 @@ const OPENING_JS = `  var env=document.getElementById("env"), intro=document.get
     intro.classList.add("leaving");document.body.classList.remove("locked");
     document.getElementById("couple").classList.add("in");
     setTimeout(function(){try{film.pause()}catch(e){}intro.remove();petals();fit()},1300);
+    setTimeout(cueCheck,1500);
   }
+  // the first slide's "scroll to explore": shown while the guest is at the top, a tap goes to the next section
+  var cue=document.getElementById("cue");
+  function cueCheck(){var on=opened&&(window.scrollY||document.documentElement.scrollTop)<40;if(on){var b=document.getElementById("couple").getBoundingClientRect().bottom;cue.style.top=Math.round(Math.min(b,window.innerHeight)-cue.offsetHeight-16)+"px"}cue.classList.toggle("on",on)}
+  window.addEventListener("resize",cueCheck);
+  window.addEventListener("scroll",cueCheck,{passive:true});
+  cue.addEventListener("click",function(){cue.classList.remove("on");document.getElementById("story").scrollIntoView({behavior:"smooth",block:"start"})});
   function startFilm(){
     film.addEventListener("playing",function(){intro.classList.add("playing");clearTimeout(timer);timer=setTimeout(finish,((film.duration||10)*1000)+900)},{once:true});
     film.addEventListener("ended",function(){setTimeout(finish,200)});
@@ -180,6 +191,32 @@ const EXTRA_CSS = `
 .fam-r span{display:block}
 .rsvp-list{margin-top:14px}
 .rsvp-list .rsvp-name{margin-top:8px;font-size:22px}
+
+/* ── 5 Dec revision (client) ── */
+/* the first slide: an animated "scroll to explore" cue at the foot of the screen; a tap takes the guest to the next
+   section, and it fades away as soon as they scroll */
+.cue{position:fixed;z-index:30;left:50%;top:calc(100% - 84px);white-space:nowrap;transform:translate(-50%,8px);display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 20px 6px;border:1px solid rgba(243,213,150,.55);border-radius:999px;background:rgba(42,6,17,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 6px 22px rgba(0,0,0,.35),0 0 18px rgba(243,213,150,.12);color:var(--gold);font-family:var(--caps);font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s ease;-webkit-tap-highlight-color:transparent}
+.cue span{padding-left:.3em;text-shadow:0 1px 2px rgba(20,0,6,.6)}
+.cue svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:cueBob 1.8s ease-in-out infinite}
+.cue svg path:last-child{opacity:.55}
+.cue.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.cue:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes cueBob{0%,100%{transform:translateY(-2px);opacity:.75}50%{transform:translateY(4px);opacity:1}}
+/* the Reception: the same card, lit by a soft burgundy-and-gold halo that breathes slowly; its calendar link a gold pill */
+.ev--hl .ev-b{border-color:rgba(243,213,150,.75);background:linear-gradient(180deg,rgba(125,26,55,.55),rgba(74,16,34,.45));box-shadow:0 0 0 1px rgba(243,213,150,.18),0 0 22px rgba(176,44,78,.45),0 0 44px rgba(243,213,150,.14);animation:recGlow 4.2s ease-in-out infinite}
+.ev--hl .ev-ic{border-color:#f3d596;box-shadow:0 0 0 4px rgba(58,11,24,.9),0 0 18px rgba(243,213,150,.5),0 0 34px rgba(176,44,78,.55);animation:recHalo 4.2s ease-in-out infinite}
+.ev--hl .ev-cal:not(.ev-map){padding:6px 14px 5px;border:1px solid rgba(243,213,150,.85);border-radius:999px;background:linear-gradient(90deg,rgba(247,220,156,.2),rgba(226,184,102,.12));color:#fff1d6;box-shadow:0 0 14px rgba(243,213,150,.3),0 0 22px rgba(176,44,78,.35);animation:recHalo 4.2s ease-in-out infinite}
+@keyframes recGlow{0%,100%{box-shadow:0 0 0 1px rgba(243,213,150,.18),0 0 18px rgba(176,44,78,.38),0 0 36px rgba(243,213,150,.1)}50%{box-shadow:0 0 0 1px rgba(243,213,150,.3),0 0 28px rgba(176,44,78,.55),0 0 54px rgba(243,213,150,.2)}}
+@keyframes recHalo{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+/* the gallery: landscape photographs whole (3:2), never cropped to the portrait frame */
+.gal{align-items:center}
+.g-item.wide{flex-basis:92%}
+.g-btn .wide img,.g-item.wide .g-btn img{aspect-ratio:3/2}
+/* the closing words on the thank-you page */
+.closing{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2cqw}
+.closing .cl-msg{font-family:var(--serif);font-style:italic;font-weight:600;font-size:4.6cqw;line-height:1.22;color:#fbe9cc;text-shadow:0 1px 3px rgba(30,0,8,.6)}
+.closing .cl-from{font-family:var(--script);font-size:5.7cqw;line-height:1.15;white-space:nowrap;color:var(--gold);text-shadow:0 0 .22em rgba(255,214,150,.3),0 2px 3px rgba(30,0,8,.5)}
+@media (prefers-reduced-motion:reduce){.cue svg,.ev--hl .ev-b,.ev--hl .ev-ic,.ev--hl .ev-cal{animation:none}}
 `;
 
 const invoc = '॥ श्री गणेशाय नमः ॥';
@@ -245,7 +282,7 @@ const html = `<!doctype html>
     <p class="kicker reveal">Wedding Invitation</p>
     <h2 class="h2 reveal" id="story-h">${esc(GROOM.short)} &amp; ${esc(BRIDE.short)}</h2>
     ${ORN}
-    <div class="arch reveal"><img src="assets/${PHOTOS[0].id}.webp?v=${V}" alt="${esc(PHOTOS[0].alt)}" style="object-position:50% 50%" loading="lazy" width="960" height="1280"></div>
+    <div class="arch reveal"><img src="assets/${PHOTOS[0].id}.webp?v=${V}" alt="${esc(PHOTOS[0].alt)}" style="object-position:50% 50%" loading="lazy" width="${PHOTOS[0].w}" height="${PHOTOS[0].h}"></div>
     <p class="lead letter reveal">Dear Sir/Madam,</p>
     <p class="lead letter reveal" style="margin-top:10px">We cordially invite your august presence with great pleasure on the auspicious occasion of the wedding ceremony of our elder son,</p>
     <p class="names full reveal">${esc(GROOM.full)}<small>(${esc(GROOM.short)})</small><span class="amp">with</span>${esc(BRIDE.full)}<small>(${esc(BRIDE.short)})</small></p>
@@ -323,9 +360,13 @@ const html = `<!doctype html>
 
   <section class="plate" id="thanks" aria-label="Thank you">
     <img src="assets/thanks-page.webp" alt="With all our love. Thank you for being a part of our special journey." width="1031" height="2401" loading="lazy">
-    <div class="slot caps rise" style="left:14.556%;top:60.125%;width:70.888%;height:3.000%;--fs:3.639cqw;">With love, both families</div>
+    <div class="closing" style="left:12%;top:60.3%;width:76%;height:8.6%">
+      <p class="cl-msg">With love and anticipation,<br>we await your presence</p>
+      <p class="cl-from">Pratik, Swastik &amp; Abhilash</p>
+    </div>
   </section>
 </main>
+<button class="cue" id="cue" type="button" aria-label="Scroll to explore the invitation"><span>Scroll to explore</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8l6 6 6-6"/><path d="M6 13l6 6 6-6"/></svg></button>
 ${MUSIC ? `
 <button class="mute" id="mute" type="button" aria-label="Pause music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>` : ''}
 <div class="box" id="box" role="dialog" aria-label="Photo"><img alt=""><button type="button" class="x" aria-label="Close">&times;</button><button type="button" class="nav prev" aria-label="Previous photo">&#8249;</button><button type="button" class="nav next" aria-label="Next photo">&#8250;</button></div>
