@@ -55,19 +55,20 @@ export const config = {
     { key: 'finale',      enabled: true },
   ],
 
-  /* the design's opening film; the client's song starts on the same tap (4 Dec), so the film's own soundtrack is off */
+  /* the design's opening film with its music (as on the Sikh Heritage Sage page; started inside the tap so it plays on
+     every phone and laptop); the client's song follows from the first slide */
   intro: {
     video: 'assets/intro-video.mp4',
     poster: 'assets/intro-poster.jpeg',
-    soundtrack: null,   // one sound only: the song starts with the opening tap
+    soundtrack: 'assets/Audio/intro-soundtrack.mp3',   // the design's opening music (4.2 s), as MP3: plays on iOS, Android and desktop
     playSeconds: 4,
     tapLabel: 'Tap to open',
     skipLabel: 'Skip',
     loadingLabel: 'Opening',
   },
 
-  /* the client's song (4 Dec 2026), as supplied; it starts with the first slide: on load where the browser allows,
-     otherwise on the opening tap */
+  /* the client's song (4 Dec 2026), as supplied; unlocked by the opening tap, it starts as the film hands over to the
+     first slide and plays on */
   music: {
     enabled: true,
     src: 'assets/Audio/song-2026-12-04.mp3',

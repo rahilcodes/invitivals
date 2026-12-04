@@ -59,12 +59,16 @@ export function mount(root, ctx) {
     gate.disabled = true;
     node.classList.add('is-playing');
     if (navigator.vibrate) navigator.vibrate(12);
-    if (music && music.play) music.play();                   // Arshleen & Manbir (4 Dec): the song starts here, with the first slide, inside the tap
+    /* Arshleen & Manbir (4 Dec): the film's music starts HERE, inside the tap — iPhone and Android allow sound only within
+       the gesture itself, so waiting for the film's first frame could leave it silent; the song is unlocked in the same tap
+       and starts the moment the film hands over to the first slide (ctx.onOpen), so the two never overlap */
+    if (track) { try { track.currentTime = 0; } catch {} const tp = track.play(); if (tp && tp.catch) tp.catch(() => { /* a silent opening is still an opening */ }); }
+    if (music && music.prime) music.prime();
     if (reduced || video.error) { dissolve(); return; }
     video.addEventListener('playing', () => {
       playing = true;
       node.classList.remove('is-loading'); node.classList.add('is-rolling');
-      if (track) { try { track.currentTime = 0; } catch {} track.play().catch(() => { /* a silent opening is still an opening */ }); }
+      if (track) { try { track.currentTime = 0; } catch {} if (track.paused) track.play().catch(() => {}); }   // in step with the first frame
       setTimeout(() => skip.classList.add('is-shown'), 900);
       limitTimer = setTimeout(finish, limit * 1000 + 60);  // the clock: exactly the configured seconds from the first frame
     }, { once: true });
@@ -74,7 +78,6 @@ export function mount(root, ctx) {
     video.addEventListener('stalled', () => { if (!playing) dissolve(); }, { once: true });
     if (video.readyState < 3) node.classList.add('is-loading');
     try { video.currentTime = 0; } catch { /* first frame already */ }
-    if (track) track.load();
     const p = video.play();
     if (p && p.catch) p.catch(dissolve);
     slowTimer = setTimeout(() => { if (!playing) dissolve(); }, 3500);

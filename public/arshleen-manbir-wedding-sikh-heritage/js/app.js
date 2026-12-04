@@ -73,7 +73,6 @@ function boot() {
   const when = makeWhen(config.site);
   const music = createMusic(config.music, { onBlocked: () => toast(config.music.hint || 'Tap ♪ to play the music') });
   applyHead(config.site, w);
-  if (music.tryAutoplay) music.tryAutoplay();        // Arshleen & Manbir (4 Dec): the song from the first slide where the browser allows
   root.appendChild(goldDefs());
 
   const order = (config.sections || []).filter((s) => s.enabled !== false).map((s) => s.key);
