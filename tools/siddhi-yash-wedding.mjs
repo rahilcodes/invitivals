@@ -441,7 +441,7 @@ const photo = `
       <img class="bg" src="assets/bg/p4.webp" alt="" width="941" height="1672" loading="lazy" decoding="async">
       ${P4BELLS}
       <div class="flow" style="--top:24;--side:14">
-        <h2 class="script script--md rise">A Beautiful Journey</h2>
+        <h2 class="script script--md rise">are tying the knot</h2>
         ${GARLAND(18, '.15s')}
         <figure class="frame frame--couple pop" style="--d:.3s"><span class="ph"><img src="assets/el/couple.webp" alt="Siddhi and Yash, forehead to forehead, before the board from their engagement with their childhood photograph: These kids said yes to each other" width="1000" height="1500" loading="lazy" decoding="async"></span></figure>
       </div>
@@ -556,7 +556,9 @@ const end = `
     </div>
   </section>`;
 
-/* RSVP (client, 4 Dec 2026): name + Joyfully Accept / Regretfully Decline, stored by rsvp.php (js/rsvp.js sends it);
+/* RSVP (client, 4 Dec 2026; wording of 5 Dec): name + "Are you coming?" with two answers that BOTH mean attending —
+   "Yes, I am." (response "yes-i-am") and "Yes I will definitely be there" (response "definitely"); stored by rsvp.php as
+   attending "yes" plus the exact answer (js/rsvp.js sends it);
    then Warm Wishes: one button straight into WhatsApp with the family's number and a message the guest can edit */
 const WA_NUMBER = '917073720488';
 const WA_TEXT = 'Congratulations, Siddhi & Yash! Wishing you both a lifetime of love, happiness and togetherness.';
@@ -574,9 +576,9 @@ const rsvp = `
           <label class="rsvp__label" for="rsvpName">Guest Name</label>
           <input class="rsvp__input" id="rsvpName" name="name" autocomplete="name" maxlength="80" placeholder="Your full name" required>
           <fieldset class="rsvp__choice">
-            <legend class="rsvp__label">Attendance</legend>
-            <label class="rsvp__opt"><input type="radio" name="attending" value="yes" required><span>Joyfully Accept</span></label>
-            <label class="rsvp__opt"><input type="radio" name="attending" value="no"><span>Regretfully Decline</span></label>
+            <legend class="rsvp__label">Are you coming?</legend>
+            <label class="rsvp__opt"><input type="radio" name="response" value="yes-i-am" required><span>Yes, I am.</span></label>
+            <label class="rsvp__opt"><input type="radio" name="response" value="definitely"><span>Yes I will definitely be there</span></label>
           </fieldset>
           <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button class="maps rsvp__send" type="submit" id="rsvpSend"><span>Submit RSVP</span></button>
@@ -611,20 +613,18 @@ if (form) {
     e.preventDefault();
     if (busy) return;
     const name = form.elements.name.value.trim().replace(/\\s+/g, ' ');
-    const choice = form.querySelector('input[name="attending"]:checked');
+    const choice = form.querySelector('input[name="response"]:checked');
     if (name.length < 2) { say('Please enter your name.'); form.elements.name.focus(); return; }
-    if (!choice) { say('Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    if (!choice) { say('Please choose one of the two answers.'); return; }
     busy = true; send.disabled = true; form.classList.add('is-busy'); say('Sending…');
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch('rsvp.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
-        body: JSON.stringify({ invitation: 'siddhi-yash-wedding', name, attending: choice.value, website: form.elements.website.value }) });
+        body: JSON.stringify({ invitation: 'siddhi-yash-wedding', name, attending: 'yes', response: choice.value, website: form.elements.website.value }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'Your reply could not be sent just now. Please try again.');
-      thanks.innerHTML = choice.value === 'yes'
-        ? \`Thank you, \${esc(name)}! Your RSVP has been received — we can't wait to celebrate with you.\`
-        : \`Thank you, \${esc(name)}. Your RSVP has been received — you will be missed, and in our hearts.\`;
-      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
+      thanks.innerHTML = \`Thank you, \${esc(name)}! Your RSVP has been received — we can't wait to celebrate with you.\`;
+      say(''); form.hidden = true; form.style.display = 'none'; thanks.hidden = false; thanks.focus({ preventScroll: true });
     } catch (err) {
       say(err.name === 'AbortError' || err instanceof TypeError ? 'No connection just now. Please check your internet and try again.' : err.message);
     } finally { clearTimeout(timer); busy = false; send.disabled = false; form.classList.remove('is-busy'); }
@@ -689,7 +689,7 @@ ${PAGES.join('\n')}
 ${SHEET}
 <noscript><p style="padding:40px 24px;text-align:center;font-family:Georgia,serif;color:#5a3a30">Please enable JavaScript to open this invitation.</p></noscript>
 <script type="module" src="js/app.js?v=${V}"></script>
-<script type="module" src="js/rsvp.js?v=${V}"></script>
+<script type="module" src="js/rsvp.js?v=${V + 1}"></script>
 </body>
 </html>
 `;

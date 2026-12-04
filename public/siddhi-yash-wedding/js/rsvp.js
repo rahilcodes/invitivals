@@ -11,20 +11,18 @@ if (form) {
     e.preventDefault();
     if (busy) return;
     const name = form.elements.name.value.trim().replace(/\s+/g, ' ');
-    const choice = form.querySelector('input[name="attending"]:checked');
+    const choice = form.querySelector('input[name="response"]:checked');
     if (name.length < 2) { say('Please enter your name.'); form.elements.name.focus(); return; }
-    if (!choice) { say('Please choose Joyfully Accept or Regretfully Decline.'); return; }
+    if (!choice) { say('Please choose one of the two answers.'); return; }
     busy = true; send.disabled = true; form.classList.add('is-busy'); say('Sending…');
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch('rsvp.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
-        body: JSON.stringify({ invitation: 'siddhi-yash-wedding', name, attending: choice.value, website: form.elements.website.value }) });
+        body: JSON.stringify({ invitation: 'siddhi-yash-wedding', name, attending: 'yes', response: choice.value, website: form.elements.website.value }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || 'Your reply could not be sent just now. Please try again.');
-      thanks.innerHTML = choice.value === 'yes'
-        ? `Thank you, ${esc(name)}! Your RSVP has been received — we can't wait to celebrate with you.`
-        : `Thank you, ${esc(name)}. Your RSVP has been received — you will be missed, and in our hearts.`;
-      form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
+      thanks.innerHTML = `Thank you, ${esc(name)}! Your RSVP has been received — we can't wait to celebrate with you.`;
+      say(''); form.hidden = true; form.style.display = 'none'; thanks.hidden = false; thanks.focus({ preventScroll: true });
     } catch (err) {
       say(err.name === 'AbortError' || err instanceof TypeError ? 'No connection just now. Please check your internet and try again.' : err.message);
     } finally { clearTimeout(timer); busy = false; send.disabled = false; form.classList.remove('is-busy'); }
