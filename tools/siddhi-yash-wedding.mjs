@@ -194,6 +194,11 @@ const CSS = `
 .rsvp__thanks { margin-top: calc(var(--cq) * 2); }
 .rsvp__thanks:focus { outline: none; }
 #p-rsvp .bless-sep { margin: calc(var(--cq) * 6) 0 calc(var(--cq) * 4); }
+/* the couple's names (client, 4 Dec 2026: the script's S was hard to read): an elegant, crystal-clear invitation serif,
+   Playfair Display italic, in the same maroon, on the cover and the blessings page; every other heading keeps the script */
+.nm { font-family: 'Playfair Display', var(--serif); font-style: italic; font-weight: 500; letter-spacing: .01em; }
+.couple-names .script--xl.nm { font-size: calc(var(--cq) * 12.2); line-height: 1.22; }
+.pair .script.nm { font-size: calc(var(--cq) * 8.4); line-height: 1.3; }
 /* the last page: "Thank You" in the painted arch */
 .thanks { font-family: var(--script); color: var(--maroon); font-size: calc(var(--cq) * 10.4); line-height: 1.1; white-space: nowrap; }
 `;
@@ -371,9 +376,9 @@ const cover = `
         <img class="logo pop" style="--w:54;--d:.5s" src="assets/el/logo.webp" alt="The couple's logo: the letters Y and S in a blue ring with flowers, mountains, the sea, a Royal Enfield motorcycle and #SiddhisaidYass" width="900" height="900" decoding="async">
         <p class="caps caps--sm gap-s rise" style="--d:.7s">The Wedding of</p>
         <h1 class="couple-names">
-          <span class="script script--xl rise" style="--d:.85s">Siddhi</span>
+          <span class="script script--xl nm rise" style="--d:.85s">Siddhi</span>
           <span class="amp rise" style="--d:1s" aria-label="and"><span class="amp__line" aria-hidden="true"></span><span class="amp__and" aria-hidden="true">&amp;</span><span class="amp__line" aria-hidden="true"></span></span>
-          <span class="script script--xl rise" style="--d:1.15s">Yash</span>
+          <span class="script script--xl nm rise" style="--d:1.15s">Yash</span>
         </h1>
         ${GARLAND(18, '1.3s', '')}
         <p class="datebar rise" style="--d:1.45s">5 – 9 January 2027<small>Bijainagar</small></p>
@@ -423,7 +428,7 @@ const blessings = `
         </div>`).join('')}
         <div class="pair rise" style="--d:.2s">
           <p class="caps caps--sm">Bride &amp; Groom</p>
-          <p class="script script--lg">Siddhi <span>&amp;</span> Yash</p>
+          <p class="script script--lg nm">Siddhi <span>&amp;</span> Yash</p>
         </div>
       </div>
     </div>
@@ -660,7 +665,7 @@ const html = `<!DOCTYPE html>
 <link rel="modulepreload" href="js/app.js?v=${V}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@1,500;1,600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/invite.css?v=${V}">
 </head>
 <body class="is-closed">

@@ -394,5 +394,10 @@ p, h1, h2, h3 { margin: 0; }
 .rsvp__thanks { margin-top: calc(var(--cq) * 2); }
 .rsvp__thanks:focus { outline: none; }
 #p-rsvp .bless-sep { margin: calc(var(--cq) * 6) 0 calc(var(--cq) * 4); }
+/* the couple's names (client, 4 Dec 2026: the script's S was hard to read): an elegant, crystal-clear invitation serif,
+   Playfair Display italic, in the same maroon, on the cover and the blessings page; every other heading keeps the script */
+.nm { font-family: 'Playfair Display', var(--serif); font-style: italic; font-weight: 500; letter-spacing: .01em; }
+.couple-names .script--xl.nm { font-size: calc(var(--cq) * 12.2); line-height: 1.22; }
+.pair .script.nm { font-size: calc(var(--cq) * 8.4); line-height: 1.3; }
 /* the last page: "Thank You" in the painted arch */
 .thanks { font-family: var(--script); color: var(--maroon); font-size: calc(var(--cq) * 10.4); line-height: 1.1; white-space: nowrap; }
