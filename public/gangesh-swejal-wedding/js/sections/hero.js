@@ -28,6 +28,6 @@ export const HeroSection = (cfg) => `
       </p>
     </div>
     <div class="hero-couple-wrap" data-parallax="0.05">${WeddingCouple({ cls: 'hero-couple', eager: true })}</div>
-    <a class="scroll-cue" href="#welcome" aria-label="Scroll to the invitation"><span>Scroll</span><i></i></a>
+    <a class="scroll-cue" href="#welcome" aria-label="Scroll to the invitation"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></a>
   </div>
 </section>`;
