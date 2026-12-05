@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:20270305T060000Z-sagan-ring-ceremony-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261205T213422Z
+DTSTART:20270305T060000Z
+DTEND:20270305T060000Z
+SUMMARY:Sagan & Ring Ceremony — Ishmeet & Sukhbir
+DESCRIPTION:11:30 a.m. onwards · Ishmeet Kaur & Sukhbir Singh
+LOCATION:Golden Western Villa\, Bypass Vallah\, Amritsar – 143501
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sagan & Ring Ceremony — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+END:VCALENDAR

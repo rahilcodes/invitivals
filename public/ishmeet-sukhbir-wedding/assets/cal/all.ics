@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:20270305T060000Z-sagan-ring-ceremony-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261205T213422Z
+DTSTART:20270305T060000Z
+DTEND:20270305T060000Z
+SUMMARY:Sagan & Ring Ceremony — Ishmeet & Sukhbir
+DESCRIPTION:11:30 a.m. onwards · Ishmeet Kaur & Sukhbir Singh
+LOCATION:Golden Western Villa\, Bypass Vallah\, Amritsar – 143501
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sagan & Ring Ceremony — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307T040000Z-reception-of-barat-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261205T213422Z
+DTSTART:20270307T040000Z
+DTEND:20270307T040000Z
+SUMMARY:Reception of Barat — Ishmeet & Sukhbir
+DESCRIPTION:9:30 a.m. · Ishmeet Kaur & Sukhbir Singh
+LOCATION:Festyn Royale\, Majitha - Verka Bypass\, Amritsar – 143001
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Reception of Barat — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307T053000Z-anand-karaj-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261205T213422Z
+DTSTART:20270307T053000Z
+DTEND:20270307T053000Z
+SUMMARY:Anand Karaj — Ishmeet & Sukhbir
+DESCRIPTION:11:00 a.m. · Ishmeet Kaur & Sukhbir Singh
+LOCATION:Gurudwara Chhevin Patshahi\, Ranjit Avenue\, Amritsar – 143001
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Anand Karaj — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307T110000Z-doli-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261205T213422Z
+DTSTART:20270307T110000Z
+DTEND:20270307T110000Z
+SUMMARY:Doli — Ishmeet & Sukhbir
+DESCRIPTION:4:30 p.m. · Ishmeet Kaur & Sukhbir Singh
+LOCATION:
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Doli — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+END:VCALENDAR

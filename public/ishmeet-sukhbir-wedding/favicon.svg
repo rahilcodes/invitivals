@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Sikh Heritage Sage: olive ground, a faint sandstone ring, the Khanda drawn in antique-gold line -->
+  <rect width="100" height="100" rx="18" fill="#59664C"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#C4A987" stroke-width="1.4" opacity=".5"/>
+  <g fill="none" stroke="#D9B86A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- chakkar -->
+    <circle cx="50" cy="50" r="15.5"/>
+    <!-- central double-edged khanda: broad blade, crossguard, grip, pommel -->
+    <path d="M50 12 L58 30 L54 63 L46 63 L42 30 Z"/>
+    <path d="M50 20 V60" stroke-width="1.6"/>
+    <path d="M41 66 H59"/>
+    <path d="M50 66 V75"/>
+    <circle cx="50" cy="79" r="3"/>
+    <!-- two kirpans, blades curving outward, hilts crossing at the base -->
+    <path d="M33 82 C16 70 14 44 31 30"/>
+    <path d="M67 82 C84 70 86 44 69 30"/>
+    <path d="M31 30 L36 27 M69 30 L64 27" stroke-width="2.4"/>
+    <path d="M33 82 L27 89 M67 82 L73 89"/>
+    <path d="M29 78 L37 86 M71 78 L63 86" stroke-width="2.4"/>
+  </g>
+</svg>
