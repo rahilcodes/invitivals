@@ -1,0 +1,60 @@
+/* Lubna Kaiser & Sahebzada Mir Azeem Ali Khan — Nikah invitation: link preview + cache-busting.
+ *
+ *   node --experimental-websocket tools/lubna-azeem-nikah/build.mjs        after any change to the page
+ *
+ * 1. renders tools/lubna-azeem-nikah/og.html (1200 × 630) with headless Chrome → public/lubna-azeem-nikah/assets/og.jpg
+ *    (skip with --no-og);
+ * 2. stamps ?v=<md5> on css/nikah.css, js/nikah.js and the og:image / twitter:image URLs in index.html, so phones and
+ *    WhatsApp fetch the new files;
+ * 3. checks: names and dates present and spelled as supplied, no secret file next to the page is referenced. */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import sharp from 'sharp';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const PAGE = path.join(ROOT, 'public', 'lubna-azeem-nikah');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const md5 = (f) => crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+
+if (!process.argv.includes('--no-og')) {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'la-og-')), port = 9700 + Math.floor(Math.random() * 90);
+  const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${port}`, '--remote-allow-origins=*', `--user-data-dir=${work}`, '--hide-scrollbars', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
+  try {
+    let t; for (let i = 0; i < 40 && !t; i++) { await sleep(250); try { t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === 'page'); } catch {} }
+    const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
+    let id = 0; const pend = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d.result || d); pend.delete(d.id); } };
+    const send = (method, params = {}) => new Promise((r) => { pend.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+    await send('Page.enable'); await send('Runtime.enable');
+    await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', { url: pathToFileURL(path.join(ROOT, 'tools', 'lubna-azeem-nikah', 'og.html')).href });
+    await sleep(1500);
+    await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => 0))))', awaitPromise: true });
+    await sleep(400);
+    const s = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 } });
+    const jpg = await sharp(Buffer.from(s.data, 'base64')).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
+    fs.writeFileSync(path.join(PAGE, 'assets', 'og.jpg'), jpg);
+    console.log(`✓ assets/og.jpg 1200x630 ${(jpg.length / 1024).toFixed(0)} KB`);
+  } finally { chrome.kill(); }
+}
+
+let html = fs.readFileSync(path.join(PAGE, 'index.html'), 'utf8');
+html = html.replace(/css\/nikah\.css\?v=[^"]*/, 'css/nikah.css?v=' + md5(path.join(PAGE, 'css', 'nikah.css')))
+  .replace(/js\/nikah\.js\?v=[^"]*/, 'js/nikah.js?v=' + md5(path.join(PAGE, 'js', 'nikah.js')))
+  .replace(/assets\/og\.jpg\?v=[^"]*/g, 'assets/og.jpg?v=' + md5(path.join(PAGE, 'assets', 'og.jpg')));
+fs.writeFileSync(path.join(PAGE, 'index.html'), html);
+
+const must = ['Lubna Kaiser', 'B.Tech in Information Technology', 'Sahebzada Mir Azeem Ali&nbsp;Khan', 'MGBM (London, United Kingdom)',
+  'S/o Mr. Sahebzada Mir Hashmat Ali Khan Sahab', 'Late Mrs. &amp; Mr. Mohammed Abdul Aziz Sahab', 'Mrs. &amp; Mr. Mohammed Jahangir Baba',
+  'Thursday, 24 December 2026', '14th Rajab-ul-Murajjab 1448 H', 'After Namaz-e-Asar', 'Nikah after Namaz-e-Asar', 'Insha Allah', 'Jama Masjid',
+  'Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad', 'Dinner at 9:00 PM', 'Minerva Garden Function Hall',
+  'Garden Street, Sagar Road, Champapet, Hyderabad', 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5', 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+  'In the Name of Allah, the Most Beneficent, the Most Merciful.'];
+const missing = must.filter((s) => !html.includes(s));
+if (missing.length) throw new Error('index.html is missing: ' + missing.join(' | '));
+if (/secret/i.test(html) || /CSSV|JSV|OGV/.test(html)) throw new Error('index.html still has a placeholder or mentions a secret');
+console.log('✓ index.html: versions stamped, every supplied name, date, time, venue and address present');
