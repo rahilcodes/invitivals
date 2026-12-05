@@ -1,0 +1,17 @@
+# /admin/nikah-lubna-azeem-duas/: only index.php and export/index.php are reachable, and both answer 404 without the key
+# in the link (?k=…); the helper and the key file are closed to the web. Never indexed, never cached.
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(_lib\.php|key\.secret\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-store, private"
+  Header set Referrer-Policy "no-referrer"
+</IfModule>
