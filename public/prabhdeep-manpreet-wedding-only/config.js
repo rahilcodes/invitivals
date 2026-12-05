@@ -4,7 +4,7 @@
    its religious art or wording is used), with the client's details taken from the two earlier pages
    (public/prabhdeep-manpreet-sangeet and public/prabhdeep-manpreet-wedding, never edited) and the corrections of
    5 Dec: the surname is SABARWAL, the groom's mother is Sardarni Shashi Sabarwal, the Sangeet's hosts are
-   Sardar Manjit Singh & Sardarni Ekta Kaur. Its sister page with the Sangeet:
+   Sardar Manjit Singh & Sardarni Ekta Kaur. Its sister link, the Sangeet ONLY since the 5 Dec revision:
    public/prabhdeep-manpreet-sangeet-and-wedding, where the engine (js/, css/) is edited — the tool copies it here.
    Fixes to shared details go in both config.js files.
 
@@ -28,6 +28,8 @@ export const config = {
   title: 'Prabhdeep Kaur & Manpreet Singh Sabarwal · Wedding Invitation',
   description: 'With the grace of Waheguru — the wedding of Prabhdeep Kaur & Manpreet Singh Sabarwal: the Anand Karaj on Sunday 24 January 2027, 10:30 AM, at Gurudwara Sant Kutia, Kolkata.',
   ogDescription: 'Anand Karaj · Sunday 24 January 2027, 10:30 AM · Gurudwara Sant Kutia, Kolkata. Tap to open the invitation.',
+  /* the link preview (tools/prabhdeep-manpreet-sikh.mjs draws it): the occasion, the date and the place */
+  og: { occasion: 'The Wedding', sub: 'Anand Karaj', date: 'Sunday · 24 January 2027', place: 'Kolkata' },
 
   /* the bride's family invites: her name stands first everywhere */
   couple: { bride: 'Prabhdeep Kaur', groom: 'Manpreet Singh Sabarwal', brideShort: 'Prabhdeep', groomShort: 'Manpreet' },

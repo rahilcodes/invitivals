@@ -177,11 +177,17 @@ a.sd-btn .ico { color: var(--burgundy); }
 /* the Sangeet's invitation above its programme */
 .panel-intro { margin: 0 0 3cqw; padding: 0 1cqw 3cqw; border-bottom: 1px solid rgba(201, 162, 79, .6); text-align: center; font-style: italic; font-size: 3.2cqw; line-height: 1.45; color: var(--ink); }
 .fn-sub { display: block; margin: -.2cqw 0 .8cqw; font-size: 2.6cqw; line-height: 1.2; color: var(--burgundy); }
+/* the closing as one panel (5 Dec revision): a soft ivory card with a fine gold double rule, centred on the page, behind
+   every word of the closing and the contacts */
+.s.z-panel { border-radius: 4cqw; background: radial-gradient(120% 90% at 50% 40%, rgba(255, 250, 240, .9), rgba(250, 238, 218, .82)); border: 1px solid rgba(201, 162, 79, .75); box-sizing: border-box; box-shadow: 0 1.6cqw 4cqw rgba(84, 44, 16, .18); }
+.s.z-panel::before { content: ""; position: absolute; inset: 1.3cqw; border-radius: 3cqw; border: 1px solid rgba(201, 162, 79, .45); pointer-events: none; }
 /* the closing's contacts: a call button for each person */
 .z-contacts { display: flex; flex-direction: column; align-items: center; gap: 1.6cqw; pointer-events: auto; text-align: center; }
 .z-contacts p { margin: 0; font-weight: 700; font-size: 2.1cqw; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; color: var(--ink-soft); }
-.z-people { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.2cqw; }
-.z-people a { display: flex; flex-direction: column; align-items: center; min-width: 26cqw; padding: 1.6cqw 3cqw; border-radius: 99px; text-decoration: none; color: var(--cream);
+/* two buttons of one size, side by side; stacked (still one size) where the page is too narrow for both */
+.z-people { display: grid; grid-template-columns: repeat(2, 30cqw); justify-content: center; gap: 2.6cqw; }
+@container (max-width: 330px) { .z-people { grid-template-columns: 46cqw; gap: 2cqw; } }
+.z-people a { display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 9.6cqw; padding: 1.6cqw 2.4cqw; border-radius: 99px; text-decoration: none; color: var(--cream);
   background: linear-gradient(180deg, #8a2430, #5e1420); box-shadow: 0 0 0 .45cqw rgba(252, 243, 228, .9), 0 0 0 .7cqw rgba(201, 162, 79, .95), 0 1cqw 2cqw rgba(84, 44, 16, .25); transition: transform .2s ease, filter .2s ease; }
 .z-people a:active { transform: scale(.97); }
 @media (hover: hover) { .z-people a:hover { filter: brightness(1.08); } }

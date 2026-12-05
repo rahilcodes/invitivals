@@ -20,10 +20,11 @@ art.plate1 = { px: cover.px };
 }
 
 Object.assign(art, {
-  /* the Gurbani page on plate 7 (the gold frame, axis 50 %, clear between y ≈ 22–66 % and x ≈ 26–74 %) */
-  'g-khanda': { x: 43.5, y: 24.6, w: 13, h: 7.6 },
-  'g-lines': { x: 23, y: 34.0, w: 54, h: 22 },
-  'g-rule': { x: 40.7, y: 58.4, w: 18.597, h: 1.794 },
+  /* the Gurbani page on plate 7 (the gold frame, axis 50 %; its opening runs from under the crown ≈ 15 % to the
+     foot's point ≈ 84 %, middle ≈ 49 %): Khanda, Shabad and rule centred on that middle (5 Dec revision) */
+  'g-khanda': { x: 43.5, y: 31.1, w: 13, h: 7.6 },
+  'g-lines': { x: 23, y: 40.5, w: 54, h: 22 },
+  'g-rule': { x: 40.7, y: 64.9, w: 18.597, h: 1.794 },
 
   /* the family's invitation on the upper half of plate 8 (the page shows 0–50 %): eyebrow, Khanda, the words, the couple */
   'i-eyebrow': { x: 12, y: 6.8, w: 76, h: 4.4 },
@@ -33,24 +34,27 @@ Object.assign(art, {
   'i-with': { x: 35, y: 34.6, w: 30, h: 2.0 },
   'i-groom': { x: 10, y: 37.2, w: 80, h: 3.5 },
 
-  /* the Bride and Groom pages on plate 7 (the frame's clear middle x ≈ 28–72 %, y ≈ 22–66 %); the Groom's
-     mirrors the plate and these boxes. `…2`: a name set on two lines, everything below it moved down */
-  'fam-label': { x: 20, y: 25.4, w: 60, h: 5.2 },
-  'fam-rule1': { x: 40.7, y: 31.0, w: 18.597, h: 1.794 },
-  'fam-name': { x: 15, y: 33.6, w: 70, h: 4.6 },
-  'fam-parents': { x: 20, y: 39.4, w: 60, h: 5.2 },
-  'fam-rule2': { x: 39.5, y: 46.0, w: 21, h: 2.87 },
-  'fam-elders-k': { x: 22, y: 50.0, w: 56, h: 2.3 },
-  'fam-elders': { x: 20, y: 52.8, w: 60, h: 5.2 },
-  'fam-khanda': { x: 45, y: 46.4, w: 10, h: 5.8 },
-  'fam-name2': { x: 15, y: 33.4, w: 70, h: 8.0 },
-  'fam-parents2': { x: 20, y: 42.6, w: 60, h: 7.8 },
-  'fam-khanda2': { x: 45, y: 52.2, w: 10, h: 5.8 },
+  /* the Bride and Groom pages on plate 7: each composition centred in the frame's opening (axis 50 %, middle ≈ 49 %;
+     5 Dec revision: the whole block moved down 7 % of the plate, nothing inside it changed); the Groom's mirrors the
+     plate and these boxes. `…2`: a name set on two lines, everything below it moved down */
+  'fam-label': { x: 20, y: 32.4, w: 60, h: 5.2 },
+  'fam-rule1': { x: 40.7, y: 38.0, w: 18.597, h: 1.794 },
+  'fam-name': { x: 15, y: 40.6, w: 70, h: 4.6 },
+  'fam-parents': { x: 20, y: 46.4, w: 60, h: 5.2 },
+  'fam-rule2': { x: 39.5, y: 53.0, w: 21, h: 2.87 },
+  'fam-elders-k': { x: 22, y: 57.0, w: 56, h: 2.3 },
+  'fam-elders': { x: 20, y: 59.8, w: 60, h: 5.2 },
+  'fam-khanda': { x: 45, y: 53.4, w: 10, h: 5.8 },
+  'fam-name2': { x: 15, y: 40.4, w: 70, h: 8.0 },
+  'fam-parents2': { x: 20, y: 49.6, w: 60, h: 7.8 },
+  'fam-khanda2': { x: 45, y: 59.2, w: 10, h: 5.8 },
 
   /* page 2: the parchment's date, three lines (day, month, year), centred on the paper (its axis 50.37 %) */
   'p2-date3': { x: 35.37, y: 57.6, w: 30, h: 12.6 },
 
-  /* page 3: the programme cards under the plate's painted "Our Functions" — four (Sangeet + wedding) or three */
+  /* page 3: the programme cards under the plate's painted "Our Functions" — three (the wedding) or one (the Sangeet,
+     on a page cut short under it: app.js) */
+  'f-card-1-0': { x: 12, y: 33.0, w: 76, h: 15.0 },
   'f-card-4-0': { x: 12, y: 31.2, w: 76, h: 13.7 },
   'f-card-4-1': { x: 12, y: 46.3, w: 76, h: 13.7 },
   'f-card-4-2': { x: 12, y: 61.4, w: 76, h: 13.7 },
@@ -84,12 +88,15 @@ Object.assign(art, {
   'sd-save': { x: 11.85, y: 53.6, w: 37.8, h: 6.0 },
   'sd-maps': { x: 51.45, y: 53.6, w: 37.8, h: 6.0 },
 
-  /* the closing on plate 8 (the page shows the plate from 26 % down; Page() converts these) */
-  'z-title': { x: 15, y: 34.6, w: 70, h: 8.4 },
-  'z-rule': { x: 31.35, y: 43.6, w: 37.726, h: 2.632 },
+  /* the closing on plate 8 (the page shows the plate from 26 % down; Page() converts these): since the 5 Dec revision
+     one centred panel (z-panel, x 8–92 %) holds the whole composition — heading, rule, words, family, date, Khanda,
+     contacts — so the contact buttons never sit on the flowers; the same sizes as before, even steps between them */
+  'z-panel': { x: 8, y: 31.6, w: 84, h: 48.6 },
+  'z-title': { x: 15, y: 34.0, w: 70, h: 8.4 },
+  'z-rule': { x: 31.35, y: 43.2, w: 37.726, h: 2.632 },
   'z-lines': { x: 14, y: 46.8, w: 72, h: 4.8 },
-  'z-sign': { x: 15, y: 52.6, w: 70, h: 3.4 },
-  'z-date': { x: 30, y: 56.4, w: 40, h: 1.8 },
-  'z-khanda': { x: 46.4, y: 59.0, w: 7.2, h: 4.2 },
-  'z-contacts': { x: 17, y: 64.4, w: 66, h: 11.6 },
+  'z-sign': { x: 15, y: 52.8, w: 70, h: 3.4 },
+  'z-date': { x: 30, y: 57.0, w: 40, h: 1.8 },
+  'z-khanda': { x: 46.4, y: 60.0, w: 7.2, h: 4.2 },
+  'z-contacts': { x: 13, y: 65.4, w: 74, h: 12.4 },
 });

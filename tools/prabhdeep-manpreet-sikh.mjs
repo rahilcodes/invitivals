@@ -1,8 +1,10 @@
 /* Prabhdeep & Manpreet: the two Sikh invitations of 5 Dec 2026 on the Dr. Snehal & Dr. Rushikesh design.
  *
- *   node tools/prabhdeep-manpreet-sikh.mjs        after any change to either config.js, the engine or a client file
+ *   node --experimental-websocket tools/prabhdeep-manpreet-sikh.mjs     after any change to either config.js, the engine
+ *                                                                       or a client file (Chrome draws the link previews)
  *
- *   public/prabhdeep-manpreet-sangeet-and-wedding   the Sangeet + the wedding (the engine is edited HERE)
+ *   public/prabhdeep-manpreet-sangeet-and-wedding   the SANGEET ONLY since the 5 Dec revision (the address kept);
+ *                                                   the engine is edited HERE
  *   public/prabhdeep-manpreet-wedding-only          the wedding only (its own config.js; the engine is copied in)
  *   The client's earlier pages (prabhdeep-manpreet-sangeet / -wedding) and the reference are never touched.
  *
@@ -13,13 +15,16 @@
  *    is used whole (only scaled; never cropped or retouched) as assets/plate1.webp. Until it is there, the design's
  *    own cover, mirrored, stands in and the tool says so loudly. js/cover.js gets the picture's size and where the
  *    words go (COVER below: the arch's axis, where the words start and the line they must stay above, in %);
- * 3. the link preview assets/og.jpg (1200 × 630): the first-slide picture whole in the middle of a soft, blurred
- *    copy of itself; then each page's index.html (title, description, canonical, Open Graph, Twitter);
+ * 3. each page's OWN link preview assets/og.jpg (1200 × 630), drawn from tools/prabhdeep-manpreet-og.html with headless
+ *    Chrome: the first-slide picture whole in a gold arch, and that page's occasion, the names, its date and place
+ *    (config.og); then each page's index.html (title, description, canonical, Open Graph, Twitter);
  * 4. checks: no old spelling (Sabharwal, Shaili), nothing of the reference's couple or Hindu wording, every config's
  *    calendar dates valid, both songs present. */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
+import { spawn } from 'node:child_process';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -34,7 +39,9 @@ const LAVAAN = path.join(PUB, 'prabhdeep-manpreet-wedding', 'assets', 'audio', '
 /* measured on the client's picture of 5 Dec (900 × 1600, a re-render of the design's cover with a Sikh couple): the same
    arch as the design (words on its axis 52.4 %), the turban's plume from ~52 % down on the right. It keeps the design's
    soft patch on the left, so the design's swaying flower sprites are laid over it, as on the reference (sprites: true). */
-const COVER = { axis: 52.4, top: 12.2, bottom: 52, sprites: true };
+/* 5 Dec revision: the whole title block moved down as one (top 12.2 → 14.6 %) so it sits under the arch's crown, centred
+   in the opening above the couple; it still ends above the turban (js/layout.js art["h-end"] ≈ 51.1 % < bottom 52; checked in the QC shots) */
+const COVER = { axis: 52.4, top: 14.6, bottom: 52, sprites: true };
 const STAND_IN = { axis: 52.4, top: 12.2, bottom: 57, sprites: true };   // the design's own cover (arch axis 52.4 %, the couple's heads from ~57 % on the right)
 
 const read = (p) => fs.readFileSync(p);
@@ -66,17 +73,39 @@ for (const dir of [A, B]) {
 if (supplied) console.log('✓ first slide = the client’s picture', path.basename(supplied), `${width}x${height}`);
 else console.log('\n  !!! THE CLIENT’S FIRST-SLIDE PICTURE IS NOT HERE: the design’s own cover stands in.\n  !!! Save it as invites/src/prabhdeep-manpreet-sikh/cover.jpg, set COVER in this tool, run again.\n');
 
-/* 3. the link preview and the pages' heads */
-const og = await sharp(plate).resize(1200, 630, { fit: 'cover', position: 'centre' }).blur(28).modulate({ brightness: 0.82 }).composite([
-  { input: await sharp(plate).resize(null, 630).toBuffer(), gravity: 'centre' },
-]).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
-for (const dir of [A, B]) fs.writeFileSync(path.join(dir, 'assets', 'og.jpg'), og);
-console.log('✓ link preview assets/og.jpg 1200x630 (the first-slide picture whole)');
+/* 3. each page's own link preview (Chrome draws tools/prabhdeep-manpreet-og.html), then the pages' heads */
+if (typeof WebSocket === 'undefined') throw new Error('run with: node --experimental-websocket tools/prabhdeep-manpreet-sikh.mjs');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function drawOg(o) {
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-og-')), port = 9600 + Math.floor(Math.random() * 90);
+  const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', `--remote-debugging-port=${port}`, '--remote-allow-origins=*', `--user-data-dir=${work}`, '--hide-scrollbars', '--allow-file-access-from-files', 'about:blank'], { stdio: 'ignore' });
+  try {
+    let t; for (let i = 0; i < 40 && !t; i++) { await sleep(250); try { t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === 'page'); } catch {} }
+    const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
+    let id = 0; const pend = new Map();
+    ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d.result || d); pend.delete(d.id); } };
+    const send = (method, params = {}) => new Promise((r) => { pend.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
+    await send('Page.enable'); await send('Runtime.enable');
+    await send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
+    const q = new URLSearchParams({ pic: pathToFileURL(path.join(A, 'assets', 'plate1.webp')).href, occasion: o.occasion, sub: o.sub, date: o.date, place: o.place });
+    await send('Page.navigate', { url: pathToFileURL(path.join(ROOT, 'tools', 'prabhdeep-manpreet-og.html')).href + '?' + q });
+    await sleep(1500);
+    const ok = await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode()))).then(() => [...document.fonts].filter(f => f.status === "loaded").length)', awaitPromise: true, returnByValue: true });
+    if (!(ok.result?.value >= 4)) throw new Error('link preview: the fonts or the picture did not load');
+    await sleep(300);
+    const s = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: 1200, height: 630, scale: 1 } });
+    return await sharp(Buffer.from(s.data, 'base64')).jpeg({ quality: 86, mozjpeg: true }).toBuffer();
+  } finally { chrome.kill(); }
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const hash = (dir, rel) => crypto.createHash('md5').update(read(path.join(dir, rel))).digest('hex').slice(0, 8);
 for (const dir of [A, B]) {
   const { config: c } = await import(pathToFileURL(path.join(dir, 'config.js')).href + '?t=' + Date.now());
+  if (!c.og || !c.og.occasion || !c.og.date) throw new Error(path.basename(dir) + ': config.og (occasion, sub, date, place) is missing');
+  const og = await drawOg(c.og);
+  fs.writeFileSync(path.join(dir, 'assets', 'og.jpg'), og);
+  console.log(`✓ ${path.basename(dir)}: link preview assets/og.jpg 1200x630 — ${c.og.occasion} · ${c.og.date} · ${c.og.place}`);
   const ogImg = c.siteUrl + 'assets/og.jpg?v=' + crypto.createHash('md5').update(og).digest('hex').slice(0, 8);
   const alt = `${c.couple.bride} & ${c.couple.groom} — ${c.ogDescription.replace(/ Tap to open the invitation\.$/, '')}`;
   const html = `<!DOCTYPE html>
@@ -132,7 +161,10 @@ for (const dir of [A, B]) {
     if (bad) throw new Error(`${path.relative(ROOT, f)}: "${bad[0]}" does not belong on this invitation`);
   }
   if (!/Sardarni Shashi Sabarwal/.test(fs.readFileSync(path.join(dir, 'config.js'), 'utf8').replace(/',\s*'/g, ' ').replace(/\s+/g, ' '))) throw new Error(ONLY + ': the groom\'s mother is not "Sardarni Shashi Sabarwal"');
+  { const cfg = fs.readFileSync(path.join(dir, 'config.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+    const wrong = dir === A ? cfg.match(/Anand Karaj|Kutia|Bradree|Baraat|Milni|Doli|Laavan|24 January|24\.01|2027-01-24/) : cfg.match(/Sangeet|Bika|21 January|2027-01-21/);
+    if (wrong) throw new Error(`${path.basename(dir)}: "${wrong[0]}" belongs on the other link`); }
   for (const d of c.days) for (const r of d.schedule) if (r[3] && Number.isNaN(Date.parse(r[3]))) throw new Error(`${d.key}: bad start ${r[3]}`);
   if (!fs.existsSync(path.join(dir, c.opening.music))) throw new Error(`${path.basename(dir)}: song ${c.opening.music} missing`);
-  console.log(`✓ ${path.basename(dir)}: index.html, ${c.days.length} functions, song ${c.opening.music}, no old spelling or reference wording`);
+  console.log(`✓ ${path.basename(dir)}: index.html, ${c.days.length} function(s), song ${c.opening.music}, no old spelling, reference wording or the other link's event`);
 }

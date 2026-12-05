@@ -1,9 +1,9 @@
 /* Prabhdeep & Manpreet — the Sikh invitation on the design of public/dr-snehal-dr-rushikesh-wedding (read only).
-   Scroll order: 1 the cover (the client's first-slide picture: Ik Onkar, the occasion, the couple, the dates),
+   Scroll order: 1 the cover (the client's first-slide picture: Ik Onkar, the occasion, the couple, the date),
    the Gurbani Shabad, the family's invitation, the Bride, the Groom, 2 the date on the parchment, 3 the programme
    cards (each opens its own page with Add to Google Calendar per event and the venue's map), the countdown, Save
    the Date, the closing with the family's contacts. The same file serves both Prabhdeep & Manpreet pages; what
-   differs (the Sangeet, the song) is in each page's config.js. */
+   differs (the Sangeet link: the Sangeet only, one card; the wedding link: three cards; the songs) is in each page's config.js. */
 import { config as C } from '../config.js';
 import './layout.js';
 import { h, observePages } from './util.js';
@@ -86,7 +86,7 @@ const familyPage = (f) => {
 };
 const familyPages = (C.families || []).map(familyPage);
 
-/* ── 2 · reveal our date (the Anand Karaj) ── */
+/* ── 2 · reveal our date (the Sangeet's on the Sangeet link, the Anand Karaj's on the wedding link) ── */
 const page2 = Page(2, [
   spr('p2-flowers-a', { still: true, motion: 'sway soft', origin: '0% 45%', z: 1 }),
   spr('p2-flowers-b', { still: true, motion: 'sway soft alt', origin: '100% 20%', z: 1 }),
@@ -141,9 +141,9 @@ const page3 = Page(3, [
   spr('p3-flowers-d', { motion: 'sway alt', origin: '100% 50%', delay: 0.2, z: 2 }),
   spr('p3-flowers-e', { motion: 'sway', origin: '100% 50%', delay: 0.3, z: 2 }),
   ...C.days.map((day, i) => card(`f-card-${C.days.length}-${i}`, day, ['I', 'II', 'III', 'IV'][i], 0.4 + i * 0.15)),
-], { id: 'page-3' });
+], { id: 'page-3', crop: C.days.length === 1 ? { bottom: 0.44 } : null });   // one function (the Sangeet link): the page ends under its card
 
-/* ── the countdown to the Anand Karaj (the plain upper half of plate 8) ── */
+/* ── the countdown (config.wedding: the Sangeet or the Anand Karaj; the plain upper half of plate 8) ── */
 const CD = C.countdown, W = C.wedding;
 const tiles = h('div', { class: 'cd', id: 'countdown', role: 'timer', 'aria-live': 'off' },
   ...CD.units.map((u) => h('div', {}, h('b', { 'data-u': u[0].toLowerCase() }, '--'), h('span', {}, u))));
@@ -173,7 +173,7 @@ const pageCountdown = Page(8, [
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 })();
 
-/* ── Save the Date (plate 5): the Anand Karaj on Google Calendar and Gurudwara Sant Kutia on Google Maps ── */
+/* ── Save the Date (plate 5): config.wedding on Google Calendar and its venue on Google Maps ── */
 const SD = C.saveTheDate;
 const glyph = (d) => { const i = h('i', { class: 'ico', 'aria-hidden': 'true' }); i.innerHTML = `<svg viewBox="0 0 24 24"><path d="${d}" fill="currentColor"/></svg>`; return i; };
 const CAL = 'M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm-1 8v10h12V10H6zm2 2h3v3H8v-3z';
@@ -207,6 +207,7 @@ const contacts = Z.contacts ? h('div', { class: 's z-contacts reveal', style: { 
   h('p', {}, Z.contacts.label),
   h('div', { class: 'z-people' }, ...Z.contacts.people.map((p) => h('a', { href: `tel:${p.tel}`, 'aria-label': `Call ${p.name}, ${p.label}` }, h('b', {}, p.name), h('span', {}, p.label))))) : null;
 const pageClosing = Page(8, [
+  h('div', { class: 's z-panel reveal', style: { ...box('z-panel'), zIndex: 2, '--d': '0.1s' }, 'aria-hidden': 'true' }),
   live('z-title', Z.title, { size: 4.4, cls: 'serif caps burgundy', delay: 0.2 }),
   sprAt('z-rule', 'p8-rule', { delay: 0.5 }),
   live('z-lines', Z.lines, { size: 3.1, cls: 'serif italic', delay: 0.65 }),

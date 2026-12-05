@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 1200 × 630 link preview for the two Prabhdeep & Manpreet pages, drawn by tools/prabhdeep-manpreet-sikh.mjs with
+     headless Chrome. The page's own words arrive in the query string (?pic=…&occasion=…&sub=…&date=…&place=…);
+     the names are fixed. Left: the client's first-slide picture, whole, in a gold arch; right: the words. -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@1,500&family=Noto+Serif+Gurmukhi:wght@600&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:'Cormorant Garamond',serif;color:#5e1420;
+  background:radial-gradient(80% 110% at 68% 45%,#fbf1df 0%,#f3e0c0 55%,#e6c899 100%)}
+.frame{position:absolute;inset:0;border:14px solid #5e1420}
+.frame::before{content:"";position:absolute;inset:8px;border:2px solid #c9a24f}
+.frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(201,162,79,.55)}
+.pic{position:absolute;left:62px;top:44px;width:304px;height:542px;border-radius:152px 152px 10px 10px;overflow:hidden;
+  box-shadow:0 0 0 3px #c9a24f,0 0 0 9px #fbf1df,0 0 0 11px rgba(201,162,79,.8),0 18px 40px rgba(84,44,16,.35)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.c{position:absolute;left:400px;right:40px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ik{font:600 46px/1 'Noto Serif Gurmukhi',serif;color:#b8892f}
+.occ{margin-top:6px;font:400 96px/1.02 'Great Vibes',cursive;color:#7d1d2c}
+.sub{margin-top:2px;font:700 19px/1 'Cormorant Garamond',serif;letter-spacing:.32em;padding-left:.32em;text-transform:uppercase;color:#8a5a2b}
+.rule{display:flex;align-items:center;gap:12px;margin:20px 0 16px;color:#c9a24f}
+.rule i{display:block;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,#c9a24f)}
+.rule i+b+i{background:linear-gradient(90deg,#c9a24f,transparent)}
+.rule b{width:10px;height:10px;transform:rotate(45deg);background:#c9a24f}
+.n{font:italic 500 50px/1.08 'Playfair Display',serif;color:#5e1420}
+.w{font:400 40px/1 'Great Vibes',cursive;color:#b8892f;margin:2px 0}
+.d{font:700 25px/1 'Cormorant Garamond',serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:#5e1420}
+.p{margin-top:10px;font:italic 600 24px/1 'Cormorant Garamond',serif;color:#8a5a2b}
+</style></head><body>
+<div class="frame"></div>
+<div class="pic"><img id="pic" alt=""></div>
+<div class="c">
+  <div class="ik" lang="pa">ੴ</div>
+  <div class="occ" id="occ"></div>
+  <div class="sub" id="sub"></div>
+  <div class="rule"><i></i><b></b><i></i></div>
+  <div class="n">Prabhdeep Kaur</div>
+  <div class="w">&amp;</div>
+  <div class="n">Manpreet Singh Sabarwal</div>
+  <div class="rule"><i></i><b></b><i></i></div>
+  <div class="d" id="date"></div>
+  <div class="p" id="place"></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById('pic').src = q.get('pic');
+for (const k of ['occ', 'sub', 'date', 'place']) document.getElementById(k).textContent = q.get(k === 'occ' ? 'occasion' : k) || '';
+</script>
+</body></html>

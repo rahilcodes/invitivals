@@ -22,7 +22,7 @@ export function DateReveal(d) {
     h('div', { class: 's live serif hold', style: { ...box('p2-time'), zIndex: 5, fontSize: '3.6cqw' } }, d.time),
   ];
   const ring = h('div', { class: 's knob-ring', style: { ...box('p2-knob'), zIndex: 6 } });
-  const button = h('button', { class: 'plain-hit', type: 'button', 'aria-label': 'Reveal our wedding date', 'aria-expanded': 'false' });
+  const button = h('button', { class: 'plain-hit', type: 'button', 'aria-label': (d.label || 'Reveal our wedding date'), 'aria-expanded': 'false' });
   const hit = h('div', { class: 's hit', style: { ...box('p2-slot'), zIndex: 7 } }, button);
 
   const page = () => button.closest('.page');
@@ -30,7 +30,7 @@ export function DateReveal(d) {
     const open = !page().classList.contains('unrolled');
     page().classList.toggle('unrolled', open);
     button.setAttribute('aria-expanded', String(open));
-    button.setAttribute('aria-label', open ? 'Roll the date back up' : 'Reveal our wedding date');
+    button.setAttribute('aria-label', open ? 'Roll the date back up' : (d.label || 'Reveal our wedding date'));
   });
   void art;
   return [paperEl, rollerEl, ...words, ring, hit];
