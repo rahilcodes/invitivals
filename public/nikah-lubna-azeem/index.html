@@ -419,9 +419,6 @@ a{ color:var(--gold); text-decoration:none; }
   font-family:'Cormorant Garamond', serif; font-style:italic; font-size:17px;
   color:var(--brown-warm); line-height:1.6; max-width:320px; margin:10px auto 0;
 }
-.closing .floral{ position:absolute; bottom:-30px; width:38%; pointer-events:none; }
-.closing .floral-bl{ left:-18px; }
-.closing .floral-br{ right:-18px; }
 
 /* ============ Envelope cover ============ */
 .cover{
@@ -901,11 +898,11 @@ a{ color:var(--gold); text-decoration:none; }
 .sr-z{ transform:scale(.9); }
 .sr.in{ transform:none; }
 .sr-f{ opacity:0; transition:opacity 1.2s ease, transform 1.6s cubic-bezier(.2,.8,.2,1); }
-.closing .floral-bl.sr-f{ transform:translate3d(-20%,20%,0) rotate(-12deg) scale(.7); transform-origin:0 100%; }
-.closing .floral-br.sr-f{ transform:translate3d(20%,20%,0) rotate(12deg) scale(.7); transform-origin:100% 100%; }
-.closing .floral.sr-f.in{ opacity:1; transform:none; }
-.closing .floral-bl.in{ animation:floralSwayL 7s ease-in-out 1.8s infinite; }
-.closing .floral-br.in{ animation:floralSwayR 8s ease-in-out 2.2s infinite; }
+.end-floral-l.sr-f{ transform:translate3d(-20%,20%,0) rotate(-12deg) scale(.7); }
+.end-floral-r.sr-f{ transform:translate3d(20%,20%,0) rotate(12deg) scale(.7); }
+.end-floral.sr-f.in{ opacity:1; transform:none; }
+.end-floral-l.in{ animation:floralSwayL 7s ease-in-out 1.8s infinite; }
+.end-floral-r.in{ animation:floralSwayR 8s ease-in-out 2.2s infinite; }
 
 /* headings write themselves in, letter by letter, then a gold wave runs through them */
 .split .w{ display:inline-block; white-space:nowrap; }
@@ -1258,6 +1255,58 @@ a{ color:var(--gold); text-decoration:none; }
   .petal, .fly{ display:none !important; }
   .duas-track{ animation:none !important; }
 }
+
+/* ================================================================================================================
+   REVISION (client, 7 Dec 2026): the Bismillah sits inside the arch below its crown (the painted gold arch is only
+   39–48cqw wide where the line used to sit; it is 57–62cqw wide at 33–38cqw), the celebrations cue rises under the
+   date, the two flower sprays are true bottom-corner ornaments with "Created by Invitivals" between them, and the
+   Save the Date leaf is a scratch card.
+   ================================================================================================================ */
+.bismillah{ top:29.4cqw; }
+.bis-cal{ font-size:5.5cqw; line-height:1.8; }
+.hero-copy{ top:53.6cqw; }
+.hero-foot{ padding-bottom:15cqw; }
+.scroll-btn{ margin-top:3.2cqw; }
+
+.closing{ padding-bottom:18px; }
+.made-by{
+  --fh:clamp(138px, 42cqw, 210px);
+  position:relative; z-index:5; height:calc(var(--fh) + env(safe-area-inset-bottom, 0px)); padding:0;
+  background:linear-gradient(180deg, #f0dcd2, #ecd5c9); border-top:0; overflow:hidden;   /* continues the section above: no seam */
+}
+.made-by a{ position:absolute; z-index:2; left:50%; top:calc(var(--fh) * .24); transform:translateX(-50%); white-space:nowrap; }
+.end-floral{ position:absolute; z-index:1; bottom:env(safe-area-inset-bottom, 0px); height:var(--fh); width:auto; pointer-events:none; }
+.end-floral-l{ left:0; transform-origin:0 100%; }
+.end-floral-r{ right:0; transform-origin:100% 100%; }
+@container (max-width:359px){ .made-by a{ font-size:10.5px; letter-spacing:.18em; gap:7px; } .made-by b{ letter-spacing:.2em; } }
+@container (max-width:250px){ .made-by a{ font-size:8px; letter-spacing:.1em; gap:5px; padding:6px 4px; } .made-by b{ letter-spacing:.12em; } }
+
+.scratch-cue{
+  display:inline-flex; align-items:center; gap:8px; margin:12px auto 2px; padding:6px 14px 6px 11px;
+  border:1px solid rgba(169,129,46,.45); border-radius:999px; background:rgba(255,252,244,.7);
+  font-family:'Marcellus', serif; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--plum);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.scratch-cue svg{ width:17px; height:17px; color:var(--gold-deep); flex:none; }
+.scratch-cue.is-done{ opacity:0; transform:translateY(-4px); pointer-events:none; }
+.leaf-scratch{
+  position:absolute; left:0; right:0; width:100%; border-radius:0 0 15px 15px; cursor:grab;
+  touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+  transition:opacity .6s ease;
+}
+.leaf-scratch:active{ cursor:grabbing; }
+.leaf-scratch:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.leaf.is-revealed .leaf-scratch{ opacity:0; pointer-events:none; }
+.leaf-hand{
+  position:absolute; left:50%; top:66%; width:30px; height:30px; margin-left:-15px; pointer-events:none;
+  filter:drop-shadow(0 2px 3px rgba(60,20,40,.35)); animation:handSwipe 2.4s ease-in-out 1.4s infinite;
+}
+.leaf-hand svg{ width:100%; height:100%; }
+.leaf.is-scratching .leaf-hand, .leaf.is-revealed .leaf-hand{ opacity:0; animation:none; transition:opacity .3s ease; }
+.leaf.is-revealed{ animation:leafGlow 1.2s ease-out; }
+@keyframes handSwipe{ 0%,100%{ transform:translateX(-46px) rotate(-8deg); } 50%{ transform:translateX(46px) rotate(8deg); } }
+@keyframes leafGlow{ 0%{ box-shadow:0 14px 30px rgba(90,50,60,.16), inset 0 0 0 4px rgba(255,255,255,.7), 0 0 0 0 rgba(232,196,120,.7); } 100%{ box-shadow:0 14px 30px rgba(90,50,60,.16), inset 0 0 0 4px rgba(255,255,255,.7), 0 0 0 18px rgba(232,196,120,0); } }
+@media (prefers-reduced-motion: reduce){ .leaf-hand{ animation:none; } }
 </style>
 </head>
 <body>
@@ -1417,12 +1466,15 @@ a{ color:var(--gold); text-decoration:none; }
               <svg viewBox="0 0 150 28" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 22 H50 M100 22 H150" stroke-width="1" opacity=".65"/><path d="M50 22 C58 22 61 18 63 13 C65 8.5 68 7 75 7 C82 7 85 8.5 87 13 C89 18 92 22 100 22" stroke-width="1.2"/><path d="M75 7 V4.5" stroke-width="1"/><path d="M75 1 l2.2 2.2 -2.2 2.2 -2.2 -2.2 z" fill="currentColor" stroke="none"/></svg>
             </div>
             <h2 class="sec-title">SAVE THE DATE</h2>
-            <div class="leaf" aria-hidden="true">
+            <p class="scratch-cue" id="scratchCue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14c0 3.6-2.4 6.5-6 6.5-2.4 0-3.7-1-5-2.9l-2.3-3.5a1.4 1.4 0 0 1 2.2-1.7L9 14"/></svg><span>Scratch to Reveal the Date</span></p>
+            <div class="leaf" id="leaf">
               <div class="leaf-rings"><i></i><i></i></div>
               <div class="leaf-top">DECEMBER &middot; 2026</div>
               <div class="leaf-day">24</div>
               <div class="leaf-wd">Thursday</div>
               <div class="leaf-hj">14th Rajab-ul-Murajjab 1448 H</div>
+              <canvas class="leaf-scratch" id="leafScratch" tabindex="0" role="button" aria-label="Scratch to reveal the date (or press Enter)"></canvas>
+              <span class="leaf-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fffaf0" stroke="#5a1f3c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V14c0 3.6-2.4 6.5-6 6.5-2.4 0-3.7-1-5-2.9l-2.3-3.5a1.4 1.4 0 0 1 2.2-1.7L9 14"/></svg></span>
             </div>
             <button class="cal-btn" id="saveBtn" type="button" aria-haspopup="dialog" aria-controls="calSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/><path d="M12 12.5v5M9.5 15h5"/></svg><span>SAVE THE DATE</span></button>
             <div class="cal-note">Add the day to Google Calendar or Apple Calendar</div>
@@ -1475,12 +1527,12 @@ a{ color:var(--gold); text-decoration:none; }
               <div class="close-hosts">Mrs. &amp; Mr. Mohammed Jahangir Baba</div>
               <div class="close-date">Thursday, 24 December 2026<br><span>14th Rajab-ul-Murajjab 1448 H</span></div>
             </div>
-            <img class="floral floral-bl" src="assets/floral-bl.webp" alt="" loading="lazy">
-            <img class="floral floral-br" src="assets/floral-br.webp" alt="" loading="lazy">
           </div>
         </section>
 
         <footer class="made-by">
+          <img class="end-floral end-floral-l" src="assets/floral-corner-l.webp" alt="" loading="lazy" width="391" height="600">
+          <img class="end-floral end-floral-r" src="assets/floral-corner-r.webp" alt="" loading="lazy" width="428" height="600">
           <a href="https://invitivals.com/?utm_source=invitation&amp;utm_medium=footer&amp;utm_campaign=nikah-lubna-azeem" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Created by <b>Invitivals</b></span><i aria-hidden="true"></i></a>
         </footer>
 
@@ -1546,7 +1598,7 @@ a{ color:var(--gold); text-decoration:none; }
     .lantern .drop{ opacity:1 !important; transform:none !important; }
     .bis-cal.write{ clip-path:none !important; }
     .divider path{ stroke-dashoffset:0 !important; } .divider path[fill="currentColor"]{ opacity:1 !important; }
-    .closing .floral{ opacity:1 !important; }
+    .end-floral{ opacity:1 !important; }
     .count, .cal, .dua-form, .audio-btn, .scroll-btn{ display:none !important; }
     .duas-track{ animation:none !important; }
   </style>
@@ -1560,7 +1612,7 @@ a{ color:var(--gold); text-decoration:none; }
      No Nikah hour was supplied ("after Namaz-e-Asar"), so the countdown runs to the first moment of the day (India
      time) and the Nikah's calendar entry is an all-day one; the dinner's starts (and ends) at 9:00 PM, no end time was
      supplied. Nikah map: the supplied link ended in "…Jama" and does not open; the link without it is used (flagged).
-     No music was supplied: the design's own gentle generated melody plays (no song file).
+     Music (client, 7 Dec): the chosen design's own song (assets/music.mp3, 1:32), played whole and looped.
      Save the Date (client, 6 Dec): ONE button, then Google Calendar or Apple Calendar (save-the-date.ics, written by
      tools/nikah-lubna-azeem/build.mjs from the same words). One all-day entry for the day, carrying both functions.
      Navigate (client, 6 Dec): opens Google Maps turn-by-turn straight away, to the exact pin of each supplied link
@@ -1570,7 +1622,7 @@ a{ color:var(--gold); text-decoration:none; }
     nikahDate: '2026-12-24T00:00:00+05:30',
     nikahDateLabel: 'Thursday, 24 December 2026',
     nikahHijriLabel: '14th Rajab-ul-Murajjab 1448 H',
-    musicFile: '',
+    musicFile: 'assets/music.mp3',
     saveTheDate: {
       title: 'Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan', allDay: '20261224',
       venue: 'Jama Masjid, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad',
@@ -1841,9 +1893,94 @@ a{ color:var(--gold); text-decoration:none; }
     });
   })();
 
-  /* ---------- The closing flowers grow in from their corners ---------- */
+  /* ---------- Save the Date: scratch the calendar leaf to reveal the day (revision, client 7 Dec 2026) ----------
+     A gold-foil surface covers the leaf under its maroon header. Finger, mouse or trackpad wears it away; once about
+     half is cleared, or after four deliberate strokes, the rest dissolves and the date stays revealed. touch-action:none
+     on the surface only, so scratching never scrolls the page and the page scrolls normally everywhere else. Enter or
+     Space on the surface reveals it too. */
   (function(){
-    var fl = [].slice.call(document.querySelectorAll('.closing .floral'));
+    var leaf = document.getElementById('leaf'), cv = document.getElementById('leafScratch'), cue = document.getElementById('scratchCue');
+    if (!leaf || !cv || !cv.getContext) return;
+    var g = cv.getContext('2d', { willReadFrequently: true });
+    var top = leaf.querySelector('.leaf-top');
+    var done = false, started = false, dpr = 1, w = 0, h = 0, last = null, travel = 0, strokes = 0, moves = 0;
+    function paint(){
+      if (started || done) return;
+      var t = top.offsetHeight;
+      w = leaf.clientWidth; h = leaf.clientHeight - t;
+      if (!w || h <= 0) return;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.style.top = t + 'px'; cv.style.height = h + 'px';
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.globalCompositeOperation = 'source-over';
+      var gr = g.createLinearGradient(0, 0, w, h);
+      gr.addColorStop(0, '#d9bd7c'); gr.addColorStop(.45, '#f3e2b4'); gr.addColorStop(.55, '#ecd59c'); gr.addColorStop(1, '#c49a4a');
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(255,250,232,.22)'; g.lineWidth = 1;
+      for (var x = -h; x < w; x += 7) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); }
+      g.strokeStyle = 'rgba(123,42,78,.35)'; g.strokeRect(7.5, 7.5, w - 15, h - 15);
+      g.fillStyle = '#7b2a4e'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '600 13px Marcellus, Georgia, serif';
+      if ('letterSpacing' in g) g.letterSpacing = '2.5px';
+      g.fillText('SCRATCH HERE', w / 2, h / 2 - 9);
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
+      g.font = 'italic 500 13px "Cormorant Garamond", Georgia, serif'; g.fillStyle = 'rgba(90,31,60,.8)';
+      g.fillText('to reveal the date', w / 2, h / 2 + 10);
+      for (var k = 0; k < 2; k++) { var d = k ? 1 : -1, cx = w / 2 + d * 62, cy = h / 2; g.save(); g.translate(cx, cy); g.rotate(Math.PI / 4); g.fillStyle = 'rgba(123,42,78,.55)'; g.fillRect(-3, -3, 6, 6); g.restore(); }
+    }
+    function cleared(){
+      var data = g.getImageData(0, 0, cv.width, cv.height).data, step = Math.max(4, Math.round(6 * dpr)), hit = 0, tot = 0;
+      for (var y = 0; y < cv.height; y += step) for (var x = 0; x < cv.width; x += step) { tot++; if (data[(y * cv.width + x) * 4 + 3] < 40) hit++; }
+      return tot ? hit / tot : 0;
+    }
+    function reveal(){
+      if (done) return;
+      done = true;
+      leaf.classList.add('is-revealed'); if (cue) cue.classList.add('is-done');
+      cv.setAttribute('aria-hidden', 'true'); cv.tabIndex = -1;
+      setTimeout(function(){ cv.remove(); }, 700);
+      if (navigator.vibrate) try { navigator.vibrate(14); } catch(e) {}
+    }
+    function at(e){ var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * (w / r.width), y: (e.clientY - r.top) * (h / r.height) }; }
+    function scratch(p){
+      g.globalCompositeOperation = 'destination-out';
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 30;
+      if (last) { g.beginPath(); g.moveTo(last.x, last.y); g.lineTo(p.x, p.y); g.stroke(); travel += Math.hypot(p.x - last.x, p.y - last.y); }
+      g.beginPath(); g.arc(p.x, p.y, 15, 0, Math.PI * 2); g.fill();
+      last = p;
+      if (++moves % 4 === 0 && cleared() >= 0.5) reveal();
+    }
+    function lift(){
+      if (!last) return;
+      last = null;
+      if (travel >= w * 0.55) strokes++;   /* a deliberate stroke: most of the way across the leaf */
+      travel = 0;
+      if (!done && (strokes >= 4 || cleared() >= 0.5)) reveal();
+    }
+    cv.addEventListener('pointerdown', function(e){
+      if (done) return;
+      e.preventDefault();
+      started = true; leaf.classList.add('is-scratching');
+      try { cv.setPointerCapture(e.pointerId); } catch(err) {}
+      last = null; travel = 0; scratch(at(e));
+    });
+    cv.addEventListener('pointermove', function(e){
+      if (done || !started || last === null) return;
+      if (e.pointerType === 'mouse' && !(e.buttons & 1)) return;
+      scratch(at(e));
+    });
+    cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift); cv.addEventListener('lostpointercapture', lift);
+    cv.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } });
+    paint();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
+    window.addEventListener('resize', paint);
+    leaf.addEventListener('animationstart', paint);
+  })();
+
+  /* ---------- The corner flowers grow in from the two bottom corners ---------- */
+  (function(){
+    var fl = [].slice.call(document.querySelectorAll('.made-by .end-floral'));
     fl.forEach(function(el){ el.classList.add('sr-f'); });
     if (!('IntersectionObserver' in window)) { fl.forEach(function(el){ el.classList.add('in'); }); return; }
     var io2 = new IntersectionObserver(function(entries){
@@ -2076,56 +2213,100 @@ a{ color:var(--gold); text-decoration:none; }
     }
   })();
 
-  /* ---------- Ambient music: the design's generated melody (CONFIG.musicFile, when a song is supplied, plays instead) ---------- */
+  /* ---------- Music: the design's song, one <audio> element (revision, client 7 Dec 2026) ----------
+     The page used to play a melody generated with Web Audio: sparse plucks that sounded as if the music had stopped,
+     silenced by the iPhone's ring/silent switch and left silent after the phone was locked, with a mute remembered for
+     ever. Now ONE audio element plays CONFIG.musicFile, started inside the opening tap; it plays to its last second and
+     loops; if a browser still refuses sound, the next tap anywhere on the page starts it; the button always shows the
+     real state; a pause by the guest holds for this visit (never overridden by scrolling or anything else); the song
+     pauses while the page is hidden and carries on when the guest comes back. The generated melody is kept only as the
+     fallback if the song cannot load, and for the lantern chime. */
   var audio = (function(){
     var btn = document.getElementById('audioBtn');
-    var muted = false, started = false;
+    var wanted = true, failed = false, armed = false, resumeOnShow = false, synthOn = false;
+    try { wanted = sessionStorage.getItem('nla-paused') !== '1'; } catch(e) {}
+    var el = new Audio();
+    el.preload = 'none'; el.loop = true; el.src = CONFIG.musicFile;
+    var TARGET = 0.6, fadeIv = 0;
     var ctx = null, master = null, echo = null, timers = [];
-    var file = null, fileOk = false;
-    try { muted = localStorage.getItem('nla-muted') === '1'; } catch(e) {}
-    if (muted) { btn.classList.add('muted'); btn.setAttribute('aria-pressed', 'true'); }
-    if (CONFIG.musicFile) fetch(CONFIG.musicFile, { method: 'HEAD' })
-      .then(function(r){ fileOk = r.ok; })
-      .catch(function(){});
-    function fadeIn(target){
-      if (!file) return;
-      file.volume = 0;
-      var step = 0;
-      var iv = setInterval(function(){
-        step++;
-        file.volume = Math.min(target, step * target / 22);
-        if (file.volume >= target || file.paused) clearInterval(iv);
-      }, 120);
+    function reflect(){
+      var on = failed ? synthOn : (!el.paused && !el.ended);
+      btn.classList.toggle('muted', !on);
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.setAttribute('aria-label', on ? 'Pause music' : 'Play music');
     }
-    /* D hijaz-flavoured scale — soft, prayerful plucks */
+    function fadeTo(v, ms, done){
+      clearInterval(fadeIv);
+      var from = el.volume, t0 = Date.now();
+      fadeIv = setInterval(function(){
+        var k = Math.min(1, (Date.now() - t0) / ms);
+        try { el.volume = from + (v - from) * k; } catch(e) {}   /* iOS: volume is read-only, the song simply plays */
+        if (k === 1) { clearInterval(fadeIv); if (done) done(); }
+      }, 50);
+    }
+    /* a browser that refused sound: the guest's next tap anywhere (not the button itself) starts the song */
+    function armRetry(){
+      if (armed) return; armed = true;
+      function go(e){
+        if (e.target && e.target.closest && e.target.closest('#audioBtn')) return;
+        document.removeEventListener('click', go, true); document.removeEventListener('touchend', go, true); document.removeEventListener('keydown', go, true);
+        armed = false;
+        if (wanted && el.paused) play();
+      }
+      document.addEventListener('click', go, true); document.addEventListener('touchend', go, true); document.addEventListener('keydown', go, true);
+    }
+    function play(){
+      if (failed) { synthStart(); reflect(); return; }
+      el.preload = 'auto';
+      if (!el.paused) { fadeTo(TARGET, 600); reflect(); return; }   /* already playing: never restart it */
+      try { el.volume = 0; } catch(e) {}
+      var p = el.play();
+      if (p && p.then) p.then(function(){ fadeTo(TARGET, 1800); reflect(); })
+        .catch(function(err){ if (!err || err.name !== 'AbortError') armRetry(); reflect(); });
+    }
+    function pause(){
+      if (failed) { synthStop(); reflect(); return; }
+      fadeTo(0, 350, function(){ el.pause(); reflect(); });
+    }
+    ['playing', 'pause', 'ended'].forEach(function(t){ el.addEventListener(t, reflect); });
+    el.addEventListener('error', function(){
+      if (failed || !CONFIG.musicFile) return;
+      failed = true;
+      if (wanted && phase !== 'closed') synthStart();
+      reflect();
+    });
+    btn.addEventListener('click', function(){
+      var on = failed ? synthOn : !el.paused;
+      wanted = !on;
+      try { sessionStorage.setItem('nla-paused', wanted ? '0' : '1'); } catch(e) {}
+      if (wanted) play(); else pause();
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) {
+        resumeOnShow = wanted && (failed ? synthOn : !el.paused);
+        if (failed) { if (ctx) ctx.suspend(); } else el.pause();
+      } else if (resumeOnShow && wanted) {
+        resumeOnShow = false;
+        if (failed) { if (ctx) ctx.resume(); } else play();
+      }
+    });
+
+    /* the design's generated melody: fallback only, and the lantern's chime */
     var SCALE = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 587.33];
     function initCtx(){
       if (ctx) return true;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ctx = new AC();
-      master = ctx.createGain();
-      master.gain.value = muted ? 0 : 0.13;
-      master.connect(ctx.destination);
-      echo = ctx.createDelay(1.2);
-      echo.delayTime.value = 0.42;
+      master = ctx.createGain(); master.gain.value = 0.13; master.connect(ctx.destination);
+      echo = ctx.createDelay(1.2); echo.delayTime.value = 0.42;
       var fb = ctx.createGain(); fb.gain.value = 0.28;
       var wet = ctx.createGain(); wet.gain.value = 0.35;
       echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(master);
-      var lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass'; lp.frequency.value = 420; lp.Q.value = 0.4;
-      [146.83, 220.00].forEach(function(f, i){
-        var o = ctx.createOscillator();
-        o.type = 'triangle'; o.frequency.value = f; o.detune.value = i ? 4 : -3;
-        o.connect(lp); o.start();
-      });
-      var padGain = ctx.createGain(); padGain.gain.value = 0;
-      lp.connect(padGain); padGain.connect(master);
-      padGain.gain.linearRampToValueAtTime(0.05, ctx.currentTime + 4);
       return true;
     }
     function pluck(){
-      if (!ctx || muted) return;
+      if (!ctx || !synthOn) return;
       var f = SCALE[Math.floor(Math.random() * SCALE.length)];
       if (Math.random() < 0.3) f = f / 2;
       var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
@@ -2136,11 +2317,17 @@ a{ color:var(--gold); text-decoration:none; }
       o.connect(g); g.connect(master); g.connect(echo);
       o.start(t); o.stop(t + 2.4);
     }
-    function loop(){
-      timers.push(setTimeout(function(){ pluck(); loop(); }, 2400 + Math.random() * 3200));
+    function loop(){ timers.push(setTimeout(function(){ pluck(); loop(); }, 1400 + Math.random() * 1400)); }
+    function synthStart(){
+      if (synthOn || !initCtx()) return;
+      synthOn = true;
+      if (ctx.state === 'suspended') ctx.resume();
+      pluck(); loop();
     }
+    function synthStop(){ synthOn = false; timers.forEach(clearTimeout); timers = []; }
     function chime(){
-      if (!ctx || muted) return;
+      if (!initCtx()) return;
+      if (ctx.state === 'suspended') ctx.resume();
       var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
       o.type = 'sine'; o.frequency.value = 1174.66; /* D6 */
       g.gain.setValueAtTime(0.0001, t);
@@ -2149,44 +2336,10 @@ a{ color:var(--gold); text-decoration:none; }
       o.connect(g); g.connect(master); g.connect(echo);
       o.start(t); o.stop(t + 1.5);
     }
-    function start(){
-      if (started) return;
-      if (fileOk) {
-        if (!file) { file = new Audio(CONFIG.musicFile); file.loop = true; file.volume = 0.55; }
-        started = true;
-        if (!muted) { file.play().then(function(){ fadeIn(0.55); }).catch(function(){}); }
-        return;
-      }
-      if (!initCtx()) return;
-      started = true;
-      if (ctx.state === 'suspended') ctx.resume();
-      pluck(); loop();
-    }
-    function toggle(){
-      muted = !muted;
-      try { localStorage.setItem('nla-muted', muted ? '1' : '0'); } catch(e) {}
-      btn.classList.toggle('muted', muted);
-      btn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-      if (!started && !muted && phase !== 'closed') { start(); return; }
-      if (file) {
-        if (muted) { file.pause(); }
-        else { file.play().then(function(){ fadeIn(0.55); }).catch(function(){}); }
-      }
-      if (ctx && master) {
-        master.gain.cancelScheduledValues(ctx.currentTime);
-        master.gain.linearRampToValueAtTime(muted ? 0 : 0.13, ctx.currentTime + 0.35);
-      }
-    }
-    btn.addEventListener('click', toggle);
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden) {
-        if (ctx) ctx.suspend();
-        if (file) file.pause();
-      } else if (!muted && started) {
-        if (ctx) ctx.resume();
-        if (file) file.play().catch(function(){});
-      }
-    });
+    /* inside the opening tap */
+    function start(){ if (wanted) play(); else reflect(); }
+    reflect();
+    window.__nlaMusic = el;   /* for checks only */
     return { start: start, chime: chime };
   })();
 })();

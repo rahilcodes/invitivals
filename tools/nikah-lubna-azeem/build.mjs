@@ -7,6 +7,7 @@
  * 2. stamps ?v=<md5> on the og:image / twitter:image URLs in index.html (the page is one self-contained file) and writes
  *    save-the-date.ics (the Apple Calendar choice) from CONFIG.saveTheDate, so
  *    WhatsApp fetches the new picture;
+ *    (7 Dec revision: the page now plays the chosen design's song, assets/music.mp3 — no longer a leftover.)
  * 3. checks: every detail of /lubna-azeem-nikah/ present and spelled as supplied, nothing of the Rayees reference left,
  *    no secret file referenced, no data/ folder next to the page (never deploy one). */
 import fs from 'node:fs';
@@ -71,11 +72,11 @@ const must = ['Lubna Kaiser', 'B.Tech in Information Technology', 'Sahebzada Mir
   'Garden Street, Sagar Road, Champapet, Hyderabad', 'https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6', 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5',
   "pin: '17.344097,78.5046637'", "pin: '17.347754,78.5182599'", 'dir_action=navigate',
   'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 'In the Name of Allah, the Most Beneficent, the Most Merciful.',
-  'With best compliments from', 'Awaiting your gracious presence', 'Created by <b>Invitivals</b>',
+  'With best compliments from', 'Awaiting your gracious presence', 'Created by <b>Invitivals</b>', "musicFile: 'assets/music.mp3'", 'id="leafScratch"', 'Scratch to Reveal the Date', 'floral-corner-l.webp', 'floral-corner-r.webp',
   '&ctz=Asia/Kolkata', "allDay: '20261224'", 'href="save-the-date.ics"', 'id="optGoogle"', 'id="saveBtn"', "invitation: 'nikah-lubna-azeem'"];
 const missing = must.filter((s) => !html.includes(s));
 if (missing.length) throw new Error('index.html is missing: ' + missing.join(' | '));
-const left = html.replace(/<!--[\s\S]*?-->/g, '').match(/Rayees|Thanisha|Valima|Walima|Udyavara|Thekkatte|Halima|whatsapp|wa\.me|music\.mp3|og-cover|credit\.js/gi);
+const left = html.replace(/<!--[\s\S]*?-->/g, '').match(/Rayees|Thanisha|Valima|Walima|Udyavara|Thekkatte|Halima|whatsapp|wa\.me|og-cover|credit\.js/gi);
 if (left) throw new Error('index.html still carries the reference: ' + [...new Set(left)].join(', '));
 if (/secret/i.test(html) || /OGV/.test(html)) throw new Error('index.html still has a placeholder or mentions a secret');
 if (fs.existsSync(path.join(PAGE, 'data'))) console.warn('! public/nikah-lubna-azeem/data/ exists locally (test Duas) — never deploy it');
