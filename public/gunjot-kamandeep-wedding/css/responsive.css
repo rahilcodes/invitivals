@@ -1,0 +1,25 @@
+/* The global breakpoints: gutters, the reading column, the frame and the
+   vertical rhythm. Each chapter's own layout changes sit beside it in
+   components.css. */
+
+@media (min-width: 640px) {
+  :root { --sec-y: 60px; }
+  .section { padding-left: calc(50% - var(--maxw) / 2); padding-right: calc(50% - var(--maxw) / 2); }
+  .sec-head { margin-bottom: 28px; }
+  .ruled { padding: 36px 44px; }
+}
+
+@media (min-width: 768px) {
+  :root { --frame: 18px; --edge: 40px; }
+  .pframe__corner { width: 52px; height: 52px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --maxw: 640px; }
+}
+
+/* short landscape phones: the first slide must not crush the arch */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero__stage { min-height: auto; }
+  .hero__arch { width: min(40%, 260px); }
+}
