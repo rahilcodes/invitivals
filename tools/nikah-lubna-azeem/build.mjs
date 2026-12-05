@@ -4,7 +4,8 @@
  *
  * 1. renders tools/nikah-lubna-azeem/og.html (1200 × 630) with headless Chrome → public/nikah-lubna-azeem/assets/og.jpg
  *    (skip with --no-og);
- * 2. stamps ?v=<md5> on the og:image / twitter:image URLs in index.html (the page is one self-contained file), so
+ * 2. stamps ?v=<md5> on the og:image / twitter:image URLs in index.html (the page is one self-contained file) and writes
+ *    save-the-date.ics (the Apple Calendar choice) from CONFIG.saveTheDate, so
  *    WhatsApp fetches the new picture;
  * 3. checks: every detail of /lubna-azeem-nikah/ present and spelled as supplied, nothing of the Rayees reference left,
  *    no secret file referenced, no data/ folder next to the page (never deploy one). */
@@ -47,17 +48,35 @@ let html = fs.readFileSync(path.join(PAGE, 'index.html'), 'utf8');
 html = html.replace(/assets\/og\.jpg\?v=[^"]*/g, 'assets/og.jpg?v=' + md5(path.join(PAGE, 'assets', 'og.jpg')));
 fs.writeFileSync(path.join(PAGE, 'index.html'), html);
 
+/* Apple Calendar (and any calendar app): save-the-date.ics, from the very words in CONFIG.saveTheDate */
+const cfg = html.match(/saveTheDate:\s*\{\s*title:\s*'([^']*)',\s*allDay:\s*'(\d{8})',\s*venue:\s*'([^']*)',\s*details:\s*'([^']*)'/);
+if (!cfg) throw new Error('CONFIG.saveTheDate not found in index.html');
+const [, title, day, venue, detailsRaw] = cfg;
+const details = detailsRaw.split('\\n').join('\n');
+const next = new Date(Date.UTC(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
+const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const fold = (line) => { const out = []; let cur = ''; for (const ch of line) { if (Buffer.byteLength(cur + ch) > (out.length ? 74 : 75)) { out.push(cur); cur = ''; } cur += ch; } out.push(cur); return out.join('\r\n '); };
+const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitivals//Nikah of Lubna & Azeem//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  'BEGIN:VEVENT', `UID:nikah-lubna-azeem-${day}@invitivals.com`, 'DTSTAMP:20261206T000000Z', `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${next}`,
+  `SUMMARY:${esc(title)}`, `LOCATION:${esc(venue)}`, `DESCRIPTION:${esc(details)}`, 'URL:https://invitivals.com/nikah-lubna-azeem/', 'TRANSP:TRANSPARENT',
+  'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+fs.writeFileSync(path.join(PAGE, 'save-the-date.ics'), ics);
+console.log(`✓ save-the-date.ics (${day}, all day, ${ics.length} bytes)`);
+
 const must = ['Lubna Kaiser', 'B.Tech in Information Technology', 'Sahebzada Mir<br>Azeem Ali&nbsp;Khan', 'MGBM (London, United Kingdom)',
   'S/o Mr. Sahebzada Mir Hashmat Ali Khan Sahab', 'Late Mrs. &amp; Mr. Mohammed Abdul Aziz Sahab', 'Mrs. &amp; Mr. Mohammed Jahangir Baba',
+  'solicit your gracious presence on the auspicious occasion of the marriage ceremony of their daughter',
   '24 December 2026', '14th Rajab-ul-Murajjab 1448 H', 'NIKAH AFTER NAMAZ-E-ASAR', 'Nikah after Namaz-e-Asar', 'Insha Allah', 'Jama Masjid',
   'Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad', 'RECEPTION / DINNER', 'DINNER AT 9:00 PM', 'Dinner at 9:00 PM', 'Minerva Garden Function Hall',
   'Garden Street, Sagar Road, Champapet, Hyderabad', 'https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6', 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5',
+  "pin: '17.344097,78.5046637'", "pin: '17.347754,78.5182599'", 'dir_action=navigate',
   'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 'In the Name of Allah, the Most Beneficent, the Most Merciful.',
-  "&ctz=Asia/Kolkata", "allDay: '20261224'", "start: '20261224T210000'", "invitation: 'nikah-lubna-azeem'"];
+  'With best compliments from', 'Awaiting your gracious presence', 'Created by <b>Invitivals</b>',
+  '&ctz=Asia/Kolkata', "allDay: '20261224'", 'href="save-the-date.ics"', 'id="optGoogle"', 'id="saveBtn"', "invitation: 'nikah-lubna-azeem'"];
 const missing = must.filter((s) => !html.includes(s));
 if (missing.length) throw new Error('index.html is missing: ' + missing.join(' | '));
-const left = html.replace(/<!--[\s\S]*?-->/g, '').match(/Rayees|Thanisha|Valima|Walima|Udyavara|Thekkatte|Halima|whatsapp|wa\.me|music\.mp3|og-cover/gi);
+const left = html.replace(/<!--[\s\S]*?-->/g, '').match(/Rayees|Thanisha|Valima|Walima|Udyavara|Thekkatte|Halima|whatsapp|wa\.me|music\.mp3|og-cover|credit\.js/gi);
 if (left) throw new Error('index.html still carries the reference: ' + [...new Set(left)].join(', '));
 if (/secret/i.test(html) || /OGV/.test(html)) throw new Error('index.html still has a placeholder or mentions a secret');
 if (fs.existsSync(path.join(PAGE, 'data'))) console.warn('! public/nikah-lubna-azeem/data/ exists locally (test Duas) — never deploy it');
-console.log('✓ index.html: og version stamped, every supplied name, date, time, venue, address and map link present, nothing of the reference left');
+console.log('✓ index.html: og version stamped, every supplied name, date, time, venue, address and map pin present, nothing of the reference left');

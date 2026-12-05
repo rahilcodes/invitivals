@@ -1,8 +1,11 @@
 # /nikah-lubna-azeem/: browsers re-check the page and pictures (a quick "not modified" when nothing changed).
 # The storage helper and the test key are closed to the web; data/ has its own deny-all .htaccess (written by _store.php).
 Options -Indexes
+<IfModule mod_mime.c>
+  AddType text/calendar .ics
+</IfModule>
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|js|css|webp|jpg|jpeg|png|svg)$">
+  <FilesMatch "\.(html|js|css|webp|jpg|jpeg|png|svg|ics)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>

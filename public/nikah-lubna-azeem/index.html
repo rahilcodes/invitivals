@@ -804,6 +804,392 @@ a{ color:var(--gold); text-decoration:none; }
 .close-date{ margin-top:10px; font-family:'Marcellus', serif; letter-spacing:.12em; font-size:11.5px; color:var(--gold-deep); line-height:1.7; }
 .close-date span{ font-family:'Cormorant Garamond', serif; font-style:italic; letter-spacing:0; font-size:14px; color:var(--brown-soft); }
 
+/* ================================================================================================================
+   MASTER VERSION (client, 6 Dec 2026): Bismillah in calligraphy inside the arch, the hero set on one centred rhythm,
+   an effect on every element (each section arrives, every heading writes itself in, buttons shine, the whole card
+   carries drifting light), one Save the Date button with a Google / Apple choice, one Navigate button per venue
+   that opens turn-by-turn directions, and "Created by Invitivals" at the very end.
+   ================================================================================================================ */
+
+/* ---- Hero: living background ---- */
+.hero{ background:none; isolation:isolate; }
+.hero::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:url('assets/mosque-bg.webp') center/cover no-repeat, #f3e3d3;
+  transform:scale(1.1); transform-origin:50% 40%;
+  transition:transform 3.4s cubic-bezier(.2,.7,.2,1) .5s;
+}
+.is-opening .hero::before{ transform:scale(1); }
+.is-open .hero::before{ animation:heroBreathe 22s ease-in-out 3s infinite alternate; }
+.arch-glow{
+  position:absolute; left:50%; top:8.2%; width:74%; aspect-ratio:1.3; z-index:0; pointer-events:none;
+  transform:translateX(-50%);
+  background:radial-gradient(50% 50% at 50% 30%, rgba(255,233,180,.55), rgba(255,233,180,0) 70%);
+  opacity:0; transition:opacity 2s ease 1.2s;
+}
+.is-opening .arch-glow{ opacity:1; animation:glowPulse 5s ease-in-out 3s infinite; }
+
+/* ---- Hero: Bismillah inside the arch, centred ---- */
+.bismillah{
+  top:22.6cqw; left:10cqw; right:10cqw; height:auto; padding:0;
+  display:flex; flex-direction:column; align-items:center;
+}
+.bis-cal{
+  font-family:'Amiri', serif; font-weight:400; white-space:nowrap; text-align:center;
+  font-size:6.3cqw; line-height:1.8; padding:0 1cqw;
+  color:var(--gold-deep);
+  filter:drop-shadow(0 1px 0 rgba(255,252,240,.8)) drop-shadow(0 0 1.4cqw rgba(255,226,160,.55));
+}
+@supports ((-webkit-background-clip:text) and (-webkit-text-fill-color:transparent)){
+  .bis-cal{
+    background:linear-gradient(100deg, #8a6a24 0%, #a9812e 30%, #f3dca0 45%, #a9812e 60%, #8a6a24 100%);
+    background-size:260% 100%; background-position:100% 0;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .is-open .bis-cal{ animation:foil 7s ease-in-out 1.6s infinite; }
+}
+.bis-cal.write{ clip-path:inset(-40% -4% -60% 100%); }
+.is-opening .bis-cal.write{ animation:writeOnBis 2.4s cubic-bezier(.4,.12,.3,1) 1.3s forwards; }
+.is-open .bis-cal.write{ clip-path:none; }
+.bismillah .ayah{
+  white-space:normal; text-wrap:balance; max-width:50cqw; margin:-.4cqw 0 0; text-align:center;
+  font-size:2.85cqw; line-height:1.32; color:var(--brown-soft);
+}
+.bis-orna{ display:flex; align-items:center; gap:1.6cqw; margin-top:1cqw; }
+.bis-orna i{ width:9cqw; height:1px; background:linear-gradient(90deg, transparent, var(--gold-line)); }
+.bis-orna i:last-child{ background:linear-gradient(90deg, var(--gold-line), transparent); }
+.bis-orna b{ width:1.3cqw; height:1.3cqw; background:var(--gold); transform:rotate(45deg); }
+
+/* ---- Hero: one centred column, one rhythm ---- */
+.hero-copy{ top:46cqw; padding:0 8cqw; }
+.eyebrow{ font-size:2.85cqw; letter-spacing:.24em; padding-left:.24em; }
+.to-nikah{ margin-top:1cqw; font-size:3.5cqw; }
+.hosts{ margin-top:2.2cqw; font-size:4.1cqw; }
+.solicit{ margin-top:.6cqw; font-size:3.4cqw; max-width:72cqw; text-wrap:balance; }
+.name{ font-size:10.6cqw; }
+.name-1{ margin-top:2.6cqw; }
+.name-2{ margin-top:.8cqw; font-size:8.9cqw; line-height:1.04; }
+.parent{ margin-top:1cqw; font-size:2.8cqw; letter-spacing:.06em; }
+.parent-of{ margin-top:.6cqw; }
+.amp-row{ margin-top:1.2cqw; gap:3cqw; }
+.amp-row .line-l, .amp-row .line-r{ width:11cqw; }
+.amp{ font-size:6.6cqw; line-height:1; }
+.hero-copy .parent::before{ inset:-45% -8%; }
+.request{ max-width:none; white-space:nowrap; }
+.request .hijri-line{ display:block; }
+/* the hero lines arrive softly focused */
+.hr{ filter:blur(6px); transition:opacity 1s ease, transform 1.1s cubic-bezier(.22,.9,.3,1), filter 1.1s ease; transition-delay:var(--d, 1s); }
+.is-opening .hr{ filter:blur(0); }
+/* names: a gold-foil light passes across them every few seconds */
+@supports ((-webkit-background-clip:text) and (-webkit-text-fill-color:transparent)){
+  .is-open .name{ animation:nameSheen 7s linear 2.4s infinite; }
+}
+/* monogram: a slow turning ring of light */
+.monogram{ isolation:isolate; }
+.monogram::after{
+  content:""; position:absolute; inset:-7%; border-radius:50%; z-index:-1;
+  background:conic-gradient(from 0deg, rgba(169,129,46,0) 0deg, rgba(232,196,120,.85) 40deg, rgba(169,129,46,0) 90deg, rgba(169,129,46,0) 360deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 88%, #000 90%, #000 99%, transparent 100%);
+  mask:radial-gradient(closest-side, transparent 88%, #000 90%, #000 99%, transparent 100%);
+  animation:spin 6s linear infinite;
+}
+
+/* ---- Reveal-on-scroll: every block arrives ---- */
+.sr{ transition:opacity .9s ease, transform 1s cubic-bezier(.2,.8,.2,1); }
+.sr-l{ transform:translate3d(-9%,24px,0) rotate(-1.2deg); }
+.sr-r{ transform:translate3d(9%,24px,0) rotate(1.2deg); }
+.sr-z{ transform:scale(.9); }
+.sr.in{ transform:none; }
+.sr-f{ opacity:0; transition:opacity 1.2s ease, transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.closing .floral-bl.sr-f{ transform:translate3d(-20%,20%,0) rotate(-12deg) scale(.7); transform-origin:0 100%; }
+.closing .floral-br.sr-f{ transform:translate3d(20%,20%,0) rotate(12deg) scale(.7); transform-origin:100% 100%; }
+.closing .floral.sr-f.in{ opacity:1; transform:none; }
+.closing .floral-bl.in{ animation:floralSwayL 7s ease-in-out 1.8s infinite; }
+.closing .floral-br.in{ animation:floralSwayR 8s ease-in-out 2.2s infinite; }
+
+/* headings write themselves in, letter by letter, then a gold wave runs through them */
+.split .w{ display:inline-block; white-space:nowrap; }
+.split .ch{
+  display:inline-block; opacity:0; transform:translateY(.7em) rotateX(80deg); filter:blur(3px);
+  transition:opacity .55s ease, transform .7s cubic-bezier(.2,.9,.3,1.2), filter .6s ease;
+  transition-delay:calc(var(--i) * 38ms + .1s);
+}
+.in .split .ch, .split.in .ch{ opacity:1; transform:none; filter:none; animation:chWave 7s ease-in-out calc(1.6s + var(--i) * 55ms) infinite; }
+
+/* dividers draw themselves */
+.divider path{ stroke-dasharray:160; stroke-dashoffset:160; transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1) .15s; }
+.divider path[fill="currentColor"]{ stroke-dasharray:none; opacity:0; transition:opacity .6s ease 1.4s; }
+.in .divider path, .divider.in path{ stroke-dashoffset:0; }
+.in .divider path[fill="currentColor"]{ opacity:1; }
+.ev-orna .l, .ev-orna .r{ transform:scaleX(0); transition:transform 1.2s cubic-bezier(.4,.1,.2,1) .2s; }
+.ev-orna .l{ transform-origin:right; } .ev-orna .r{ transform-origin:left; }
+.ev-orna.in .l, .ev-orna.in .r{ transform:none; }
+.ev-orna .d{ transition:transform 1s ease .9s; transform:rotate(45deg) scale(0); }
+.ev-orna.in .d{ transform:rotate(45deg) scale(1); }
+
+/* ---- The celebrations: centred cards ---- */
+.events{ padding:40px 18px 30px; overflow:hidden; }
+.events::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    radial-gradient(40% 18% at 0% 12%, rgba(169,129,46,.10), transparent 70%),
+    radial-gradient(40% 18% at 100% 46%, rgba(123,42,78,.08), transparent 70%),
+    radial-gradient(40% 18% at 0% 82%, rgba(169,129,46,.10), transparent 70%);
+}
+.ev-title{ font-size:14px; letter-spacing:.3em; padding-left:.3em; }
+.ev-list{ gap:22px; perspective:900px; }
+.ev{
+  flex-direction:column; align-items:center; text-align:center;
+  padding:24px 18px 24px; border-radius:22px;
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    var(--ev-bg);
+  box-shadow:0 14px 34px rgba(90,50,60,.13), inset 0 0 0 5px rgba(255,255,255,.55), inset 0 0 0 6px var(--ev-border);
+}
+.ev::before{ height:3px; }
+.ev::after{
+  content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; z-index:3; pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0));
+  transform:skewX(-18deg); opacity:0;
+}
+.ev.in::after{ animation:cardShine 1.6s ease .7s 1 both; }
+.ev-photo{
+  flex:none; width:44%; max-width:200px; min-height:0; aspect-ratio:4/5; margin:0 auto;
+  border-radius:999px 999px 16px 16px; position:relative;
+  box-shadow:0 0 0 4px rgba(255,255,255,.9), 0 0 0 5px var(--ev-border), 0 12px 26px rgba(90,50,60,.2);
+}
+.ev-photo img{ transform:scale(1.22); transition:transform 2.6s cubic-bezier(.2,.7,.2,1) .25s; }
+.ev.in .ev-photo img{ transform:scale(1.02); animation:photoDrift 14s ease-in-out 3s infinite alternate; }
+.ev-body{ width:100%; padding:18px 2px 0; }
+.ev-body > *{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.ev.in .ev-body > *{ opacity:1; transform:none; }
+.ev-body > :nth-child(1){ transition-delay:.35s; } .ev-body > :nth-child(2){ transition-delay:.45s; }
+.ev-body > :nth-child(3){ transition-delay:.55s; } .ev-body > :nth-child(4){ transition-delay:.62s; }
+.ev-body > :nth-child(5){ transition-delay:.69s; } .ev-body > :nth-child(6){ transition-delay:.76s; }
+.ev-body > :nth-child(7){ transition-delay:.84s; } .ev-body > :nth-child(8){ transition-delay:.94s; }
+.ev-tag{ margin:0; font-size:15px; font-size:clamp(13.5px, 4.2cqw, 17px); color:var(--gold-deep); }
+.ev-name{ margin-top:2px; font-size:clamp(24px, 7.6cqw, 32px); letter-spacing:.07em; line-height:1.1; text-wrap:balance; }
+.ev-rule{ display:flex; align-items:center; justify-content:center; gap:8px; margin:10px 0 10px; }
+.ev-rule i{ width:44px; height:1px; background:linear-gradient(90deg, transparent, var(--ev-accent)); opacity:.6; }
+.ev-rule i:last-child{ background:linear-gradient(90deg, var(--ev-accent), transparent); }
+.ev-rule b{ width:6px; height:6px; background:var(--ev-accent); transform:rotate(45deg); }
+.ev-day{ font-family:'Marcellus', serif; letter-spacing:.08em; color:#4f3d28; font-size:clamp(13px, 4cqw, 16px); }
+.ev-hijri{ text-align:center; margin-top:3px; font-size:clamp(12.5px, 3.8cqw, 15px); }
+.ev-time{
+  display:inline-block; margin-top:12px; padding:8px 16px; border-radius:999px;
+  border:1px solid var(--ev-border); background:rgba(255,255,255,.7);
+  font-family:'Marcellus', serif; letter-spacing:.1em; color:var(--ev-accent);
+  font-size:clamp(11.5px, 3.5cqw, 13.5px); line-height:1.35;
+}
+.ev-venue{ flex-direction:column; align-items:center; gap:5px; margin-top:14px; }
+.ev-venue svg{ width:18px; height:18px; margin:0; }
+.ev-venue span{ font-size:clamp(12.5px, 3.8cqw, 15px); line-height:1.5; letter-spacing:.03em; text-wrap:balance; }
+.ev-venue b{ font-family:'Cormorant Garamond', serif; font-weight:700; letter-spacing:.02em; font-size:1.22em; color:#3f2f1c; }
+.ev-map{
+  position:relative; overflow:hidden; margin-top:16px; min-height:46px; padding:12px 26px; gap:9px;
+  font-size:clamp(11.5px, 3.5cqw, 13px); letter-spacing:.2em;
+  background:linear-gradient(160deg, color-mix(in srgb, var(--ev-accent) 82%, #fff), var(--ev-accent) 55%, color-mix(in srgb, var(--ev-accent) 80%, #000));
+  box-shadow:0 8px 20px color-mix(in srgb, var(--ev-accent) 35%, transparent), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.ev-map svg{ width:15px; height:15px; flex:none; }
+.ev-map::after, .cal-btn::after, .dua-send::after{
+  content:""; position:absolute; top:0; bottom:0; left:-80%; width:50%; pointer-events:none;
+  background:linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.45), rgba(255,255,255,0));
+  transform:skewX(-20deg); animation:btnShine 4.6s ease-in-out 2s infinite;
+}
+
+/* ---- Countdown: glass tiles under a passing light ---- */
+.count{
+  margin:36px -18px 0; padding:28px 16px 26px;
+  background:
+    linear-gradient(110deg, rgba(255,226,160,0) 40%, rgba(255,226,160,.13) 50%, rgba(255,226,160,0) 60%) 0 0/260% 100%,
+    linear-gradient(135deg, #451a30 0%, #6d2444 48%, #451a30 100%);
+  animation:sweepBg 7s linear infinite;
+}
+.count-title{ letter-spacing:.28em; padding-left:.28em; }
+.count-grid{ gap:clamp(6px, 2.4cqw, 12px); margin-top:18px; }
+.cu{
+  min-width:clamp(60px, 18cqw, 84px); padding:12px 4px 10px; border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+  border:1px solid rgba(240,214,150,.32); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 6px 16px rgba(0,0,0,.18);
+}
+.cu-n{ font-size:clamp(24px, 8cqw, 34px); }
+.cu-n.tick{ animation:flipIn .42s cubic-bezier(.2,.9,.3,1.3); transform:none; }
+.cu-l{ font-size:clamp(8px, 2.3cqw, 10px); }
+.count-date{ font-size:16px; }
+
+/* ---- Save the Date: a calendar leaf that drops in, one button ---- */
+.cal{ margin-top:40px; perspective:700px; }
+.leaf{
+  position:relative; width:184px; margin:18px auto 20px; padding:0 0 14px;
+  background:linear-gradient(180deg, #fffdf8, #fbf3e6); border:1px solid #e2cfa6; border-radius:16px;
+  box-shadow:0 14px 30px rgba(90,50,60,.16), inset 0 0 0 4px rgba(255,255,255,.7);
+  transform-origin:50% 0; opacity:0; transform:rotateX(-92deg);
+}
+.cal.in .leaf{ animation:leafDrop 1.3s cubic-bezier(.2,.8,.25,1.25) .35s forwards; }
+.leaf-rings{ position:absolute; top:-7px; left:0; right:0; display:flex; justify-content:center; gap:72px; }
+.leaf-rings i{ width:9px; height:16px; border-radius:6px; background:linear-gradient(180deg, #c9a24f, #8a6a24); box-shadow:0 2px 3px rgba(0,0,0,.2); }
+.leaf-top{
+  padding:12px 0 8px; border-radius:15px 15px 0 0;
+  background:linear-gradient(135deg, #5a1f3c, #7b2a4e 55%, #5a1f3c); color:#f6dfb0;
+  font-family:'Marcellus', serif; font-size:11px; letter-spacing:.24em; padding-left:.24em;
+}
+.leaf-day{
+  font-family:'Cormorant Garamond', serif; font-weight:700; font-size:68px; line-height:1; margin-top:8px; color:var(--plum);
+}
+@supports ((-webkit-background-clip:text) and (-webkit-text-fill-color:transparent)){
+  .leaf-day{
+    background:linear-gradient(100deg, #7b2a4e 0%, #7b2a4e 40%, #c98aa6 50%, #7b2a4e 60%, #7b2a4e 100%);
+    background-size:300% 100%; background-position:100% 0;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:foil 6s ease-in-out 2.5s infinite;
+  }
+}
+.leaf-wd{ font-family:'Marcellus', serif; letter-spacing:.2em; font-size:11.5px; color:#4f3d28; text-transform:uppercase; margin-top:2px; }
+.leaf-hj{ white-space:nowrap; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:13px; color:var(--gold-deep); margin-top:4px; padding:0 8px; }
+.cal-btn{ position:relative; overflow:hidden; min-height:50px; padding:13px 30px; font-size:clamp(11.5px, 3.5cqw, 13px); letter-spacing:.2em; }
+.cal-btn::before{
+  content:""; position:absolute; inset:-3px; border-radius:inherit; pointer-events:none;
+  box-shadow:0 0 0 0 rgba(201,162,79,.55); animation:halo 2.8s ease-out 1.5s infinite;
+}
+.cal-btn svg{ width:18px; height:18px; }
+.cal-note{ font-size:14.5px; }
+
+/* ---- The choice: Google Calendar or Apple Calendar ---- */
+.sheet{ position:absolute; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; }
+.sheet[hidden]{ display:none; }
+.sheet-bg{ position:absolute; inset:0; background:rgba(23,16,26,.55); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); opacity:0; transition:opacity .3s ease; }
+.sheet-panel{
+  position:relative; width:100%; max-width:460px; padding:10px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  background:linear-gradient(180deg, #fffaf2, #f6ebdf); border-radius:24px 24px 0 0;
+  box-shadow:0 -14px 40px rgba(0,0,0,.25); text-align:center;
+  transform:translateY(105%); transition:transform .42s cubic-bezier(.2,.9,.25,1);
+}
+.sheet.on .sheet-bg{ opacity:1; }
+.sheet.on .sheet-panel{ transform:none; }
+.sheet-grip{ width:42px; height:4px; border-radius:4px; background:#d9c7a3; margin:0 auto 12px; }
+.sheet-t{ font-family:'Marcellus', serif; letter-spacing:.24em; text-transform:uppercase; color:var(--plum); font-size:14px; }
+.sheet-s{ font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--brown-soft); font-size:15px; margin:4px 0 14px; text-wrap:balance; }
+.sheet-opt{
+  display:flex; align-items:center; gap:14px; width:100%; min-height:64px; margin-top:10px; padding:10px 16px;
+  background:#fffdf8; border:1px solid #e2cfa6; border-radius:16px; text-align:left;
+  color:#3f2f1c; box-shadow:0 4px 12px rgba(90,50,60,.08);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.sheet-opt:hover{ border-color:var(--gold); box-shadow:0 6px 16px rgba(90,50,60,.14); color:#3f2f1c; }
+.sheet-opt:active{ transform:scale(.98); }
+.so-ic{ width:40px; height:40px; flex:none; }
+.so-ic svg{ width:100%; height:100%; display:block; }
+.so-t{ flex:1; display:flex; flex-direction:column; }
+.so-t b{ font-family:'Cormorant Garamond', serif; font-weight:700; font-size:19px; line-height:1.15; }
+.so-t small{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:14px; color:#8a6f52; }
+.so-c{ font-size:26px; color:var(--gold); line-height:1; }
+.sheet-x{
+  margin-top:12px; min-height:46px; width:100%; border:0; background:none; cursor:pointer;
+  font-family:'Marcellus', serif; letter-spacing:.2em; text-transform:uppercase; font-size:12px; color:var(--plum);
+}
+.sheet-opt:focus-visible, .sheet-x:focus-visible, .cal-btn:focus-visible, .ev-map:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ---- Duas: the form fields rise one after another ---- */
+.duas .dua-intro, .duas .duas-strip, .dua-form .df-field, .dua-form .dua-send{
+  opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.duas.in .dua-intro, .duas.in .duas-strip, .duas.in .dua-form .df-field, .duas.in .dua-form .dua-send{ opacity:1; transform:none; }
+.duas.in .dua-intro{ transition-delay:.35s; } .duas.in .duas-strip{ transition-delay:.5s; }
+.duas.in .df-field:nth-child(1){ transition-delay:.6s; } .duas.in .df-field:nth-child(2){ transition-delay:.7s; }
+.duas.in .df-field:nth-child(3){ transition-delay:.8s; } .duas.in .dua-send{ transition-delay:.9s; }
+.dua-form .dua-send{ position:relative; overflow:hidden; }
+.dua-thanks{ animation:thanksIn .7s cubic-bezier(.2,.9,.3,1.2); }
+.dua-thanks .ar{ animation:foilGlow 3s ease-in-out infinite; }
+
+/* ---- Closing ---- */
+.closing{ padding:0 12px 120px; }
+.close-k{ font-size:13px; }
+.close-mono{
+  position:relative; width:74px; height:74px; margin:18px auto 6px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; gap:3px; isolation:isolate;
+  border:1px solid rgba(169,129,46,.6); background:radial-gradient(circle, #fffdf6, rgba(255,252,244,.2));
+}
+.close-mono::after{
+  content:""; position:absolute; inset:-6%; border-radius:50%; z-index:-1;
+  background:conic-gradient(from 180deg, rgba(169,129,46,0) 0deg, rgba(232,196,120,.9) 40deg, rgba(169,129,46,0) 90deg, rgba(169,129,46,0) 360deg);
+  -webkit-mask:radial-gradient(closest-side, transparent 88%, #000 90%, #000 99%, transparent 100%);
+  mask:radial-gradient(closest-side, transparent 88%, #000 90%, #000 99%, transparent 100%);
+  animation:spin 7s linear infinite;
+}
+.close-mono span{ font-family:'Cormorant Garamond', serif; font-style:italic; font-weight:600; font-size:26px; color:var(--plum); line-height:1; }
+.close-mono i{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:14px; color:var(--gold); margin-top:9px; }
+@supports ((-webkit-background-clip:text) and (-webkit-text-fill-color:transparent)){
+  .close-hosts{
+    background:linear-gradient(100deg, #7b2a4e 0%, #7b2a4e 42%, #c98aa6 50%, #7b2a4e 58%, #7b2a4e 100%);
+    background-size:300% 100%; background-position:100% 0;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:foil 6.5s ease-in-out 1s infinite;
+  }
+}
+.close-hosts{ font-size:clamp(19px, 6cqw, 24px); text-wrap:balance; }
+
+/* ---- Created by Invitivals ---- */
+.made-by{
+  position:relative; z-index:5; padding:18px 16px calc(24px + env(safe-area-inset-bottom, 0px)); text-align:center;
+  background:linear-gradient(180deg, #f0dcd2, #ead2c6);
+  border-top:1px solid rgba(169,129,46,.35);
+}
+.made-by a{
+  display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:6px 10px;
+  font-family:'Marcellus', serif; font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--brown-warm);
+}
+.made-by b{ font-weight:400; color:var(--plum); border-bottom:1px solid currentColor; padding-bottom:1px; letter-spacing:.28em; }
+.made-by i{ width:5px; height:5px; border:1px solid currentColor; transform:rotate(45deg); opacity:.7; }
+.made-by a:hover b{ color:var(--gold-deep); }
+
+/* ---- Light drifting over the whole card ---- */
+.ambient{ position:absolute; inset:0; width:100%; height:100%; z-index:30; pointer-events:none; opacity:0; transition:opacity 1.5s ease 1.6s; }
+.is-open .ambient{ opacity:1; }
+
+/* ---- Tap ripple on every button ---- */
+.ripple{ position:absolute; border-radius:50%; pointer-events:none; background:rgba(255,255,255,.45); transform:scale(0); animation:ripple .65s ease-out forwards; }
+
+/* ---- Desktop: a softly lit room around the card ---- */
+.backdrop::before{
+  content:""; position:absolute; inset:-20%;
+  background:
+    radial-gradient(30% 22% at 20% 30%, rgba(169,129,46,.09), transparent 70%),
+    radial-gradient(28% 24% at 80% 70%, rgba(123,42,78,.14), transparent 70%);
+  animation:roomDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes heroBreathe{ from{ transform:scale(1); } to{ transform:scale(1.045); } }
+@keyframes foil{ 0%{ background-position:100% 0; } 35%, 100%{ background-position:0% 0; } }
+@keyframes foilGlow{ 0%,100%{ text-shadow:0 0 0 rgba(255,214,140,0); } 50%{ text-shadow:0 0 14px rgba(255,214,140,.8); } }
+@keyframes writeOnBis{ from{ clip-path:inset(-40% -4% -60% 100%); } to{ clip-path:inset(-40% -4% -60% -4%); } }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@keyframes chWave{ 0%, 8%, 100%{ color:inherit; text-shadow:none; } 4%{ color:#b8892f; text-shadow:0 0 10px rgba(232,196,120,.7); } }
+@keyframes cardShine{ 0%{ left:-60%; opacity:0; } 15%{ opacity:1; } 100%{ left:120%; opacity:0; } }
+@keyframes photoDrift{ from{ transform:scale(1.02) translateY(0); } to{ transform:scale(1.1) translateY(-3%); } }
+@keyframes btnShine{ 0%, 60%{ left:-80%; } 85%, 100%{ left:130%; } }
+@keyframes sweepBg{ from{ background-position:100% 0, 0 0; } to{ background-position:-160% 0, 0 0; } }
+@keyframes flipIn{ 0%{ transform:rotateX(90deg); opacity:.2; } 100%{ transform:none; opacity:1; } }
+@keyframes leafDrop{ 0%{ opacity:0; transform:rotateX(-92deg); } 40%{ opacity:1; } 100%{ opacity:1; transform:rotateX(0); } }
+@keyframes halo{ 0%{ box-shadow:0 0 0 0 rgba(201,162,79,.55); } 70%, 100%{ box-shadow:0 0 0 14px rgba(201,162,79,0); } }
+@keyframes thanksIn{ from{ opacity:0; transform:translateY(16px) scale(.96); } to{ opacity:1; transform:none; } }
+@keyframes floralSwayL{ 0%,100%{ transform:rotate(0); } 50%{ transform:rotate(-1.6deg); } }
+@keyframes floralSwayR{ 0%,100%{ transform:rotate(0); } 50%{ transform:rotate(1.6deg); } }
+@keyframes ripple{ to{ transform:scale(1); opacity:0; } }
+@keyframes roomDrift{ from{ transform:translate3d(-3%,-2%,0); } to{ transform:translate3d(3%,2%,0); } }
+
+@media (prefers-reduced-motion: reduce){
+  .hero::before{ transform:none !important; }
+  .hr{ filter:none !important; }
+  .sr, .sr-l, .sr-r, .sr-z, .sr-f, .ev-body > *, .duas .dua-intro, .duas .duas-strip, .dua-form .df-field, .dua-form .dua-send{ transform:none !important; }
+  .split .ch{ transform:none !important; filter:none !important; transition:opacity .4s ease !important; }
+  .leaf{ transform:none !important; opacity:1 !important; }
+  .divider path{ stroke-dashoffset:0 !important; transition:none !important; }
+  .bis-cal.write{ clip-path:none !important; }
+  .ambient{ display:none !important; }
+  .ev-photo img{ transform:none !important; }
+}
+
 /* ============ Keyframes ============ */
 @keyframes fragFall1{
   0%{ transform:translate(0,0) rotate(0deg) scale(1); opacity:1; }
@@ -926,9 +1312,12 @@ a{ color:var(--gold); text-decoration:none; }
             <span class="fly" style="left:83%; top:15%; --fd:12s; --fw:8s;   --fx:-12px; --fy:12px;"></span>
             <span class="fly" style="left:73%; top:4%;  --fd:9.5s;--fw:4s;   --fx:13px;  --fy:18px;"></span>
           </div>
+          <div class="arch-glow" aria-hidden="true"></div>
           <div class="bismillah hr" style="--d:1.0s">
-            <div class="ar write" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <span class="sr-only" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+            <div class="bis-cal write" lang="ar" dir="rtl" aria-hidden="true">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <div class="ayah">In the Name of Allah, the Most Beneficent, the Most Merciful.</div>
+            <div class="bis-orna" aria-hidden="true"><i></i><b></b><i></i></div>
           </div>
 
           <div class="hero-copy">
@@ -970,72 +1359,51 @@ a{ color:var(--gold); text-decoration:none; }
 
           <div class="ev-list">
 
-            <article class="ev ev-nikah sr">
-              <svg class="ev-art" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 14 C40 14 14 34 14 54 L66 54 C66 34 40 14 40 14 Z" fill="currentColor"/><rect x="10" y="58" width="60" height="5" rx="2.5" fill="currentColor"/><rect x="38.5" y="4" width="3" height="10" rx="1.5" fill="currentColor"/><circle cx="40" cy="4" r="3" fill="currentColor"/></svg>
+            <article class="ev ev-nikah sr sr-l">
               <div class="ev-photo"><img src="assets/ev-nikah.webp" alt="" loading="lazy"></div>
               <div class="ev-body">
-                <div class="ev-head">
-                  <h3 class="ev-name">NIKAH</h3>
-                  <div class="ev-when">
-                    <div class="ev-date">24TH DEC</div>
-                  </div>
-                </div>
-                <div class="ev-hijri"></div>
-                <div class="ev-tag">Insha Allah &middot; Thursday, 24 December 2026</div>
-                <div class="ev-times">
-                  <div class="ev-time"><div class="d" aria-hidden="true"></div><span>NIKAH AFTER NAMAZ-E-ASAR</span></div>
-                </div>
+                <div class="ev-tag">Insha Allah</div>
+                <h3 class="ev-name">NIKAH</h3>
+                <div class="ev-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+                <div class="ev-day">Thursday, 24 December 2026</div>
+                <div class="ev-hijri">14th Rajab-ul-Murajjab 1448 H</div>
+                <div class="ev-time">NIKAH AFTER NAMAZ-E-ASAR</div>
                 <div class="ev-venue">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.7-4-7-7.6-7-11a7 7 0 0 1 14 0c0 3.4-2.3 7-7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-                  <span><b>Jama Masjid</b>, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad</span>
+                  <span><b>Jama Masjid</b><br>Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad</span>
                 </div>
-                <div class="ev-acts">
-                  <a class="ev-map" href="https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6" target="_blank" rel="noopener" aria-label="View the location of Jama Masjid, Hasnabad on Google Maps">VIEW LOCATION <span class="chev" aria-hidden="true">&rsaquo;</span></a>
-                  <a class="ev-cal" data-cal="0" href="#" target="_blank" rel="noopener" aria-label="Add the Nikah to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg><span>ADD TO CALENDAR</span></a>
-                </div>
+                <a class="ev-map" data-nav="0" href="https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6" target="_blank" rel="noopener" aria-label="Navigate to Jama Masjid, Hasnabad in Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="currentColor"/></svg><span>NAVIGATE</span></a>
               </div>
             </article>
 
-            <article class="ev ev-dinner sr">
-              <svg class="ev-art" viewBox="0 0 80 80" aria-hidden="true"><path d="M12 54 a28 28 0 0 1 56 0 Z" fill="currentColor"/><circle cx="40" cy="20" r="4" fill="currentColor"/><rect x="6" y="58" width="68" height="5" rx="2.5" fill="currentColor"/></svg>
+            <article class="ev ev-dinner sr sr-r">
               <div class="ev-photo"><img src="assets/ev-dinner.webp" alt="" loading="lazy"></div>
               <div class="ev-body">
-                <div class="ev-head">
-                  <h3 class="ev-name">RECEPTION / DINNER</h3>
-                  <div class="ev-when">
-                    <div class="ev-date">24TH DEC</div>
-                  </div>
-                </div>
-                <div class="ev-hijri"></div>
-                <div class="ev-tag">Thursday, 24 December 2026</div>
-                <div class="ev-times">
-                  <div class="ev-time"><div class="d" aria-hidden="true"></div><span>DINNER AT 9:00 PM</span></div>
-                </div>
+                <div class="ev-tag">Reception</div>
+                <h3 class="ev-name">RECEPTION / DINNER</h3>
+                <div class="ev-rule" aria-hidden="true"><i></i><b></b><i></i></div>
+                <div class="ev-day">Thursday, 24 December 2026</div>
+                <div class="ev-hijri">14th Rajab-ul-Murajjab 1448 H</div>
+                <div class="ev-time">DINNER AT 9:00 PM</div>
                 <div class="ev-venue">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4.7-4-7-7.6-7-11a7 7 0 0 1 14 0c0 3.4-2.3 7-7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-                  <span><b>Minerva Garden Function Hall</b>, Garden Street, Sagar Road, Champapet, Hyderabad</span>
+                  <span><b>Minerva Garden Function Hall</b><br>Garden Street, Sagar Road, Champapet, Hyderabad</span>
                 </div>
-                <div class="ev-acts">
-                  <a class="ev-map" href="https://maps.app.goo.gl/mULRdSdkRagzCb4x5" target="_blank" rel="noopener" aria-label="View the location of Minerva Garden Function Hall on Google Maps">VIEW LOCATION <span class="chev" aria-hidden="true">&rsaquo;</span></a>
-                  <a class="ev-cal" data-cal="1" href="#" target="_blank" rel="noopener" aria-label="Add the Reception / Dinner to Google Calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg><span>ADD TO CALENDAR</span></a>
-                </div>
+                <a class="ev-map" data-nav="1" href="https://maps.app.goo.gl/mULRdSdkRagzCb4x5" target="_blank" rel="noopener" aria-label="Navigate to Minerva Garden Function Hall in Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z" fill="currentColor"/></svg><span>NAVIGATE</span></a>
               </div>
             </article>
 
           </div>
 
           <!-- Countdown -->
-          <div class="count sr" id="countBox">
+          <div class="count sr sr-z" id="countBox">
             <img class="mini-lantern ml-l" src="assets/lantern.webp" alt="">
             <img class="mini-lantern ml-r" src="assets/lantern.webp" alt="">
             <div class="count-title">COUNTING DOWN TO THE NIKAH</div>
             <div class="count-grid" id="countGrid" role="timer" aria-label="Countdown to Thursday, 24 December 2026">
               <div class="cu"><div class="cu-n" id="cdD">--</div><div class="cu-l">DAYS</div></div>
-              <div class="cu-sep" aria-hidden="true">&#9670;</div>
               <div class="cu"><div class="cu-n" id="cdH">--</div><div class="cu-l">HOURS</div></div>
-              <div class="cu-sep" aria-hidden="true">&#9670;</div>
               <div class="cu"><div class="cu-n" id="cdM">--</div><div class="cu-l">MINUTES</div></div>
-              <div class="cu-sep" aria-hidden="true">&#9670;</div>
               <div class="cu"><div class="cu-n" id="cdS">--</div><div class="cu-l">SECONDS</div></div>
             </div>
             <div class="count-date" id="countDate"></div>
@@ -1043,17 +1411,21 @@ a{ color:var(--gold); text-decoration:none; }
             <div class="count-done" id="countDone">Alhamdulillah &mdash; the blessed day is here!</div>
           </div>
 
-          <!-- Save the dates -->
+          <!-- Save the date: one button, then Google Calendar or Apple Calendar -->
           <div class="cal sr">
             <div class="divider" aria-hidden="true">
               <svg viewBox="0 0 150 28" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 22 H50 M100 22 H150" stroke-width="1" opacity=".65"/><path d="M50 22 C58 22 61 18 63 13 C65 8.5 68 7 75 7 C82 7 85 8.5 87 13 C89 18 92 22 100 22" stroke-width="1.2"/><path d="M75 7 V4.5" stroke-width="1"/><path d="M75 1 l2.2 2.2 -2.2 2.2 -2.2 -2.2 z" fill="currentColor" stroke="none"/></svg>
             </div>
             <h2 class="sec-title">SAVE THE DATE</h2>
-            <div class="cal-btns">
-              <a class="cal-btn" data-cal="0" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg>NIKAH &middot; GOOGLE CALENDAR</a>
-              <a class="cal-btn" data-cal="1" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/></svg>DINNER &middot; GOOGLE CALENDAR</a>
+            <div class="leaf" aria-hidden="true">
+              <div class="leaf-rings"><i></i><i></i></div>
+              <div class="leaf-top">DECEMBER &middot; 2026</div>
+              <div class="leaf-day">24</div>
+              <div class="leaf-wd">Thursday</div>
+              <div class="leaf-hj">14th Rajab-ul-Murajjab 1448 H</div>
             </div>
-            <div class="cal-note">Thursday, 24 December 2026 &middot; opens Google Calendar with the details filled in</div>
+            <button class="cal-btn" id="saveBtn" type="button" aria-haspopup="dialog" aria-controls="calSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v4M16 3v4"/><path d="M12 12.5v5M9.5 15h5"/></svg><span>SAVE THE DATE</span></button>
+            <div class="cal-note">Add the day to Google Calendar or Apple Calendar</div>
           </div>
 
           <!-- Blessings & du'a wall -->
@@ -1097,7 +1469,8 @@ a{ color:var(--gold); text-decoration:none; }
               <div class="divider" aria-hidden="true">
                 <svg viewBox="0 0 150 28" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 22 H50 M100 22 H150" stroke-width="1" opacity=".65"/><path d="M50 22 C58 22 61 18 63 13 C65 8.5 68 7 75 7 C82 7 85 8.5 87 13 C89 18 92 22 100 22" stroke-width="1.2"/><path d="M75 7 V4.5" stroke-width="1"/><path d="M75 1 l2.2 2.2 -2.2 2.2 -2.2 -2.2 z" fill="currentColor" stroke="none"/></svg>
               </div>
-              <div class="close-k">Awaiting your gracious presence</div>
+              <div class="close-k sr-t">Awaiting your gracious presence</div>
+              <div class="close-mono" aria-hidden="true"><span>L</span><i>&amp;</i><span>A</span></div>
               <div class="note">With best compliments from</div>
               <div class="close-hosts">Mrs. &amp; Mr. Mohammed Jahangir Baba</div>
               <div class="close-date">Thursday, 24 December 2026<br><span>14th Rajab-ul-Murajjab 1448 H</span></div>
@@ -1107,9 +1480,35 @@ a{ color:var(--gold); text-decoration:none; }
           </div>
         </section>
 
+        <footer class="made-by">
+          <a href="https://invitivals.com/?utm_source=invitation&amp;utm_medium=footer&amp;utm_campaign=nikah-lubna-azeem" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Created by <b>Invitivals</b></span><i aria-hidden="true"></i></a>
+        </footer>
+
       </div>
     </main>
 
+    <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+
+    <!-- Save the date: Google Calendar or Apple Calendar -->
+    <div class="sheet" id="calSheet" role="dialog" aria-modal="true" aria-labelledby="calSheetT" hidden>
+      <div class="sheet-bg" data-close></div>
+      <div class="sheet-panel">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-t" id="calSheetT">Save the Date</div>
+        <div class="sheet-s">Thursday, 24 December 2026 &middot; 14th Rajab-ul-Murajjab 1448 H</div>
+        <a class="sheet-opt" id="optGoogle" href="#" target="_blank" rel="noopener">
+          <span class="so-ic so-g" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="3" fill="#fff" stroke="#4285F4" stroke-width="1.6"/><path d="M3 9h18" stroke="#4285F4" stroke-width="1.6"/><path d="M8 2.8v3.4M16 2.8v3.4" stroke="#4285F4" stroke-width="1.6" stroke-linecap="round"/><text x="12" y="18.2" text-anchor="middle" font-size="7.6" font-family="Arial, sans-serif" font-weight="700" fill="#34A853">24</text></svg></span>
+          <span class="so-t"><b>Google Calendar</b><small>Android, Gmail &amp; any browser</small></span>
+          <span class="so-c" aria-hidden="true">&rsaquo;</span>
+        </a>
+        <a class="sheet-opt" id="optApple" href="save-the-date.ics">
+          <span class="so-ic so-a" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="#fff" stroke="#d1d1d6" stroke-width="1.2"/><text x="12" y="9" text-anchor="middle" font-size="4.4" font-family="Arial, sans-serif" font-weight="700" fill="#ff3b30">THU</text><text x="12" y="18" text-anchor="middle" font-size="8.6" font-family="Arial, sans-serif" fill="#1c1c1e">24</text></svg></span>
+          <span class="so-t"><b>Apple Calendar</b><small>iPhone, iPad, Mac &amp; other apps</small></span>
+          <span class="so-c" aria-hidden="true">&rsaquo;</span>
+        </a>
+        <button class="sheet-x" type="button" data-close>Cancel</button>
+      </div>
+    </div>
     <!-- ======== Envelope cover ======== -->
     <button class="cover" id="cover" type="button" aria-label="Open the Nikah invitation">
       <div class="door door-l" aria-hidden="true"></div>
@@ -1143,9 +1542,11 @@ a{ color:var(--gold); text-decoration:none; }
   <style>
     .cover{ display:none; }
     .invite{ opacity:1 !important; transform:none !important; overflow-y:auto !important; }
-    .hr, .sr{ opacity:1 !important; transform:none !important; }
+    .hr, .sr, .ev-body > *, .duas .dua-intro, .duas .duas-strip{ opacity:1 !important; transform:none !important; filter:none !important; }
     .lantern .drop{ opacity:1 !important; transform:none !important; }
-    .bismillah .ar.write{ clip-path:none !important; }
+    .bis-cal.write{ clip-path:none !important; }
+    .divider path{ stroke-dashoffset:0 !important; } .divider path[fill="currentColor"]{ opacity:1 !important; }
+    .closing .floral{ opacity:1 !important; }
     .count, .cal, .dua-form, .audio-btn, .scroll-btn{ display:none !important; }
     .duas-track{ animation:none !important; }
   </style>
@@ -1159,21 +1560,25 @@ a{ color:var(--gold); text-decoration:none; }
      No Nikah hour was supplied ("after Namaz-e-Asar"), so the countdown runs to the first moment of the day (India
      time) and the Nikah's calendar entry is an all-day one; the dinner's starts (and ends) at 9:00 PM, no end time was
      supplied. Nikah map: the supplied link ended in "…Jama" and does not open; the link without it is used (flagged).
-     No music was supplied: the design's own gentle generated melody plays (no song file). */
+     No music was supplied: the design's own gentle generated melody plays (no song file).
+     Save the Date (client, 6 Dec): ONE button, then Google Calendar or Apple Calendar (save-the-date.ics, written by
+     tools/nikah-lubna-azeem/build.mjs from the same words). One all-day entry for the day, carrying both functions.
+     Navigate (client, 6 Dec): opens Google Maps turn-by-turn straight away, to the exact pin of each supplied link
+     (maps.app.goo.gl/PSKkxSrbiUF6Mc5b6 = Masjid E Khurshid Jahi, Khalandar Nagar, Hasnabad, Santosh Nagar, 17.344097,
+     78.5046637; maps.app.goo.gl/mULRdSdkRagzCb4x5 = Minerva Garden Function Hall, 17.347754, 78.5182599). */
   var CONFIG = {
     nikahDate: '2026-12-24T00:00:00+05:30',
     nikahDateLabel: 'Thursday, 24 December 2026',
     nikahHijriLabel: '14th Rajab-ul-Murajjab 1448 H',
     musicFile: '',
-    calendarEvents: [
-      { title: 'Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan', allDay: '20261224',
-        venue: 'Jama Masjid, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad',
-        details: 'Insha Allah, Nikah after Namaz-e-Asar.\nJama Masjid, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad.\nThursday, 24 December 2026 · 14th Rajab-ul-Murajjab 1448 H.',
-        hijri: '14th Rajab-ul-Murajjab 1448 H', map: 'https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6' },
-      { title: 'Reception / Dinner · Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan', start: '20261224T210000',
-        venue: 'Minerva Garden Function Hall, Garden Street, Sagar Road, Champapet, Hyderabad',
-        details: 'Dinner at 9:00 PM.\nMinerva Garden Function Hall, Garden Street, Sagar Road, Champapet, Hyderabad.\nThursday, 24 December 2026.',
-        hijri: '14th Rajab-ul-Murajjab 1448 H', map: 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5' }
+    saveTheDate: {
+      title: 'Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan', allDay: '20261224',
+      venue: 'Jama Masjid, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad',
+      details: 'Insha Allah · Thursday, 24 December 2026 · 14th Rajab-ul-Murajjab 1448 H.\n\nNikah after Namaz-e-Asar: Jama Masjid, Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad.\nhttps://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6\n\nReception / Dinner at 9:00 PM: Minerva Garden Function Hall, Garden Street, Sagar Road, Champapet, Hyderabad.\nhttps://maps.app.goo.gl/mULRdSdkRagzCb4x5\n\nInvitation: https://invitivals.com/nikah-lubna-azeem/'
+    },
+    navigate: [
+      { name: 'Jama Masjid, Hasnabad', pin: '17.344097,78.5046637', link: 'https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6' },
+      { name: 'Minerva Garden Function Hall', pin: '17.347754,78.5182599', link: 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5' }
     ]
   };
   /* ═════════════════════════════════════════════════════════════ */
@@ -1384,24 +1789,142 @@ a{ color:var(--gold); text-decoration:none; }
     iv = setInterval(tick, 1000);
   })();
 
-  /* ---------- Save the date: Google Calendar (each event its own link, India time) ---------- */
+  /* ---------- Save the Date: one button, then Google Calendar or Apple Calendar (India time) ---------- */
   (function(){
-    function gcal(ev){
-      var dates;
-      if (ev.allDay) {
-        var d = new Date(Date.UTC(+ev.allDay.slice(0, 4), +ev.allDay.slice(4, 6) - 1, +ev.allDay.slice(6, 8) + 1));
-        dates = ev.allDay + '/' + d.toISOString().slice(0, 10).replace(/-/g, '');
-      } else dates = ev.start + '/' + ev.start;
-      return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-        + '&text=' + encodeURIComponent(ev.title)
-        + '&dates=' + dates
-        + '&ctz=Asia/Kolkata'
-        + '&location=' + encodeURIComponent(ev.venue)
-        + '&details=' + encodeURIComponent(ev.details + '\nMap: ' + ev.map);
+    var ev = CONFIG.saveTheDate;
+    var next = new Date(Date.UTC(+ev.allDay.slice(0, 4), +ev.allDay.slice(4, 6) - 1, +ev.allDay.slice(6, 8) + 1));
+    document.getElementById('optGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(ev.title)
+      + '&dates=' + ev.allDay + '/' + next.toISOString().slice(0, 10).replace(/-/g, '')
+      + '&ctz=Asia/Kolkata'
+      + '&location=' + encodeURIComponent(ev.venue)
+      + '&details=' + encodeURIComponent(ev.details);
+    var sheet = document.getElementById('calSheet'), btn = document.getElementById('saveBtn'), timer = 0;
+    function openSheet(){
+      clearTimeout(timer);
+      sheet.hidden = false;
+      void sheet.offsetWidth;
+      sheet.classList.add('on');
+      setTimeout(function(){ try { document.getElementById('optGoogle').focus({ preventScroll: true }); } catch(e) {} }, 80);
     }
-    [].forEach.call(document.querySelectorAll('[data-cal]'), function(a){
-      var ev = CONFIG.calendarEvents[+a.getAttribute('data-cal')];
-      if (ev) a.href = gcal(ev);
+    function closeSheet(){
+      if (sheet.hidden) return;
+      sheet.classList.remove('on');
+      timer = setTimeout(function(){ sheet.hidden = true; }, reduced ? 0 : 420);
+      try { btn.focus({ preventScroll: true }); } catch(e) {}
+    }
+    btn.addEventListener('click', openSheet);
+    [].forEach.call(sheet.querySelectorAll('[data-close]'), function(el){ el.addEventListener('click', closeSheet); });
+    [].forEach.call(sheet.querySelectorAll('.sheet-opt'), function(a){ a.addEventListener('click', function(){ setTimeout(closeSheet, 250); }); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+  })();
+
+  /* ---------- Navigate: straight into Google Maps turn-by-turn, to the exact pin of each supplied link ---------- */
+  (function(){
+    [].forEach.call(document.querySelectorAll('[data-nav]'), function(a){
+      var v = CONFIG.navigate[+a.getAttribute('data-nav')];
+      if (v && v.pin) a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(v.pin) + '&travelmode=driving&dir_action=navigate';
+    });
+  })();
+
+  /* ---------- Headings write themselves in, letter by letter ---------- */
+  (function(){
+    [].forEach.call(document.querySelectorAll('.ev-title, .sec-title, .count-title, .close-k'), function(h){
+      var label = h.textContent.replace(/\s+/g, ' ').trim(), i = 0;
+      h.setAttribute('aria-label', label);
+      h.innerHTML = label.split(' ').map(function(word){
+        return '<span class="w" aria-hidden="true">' + word.split('').map(function(c){
+          return '<span class="ch" style="--i:' + (i++) + '">' + c.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+        }).join('') + '</span>';
+      }).join(' ');
+      h.classList.add('split');
+    });
+  })();
+
+  /* ---------- The closing flowers grow in from their corners ---------- */
+  (function(){
+    var fl = [].slice.call(document.querySelectorAll('.closing .floral'));
+    fl.forEach(function(el){ el.classList.add('sr-f'); });
+    if (!('IntersectionObserver' in window)) { fl.forEach(function(el){ el.classList.add('in'); }); return; }
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io2.unobserve(en.target); } });
+    }, { root: invite, threshold: 0.05 });
+    fl.forEach(function(el){ io2.observe(el); });
+  })();
+
+  /* ---------- A soft ripple where a button is tapped ---------- */
+  (function(){
+    if (reduced) return;
+    document.addEventListener('pointerdown', function(e){
+      var b = e.target.closest && e.target.closest('.ev-map, .cal-btn, .dua-send, .scroll-btn, .sheet-opt, .dua-again');
+      if (!b) return;
+      var r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+      var sp = document.createElement('span');
+      sp.className = 'ripple';
+      sp.style.width = sp.style.height = s + 'px';
+      sp.style.left = (e.clientX - r.left - s / 2) + 'px';
+      sp.style.top = (e.clientY - r.top - s / 2) + 'px';
+      if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+      b.style.overflow = 'hidden';
+      b.appendChild(sp);
+      setTimeout(function(){ sp.remove(); }, 700);
+    }, { passive: true });
+  })();
+
+  /* ---------- Light drifting over the whole card: rose petals and golden motes ---------- */
+  (function(){
+    if (reduced) return;
+    var cv = document.getElementById('ambient');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, raf = 0, last = 0, items = [];
+    function size(){
+      var r = cv.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2); w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    function make(top){
+      var petal = Math.random() < 0.45;
+      return {
+        petal: petal, x: Math.random() * w, y: top ? -20 : Math.random() * h,
+        s: petal ? 5 + Math.random() * 4 : 0.8 + Math.random() * 1.6,
+        vy: petal ? 14 + Math.random() * 16 : -(4 + Math.random() * 8),
+        sw: 10 + Math.random() * 22, ph: Math.random() * 6.3, fr: 0.3 + Math.random() * 0.5,
+        rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 1.6, a: petal ? 0.35 + Math.random() * 0.25 : 0.3 + Math.random() * 0.5
+      };
+    }
+    function seed(){ items = []; var n = Math.round(Math.min(26, Math.max(14, w * h / 16000))); for (var i = 0; i < n; i++) items.push(make(false)); }
+    function tick(ts){
+      raf = requestAnimationFrame(tick);
+      if (!last) last = ts;
+      var dt = Math.min((ts - last) / 1000, 0.05), t = ts / 1000; last = ts;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        p.y += p.vy * dt; p.rot += p.vr * dt;
+        var x = p.x + Math.sin(t * p.fr + p.ph) * p.sw;
+        if (p.petal && p.y > h + 20) { items[i] = make(true); continue; }
+        if (!p.petal && p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.petal) {
+          ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.62 + 0.38 * Math.sin(t * 1.6 + p.ph));
+          ctx.globalAlpha = p.a;
+          var g = ctx.createLinearGradient(-p.s, -p.s, p.s, p.s);
+          g.addColorStop(0, 'rgba(240,190,205,1)'); g.addColorStop(1, 'rgba(176,92,120,1)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.62, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        } else {
+          ctx.globalAlpha = p.a * (0.55 + 0.45 * Math.sin(t * 2 + p.ph));
+          var rg = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.s * 4);
+          rg.addColorStop(0, 'rgba(255,226,160,1)'); rg.addColorStop(1, 'rgba(255,214,140,0)');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, p.y, p.s * 4, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function go(){ size(); seed(); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    var wait = setInterval(function(){ if (phase === 'open') { clearInterval(wait); go(); } }, 300);
+    window.addEventListener('resize', function(){ if (phase === 'open') go(); });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (phase === 'open') { last = 0; raf = requestAnimationFrame(tick); }
     });
   })();
 
@@ -1451,10 +1974,6 @@ a{ color:var(--gold); text-decoration:none; }
   /* ---------- Hijri dates (from CONFIG — the family's own calendar) ---------- */
   (function(){
     document.getElementById('countHijri').textContent = CONFIG.nikahHijriLabel || '';
-    [].forEach.call(document.querySelectorAll('.ev-hijri'), function(el, i){
-      var ev = CONFIG.calendarEvents[i];
-      if (ev && ev.hijri) el.textContent = ev.hijri;
-    });
   })();
 
   /* ---------- Interactive lanterns — tap to flare & release a light ---------- */
@@ -1673,6 +2192,5 @@ a{ color:var(--gold); text-decoration:none; }
 })();
 </script>
 
-<script src="/_credit/v1/credit.js" defer data-into="#invite" data-color="var(--brown-warm)"></script>
 </body>
 </html>

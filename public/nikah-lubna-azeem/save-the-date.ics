@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Nikah of Lubna & Azeem//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nikah-lubna-azeem-20261224@invitivals.com
+DTSTAMP:20261206T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan
+LOCATION:Jama Masjid\, Hasnabad\, Qalandar Nagar\, Santosh Nagar\, Hyderaba
+ d
+DESCRIPTION:Insha Allah · Thursday\, 24 December 2026 · 14th Rajab-ul-Mur
+ ajjab 1448 H.\n\nNikah after Namaz-e-Asar: Jama Masjid\, Hasnabad\, Qaland
+ ar Nagar\, Santosh Nagar\, Hyderabad.\nhttps://maps.app.goo.gl/PSKkxSrbiUF
+ 6Mc5b6\n\nReception / Dinner at 9:00 PM: Minerva Garden Function Hall\, Ga
+ rden Street\, Sagar Road\, Champapet\, Hyderabad.\nhttps://maps.app.goo.gl
+ /mULRdSdkRagzCb4x5\n\nInvitation: https://invitivals.com/nikah-lubna-azeem
+ /
+URL:https://invitivals.com/nikah-lubna-azeem/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
