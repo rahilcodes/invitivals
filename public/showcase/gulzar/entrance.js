@@ -57,6 +57,12 @@
     return critical.every(img => img.complete && img.naturalWidth > 0);
   });
 
+  // The script face can arrive after the first fit (a fast ?opened=1 dock, reduced motion): fit again then.
+  document.fonts?.ready.then(() => requestAnimationFrame(fitNames));
+  document.fonts?.addEventListener?.('loadingdone', () => requestAnimationFrame(fitNames));
+  document.addEventListener('gulzar:fit', fitNames);
+  window.addEventListener('load', () => setTimeout(fitNames, 60));
+
   function observeArchitecture() {
     heroObserver?.disconnect();
     if (!('IntersectionObserver' in window)) return;

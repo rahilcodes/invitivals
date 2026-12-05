@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gulzar//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:gulzar-noor-basha-noor-e-ayen-2026-10-02--nikah@gulzar.example
+DTSTAMP:20261205T164628Z
+DTSTART:20261002T060000Z
+DTEND:20261002T093000Z
+SUMMARY:Noor Basha & Noor e Ayen · Nikah
+LOCATION:Prince Function Hall\, Ganjipet Road\, Gadwal
+DESCRIPTION:The most beautiful chapter begins.\nYour presence and prayers 
+ are the greatest gifts to us. We await you with open hearts.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:gulzar-noor-basha-noor-e-ayen-2026-10-02--valima@gulzar.example
+DTSTAMP:20261205T164628Z
+DTSTART:20261004T080000Z
+DTEND:20261004T110000Z
+SUMMARY:Noor Basha & Noor e Ayen · Valima
+LOCATION:A.B Convention Hall\, Kasapuram Road\, Near SSGS Degree College\,
+  Guntakal\, Anantapur\, Andhra Pradesh
+DESCRIPTION:A joyous gathering to celebrate the newlyweds.\nYour presence 
+ and prayers are the greatest gifts to us. We await you with open hearts.
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

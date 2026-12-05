@@ -5,31 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#214f50">
   <link rel="canonical" href="https://invitivals.com/showcase/gulzar/">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="description" content="You are cordially invited to the Nikah ceremonies of Noor Basha &amp; Noor e Ayen · 2nd October 2026, Prince Function Hall, Gadwal.">
   <meta property="og:title" content="Nikah of Noor Basha &amp; Noor e Ayen">
   <meta property="og:description" content="You are cordially invited to the Nikah ceremonies of Noor Basha &amp; Noor e Ayen · 2nd October 2026, Prince Function Hall, Gadwal.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://invitivals.com/showcase/gulzar/">
-  <meta property="og:image" content="https://invitivals.com/showcase/previews/gulzar.jpg/">
+  <meta property="og:image" content="https://invitivals.com/showcase/previews/gulzar.jpg">
   <meta property="og:image:alt" content="Nikah of Noor Basha &amp; Noor e Ayen — an illustrated palace garden invitation">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <title>Nikah of Noor Basha &amp; Noor e Ayen</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=20261202">
-  <link rel="stylesheet" href="guest-experience.css?v=20261202">
-  <link rel="stylesheet" href="palace-entrance.css?v=20261202">
-  <link rel="stylesheet" href="experience.css?v=20261202">
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=2026120502">
+  <link rel="stylesheet" href="styles.css?v=2026120502">
+  <link rel="stylesheet" href="palace-entrance.css?v=2026120502">
+  <link rel="stylesheet" href="invitation.css?v=2026120502">
   <link rel="preload" as="image" href="assets/webp/entrance-frame.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/webp/door-leaf.webp" fetchpriority="high">
   <link rel="preload" as="image" href="assets/webp/paper-texture.webp">
   <link rel="preload" as="font" href="assets/fonts/font-6.woff" type="font/woff" crossorigin>
-  <script src="invitation-config.js?v=20261202" defer></script>
-  <script src="template-utils.js?v=20261202" defer></script>
-  <script src="app.js?v=20261202" defer></script>
-  <script src="entrance.js?v=20261202" defer></script>
+  <script src="invitation-config.js?v=2026120502" defer></script>
+  <script src="template-utils.js?v=2026120502" defer></script>
+  <script src="app.js?v=2026120502" defer></script>
+  <script src="entrance.js?v=2026120502" defer></script>
 </head>
 <body class="is-sealed">
   <a class="skip-link" href="#celebrations">Skip to celebrations</a>
@@ -70,11 +69,13 @@
   <main class="invitation" id="invitation">
     <div class="continuous-border border-left" aria-hidden="true"></div>
     <div class="continuous-border border-right" aria-hidden="true"></div>
+
+    <!-- 1 · The arch: the very scene the doors opened on -->
     <header class="hero" id="home">
       <div class="hero-frame-host" id="hero-frame-host">
       <div class="hero-copy">
         <p class="bismillah" id="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <img class="flourish hero-flourish" src="assets/webp/gold-flourish.webp" alt="">
+        <img class="flourish hero-flourish" src="assets/webp/m/gold-flourish.webp" width="520" height="74" alt="">
         <p class="eyebrow" data-bind="eyebrow">You are cordially invited</p>
         <p class="invitation-line" data-bind="invitationLine">to the Nikah ceremonies of</p>
         <h1 class="couple-names" id="couple-names" tabindex="-1"><span data-bind="couple.first">Noor Basha</span><span class="ampersand">&amp;</span><span data-bind="couple.second">Noor e Ayen</span></h1>
@@ -83,113 +84,180 @@
       <div class="hero-details">
         <p class="guest-line" id="guest-line" hidden>Especially for <strong id="guest-name-line"></strong></p>
         <p class="hero-venue"><span id="hero-events-line">Nikah &amp; Valima</span><span id="hero-cities-line">Gadwal · Guntakal</span></p>
-        <a class="scroll-cue" id="scroll-cue" href="#welcome"><span>Scroll to explore</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="scroll-cue" id="scroll-cue" href="#welcome" data-scroll-to="welcome"><span>Scroll to explore</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </div>
     </header>
 
+    <!-- 2 · The verse and both families -->
     <section class="section welcome-section" id="welcome" aria-labelledby="welcome-title">
-      <div class="reveal reveal-stagger">
-        <p class="verse" id="verse-text">“And We created you in pairs”</p>
-        <p class="verse-source" id="verse-source">— Qur’an 78:8 —</p>
-        <h2 id="welcome-title" class="italic-heading" data-bind="familiesLine">Together with their families</h2>
-        <div class="family-lines" id="family-lines">
-          <p class="family-name" data-bind="couple.first">Noor Basha</p>
+      <img class="spray spray-welcome" src="assets/webp/m/rose-spray.webp" width="560" height="560" alt="" loading="lazy" decoding="async" data-parallax="-.10">
+      <p class="verse" id="verse-text" data-split="words">“And We created you in pairs”</p>
+      <p class="verse-source" id="verse-source" data-split="letters">Qur’an 78:8</p>
+      <img class="flourish" src="assets/webp/m/gold-flourish.webp" width="520" height="74" alt="" loading="lazy" data-reveal="draw">
+      <h2 id="welcome-title" class="italic-heading" data-bind="familiesLine" data-split="words">Together with their families</h2>
+      <div class="family-lines" id="family-lines">
+        <div class="family" data-reveal="left">
+          <p class="family-name" data-bind="couple.first" data-ink>Noor Basha</p>
           <p class="family-of" data-bind="couple.firstParent">Son of Nayaz Basha</p>
-          <p class="family-amp" aria-hidden="true">&amp;</p>
-          <p class="family-name" data-bind="couple.second">Noor e Ayen</p>
+        </div>
+        <div class="family-medallion" data-reveal="spin" aria-hidden="true">
+          <img src="assets/webp/m/monogram-medallion.webp" width="420" height="420" alt="" loading="lazy" decoding="async">
+          <span>&amp;</span>
+        </div>
+        <div class="family" data-reveal="right">
+          <p class="family-name" data-bind="couple.second" data-ink>Noor e Ayen</p>
           <p class="family-of" data-bind="couple.secondParent">Daughter of Late Mohamed Iliyas Sahab</p>
         </div>
-        <p class="body-copy welcome-copy" data-bind="welcome">Request the honour of your presence and blessings as they unite in marriage</p>
       </div>
-      <div class="date-reveal reveal" id="date-reveal">
-        <img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy">
-        <h3 class="date-reveal-title">The Nikah date</h3>
+      <p class="body-copy welcome-copy" data-bind="welcome" data-split="words">Request the honour of your presence and blessings as they unite in marriage</p>
+    </section>
+
+    <div class="thread" data-progress aria-hidden="true"><span class="thread-line"></span><span class="thread-knot"></span></div>
+
+    <!-- 3 · The date, under gold -->
+    <section class="section date-section" id="date" aria-labelledby="date-title">
+      <p class="kicker" data-split="letters">Mark the day</p>
+      <h2 id="date-title" data-split="words">The Nikah Date</h2>
+      <div class="scratch-wrap" data-reveal="zoom">
         <div class="scratch-card" id="scratch-card">
-          <div class="scratch-under" id="scratch-under" aria-live="polite">
+          <div class="scratch-under" id="scratch-under">
             <span class="scratch-weekday" id="scratch-weekday">Friday</span>
             <strong class="scratch-date" id="scratch-date">2nd October 2026</strong>
             <span class="scratch-time" id="scratch-time">11:30 AM</span>
             <span class="scratch-hijri" id="scratch-hijri">20th Rabi' us Sani 1448 AH</span>
           </div>
-          <canvas class="scratch-cover" id="scratch-cover" aria-label="Scratch to reveal the wedding date" role="img"></canvas>
+          <canvas class="scratch-cover" id="scratch-cover" role="img" aria-label="A gold card covering the Nikah date"></canvas>
         </div>
-        <p class="scratch-hint" id="scratch-hint">Scratch the card to reveal the date</p>
-        <a class="button button-primary save-date" id="save-date" href="#" target="_blank" rel="noopener">Save the Date</a>
-        <p class="save-date-note">Opens Google Calendar</p>
       </div>
-      <div class="countdown-block reveal" id="countdown-block">
-        <h3 class="countdown-title">Counting down to the Nikah</h3>
-        <div class="countdown" id="countdown" role="timer" aria-label="Time until the Nikah">
-          <div class="countdown-cell"><span id="days">—</span><small>Days</small></div>
-          <div class="countdown-cell"><span id="hours">—</span><small>Hours</small></div>
-          <div class="countdown-cell"><span id="minutes">—</span><small>Minutes</small></div>
-          <div class="countdown-cell"><span id="seconds">—</span><small>Seconds</small></div>
-        </div>
-        <p class="countdown-caption" id="countdown-caption">Until our Nikah</p>
+      <p class="scratch-hint" id="scratch-hint" data-reveal="fade">Rub the gold side to side to reveal the date · <button type="button" class="link-button" id="scratch-reveal">or tap to reveal</button></p>
+      <div class="action-stack" data-reveal="up">
+        <a class="button button-primary save-date" id="save-date" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer"><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1ZM8 14h2m4 0h2m-8 3h2"/></svg><span>Save the Date</span></a>
+        <p class="action-note">Opens Google Calendar with the Nikah filled in</p>
       </div>
     </section>
 
+    <!-- 4 · The countdown, under two lanterns -->
+    <section class="section count-section" id="countdown-block" aria-labelledby="countdown-title">
+      <img class="hang-lantern hang-left" src="assets/webp/m/lantern.webp" width="240" height="720" alt="" loading="lazy" decoding="async">
+      <img class="hang-lantern hang-right" src="assets/webp/m/lantern.webp" width="240" height="720" alt="" loading="lazy" decoding="async">
+      <h3 class="countdown-title" id="countdown-title" data-split="words">Counting down to the Nikah</h3>
+      <div class="countdown" id="countdown" role="timer" aria-label="Time until the Nikah" data-reveal="up">
+        <div class="countdown-cell"><span id="days">00</span><small>Days</small></div>
+        <div class="countdown-cell"><span id="hours">00</span><small>Hours</small></div>
+        <div class="countdown-cell"><span id="minutes">00</span><small>Minutes</small></div>
+        <div class="countdown-cell"><span id="seconds">00</span><small>Seconds</small></div>
+      </div>
+      <p class="countdown-caption" id="countdown-caption" data-reveal="fade">Until the Nikah</p>
+    </section>
+
+    <div class="thread" data-progress aria-hidden="true"><span class="thread-line"></span><span class="thread-knot"></span></div>
+
+    <!-- 5 · The celebrations -->
     <section class="section celebrations-section" id="celebrations" aria-labelledby="celebrations-title">
-      <div class="section-intro reveal"><img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy"><h2 id="celebrations-title">The Celebrations</h2><p class="italic" id="celebrations-tagline">Two moments. One beautiful beginning.</p></div>
-      <div id="events"></div>
+      <div class="urn-stage">
+        <img class="urn urn-left" src="assets/webp/m/floral-urn.webp" width="420" height="525" alt="" loading="lazy" decoding="async" data-reveal="rise">
+        <div class="urn-stage-copy">
+          <img class="flourish" src="assets/webp/m/gold-flourish.webp" width="520" height="74" alt="" loading="lazy" data-reveal="draw">
+          <h2 id="celebrations-title" data-split="words">The Celebrations</h2>
+          <p class="italic tagline" id="celebrations-tagline" data-split="words">Two moments. One beautiful beginning.</p>
+        </div>
+        <img class="urn urn-right" src="assets/webp/m/floral-urn.webp" width="420" height="525" alt="" loading="lazy" decoding="async" data-reveal="rise">
+      </div>
+      <div class="events" id="events"></div>
+      <div class="schedule-tools" id="schedule-tools" data-reveal="up">
+        <a class="button button-outline" id="all-events" href="celebrations.ics" download><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 10h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1ZM8 14h2m4 0h2m-8 3h2"/></svg><span>Add every celebration</span></a>
+        <p class="action-note">One calendar file · Apple, Outlook &amp; Google</p>
+      </div>
     </section>
 
+    <div class="thread" data-progress aria-hidden="true"><span class="thread-line"></span><span class="thread-knot"></span></div>
+
+    <!-- 6 · The venues -->
     <section class="section venue-section" id="venue" aria-labelledby="venue-title">
-      <div class="section-intro reveal"><img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy"><h2 id="venue-title">The Venues</h2></div>
-      <img class="venue-illustration art reveal" src="assets/webp/venue-palace.webp" width="1200" height="800" alt="A hand-painted palace courtyard with flowering gardens and a reflecting pool" loading="lazy" decoding="async">
-      <div id="venues"></div>
+      <p class="kicker" data-split="letters">Where we gather</p>
+      <h2 id="venue-title" data-split="words">The Venues</h2>
+      <figure class="venue-art" data-reveal="zoom">
+        <img src="assets/webp/m/venue-palace.webp" srcset="assets/webp/m/venue-palace.webp 1000w, assets/webp/venue-palace.webp 1536w" sizes="(max-width:560px) 120vw, 670px" width="1000" height="667" alt="A hand-painted palace courtyard with flowering gardens and a reflecting pool" loading="lazy" decoding="async" data-parallax=".07">
+      </figure>
+      <div class="venues" id="venues"></div>
     </section>
 
+    <div class="thread" data-progress aria-hidden="true"><span class="thread-line"></span><span class="thread-knot"></span></div>
+
+    <!-- 7 · Blessings and du'as -->
     <section class="section duas-section" id="duas" aria-labelledby="duas-title">
-      <div class="reveal reveal-stagger">
-        <img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy">
-        <h2 id="duas-title">Blessings &amp; Du’as</h2>
-        <p class="dua-arabic" id="dua-arabic" lang="ar" dir="rtl">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
-        <p class="dua-transliteration italic" id="dua-transliteration">Barakallahu lakuma wa baraka ’alaykuma</p>
-        <p class="dua-lead">Choose a du’a to send the couple</p>
-        <div class="dua-wishes" id="dua-wishes" role="group" aria-label="Du’as for the couple"></div>
-        <a class="button button-primary" id="send-dua" href="#" target="_blank" rel="noopener">Send your du’a</a>
-        <p class="save-date-note">Opens WhatsApp</p>
+      <img class="spray spray-duas" src="assets/webp/m/rose-spray.webp" width="560" height="560" alt="" loading="lazy" decoding="async" data-parallax="-.08">
+      <img class="tray" src="assets/webp/m/mehndi-tray.webp" width="820" height="547" alt="A gold tray of rose petals, henna cones and bangles" loading="lazy" decoding="async" data-reveal="zoom">
+      <h2 id="duas-title" data-split="words">Blessings &amp; Du’as</h2>
+      <p class="dua-arabic shimmer" id="dua-arabic" lang="ar" dir="rtl" data-reveal="fade">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+      <p class="dua-transliteration italic" id="dua-transliteration" data-split="words">Barakallahu lakuma wa baraka ’alaykuma</p>
+      <p class="kicker dua-lead" data-split="letters">Choose the du’as to send</p>
+      <div class="dua-wishes" id="dua-wishes" role="group" aria-label="Du’as for the couple"></div>
+      <div class="action-stack" data-reveal="up">
+        <a class="button button-primary" id="send-dua" href="https://wa.me/" target="_blank" rel="noopener noreferrer"><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.2l6.3 2.3 2.3 6.3 8.4-15.3Z"/></svg><span>Send your du’a</span></a>
+        <p class="action-note">Opens WhatsApp with your du’a written in</p>
       </div>
     </section>
 
+    <div class="thread" data-progress aria-hidden="true"><span class="thread-line"></span><span class="thread-knot"></span></div>
+
+    <!-- 8 · RSVP under the painted arch -->
     <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvp-title">
-      <div class="reveal">
-        <img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy">
-        <h2 id="rsvp-title">RSVP</h2>
-        <p class="italic rsvp-lead">Kindly let us know if you will join us</p>
-        <form id="rsvp-form" novalidate>
-          <label for="guest-name">Your name</label>
-          <input id="guest-name" name="name" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
-          <fieldset class="attendance-choice">
-            <legend>Will you attend?</legend>
-            <label class="choice"><input type="radio" name="attendance" value="accept" checked><span>Joyfully Accept</span></label>
-            <label class="choice"><input type="radio" name="attendance" value="decline"><span>Regretfully Decline</span></label>
-          </fieldset>
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="button button-primary" type="submit"><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.2l6.3 2.3 2.3 6.3 8.4-15.3Z"/></svg><span>Send RSVP on WhatsApp</span></button>
-        </form>
+      <div class="rsvp-arch" data-reveal="up">
+        <div class="arch-head">
+          <img class="arch-crown" src="assets/webp/m/arch-crown.webp" width="1000" height="454" alt="" loading="lazy" decoding="async">
+          <h2 id="rsvp-title" data-split="letters">RSVP</h2>
+        </div>
+        <div class="rsvp-card">
+          <p class="italic rsvp-lead" data-split="words">Kindly let us know if you will join us</p>
+          <form id="rsvp-form" novalidate>
+            <label for="guest-name">Your name</label>
+            <input id="guest-name" name="name" placeholder="Enter your full name" autocomplete="name" maxlength="100" required>
+            <fieldset class="attendance-choice">
+              <legend>Will you attend?</legend>
+              <label class="choice"><input type="radio" name="attendance" value="accept" checked><span>Joyfully Accept</span></label>
+              <label class="choice"><input type="radio" name="attendance" value="decline"><span>Regretfully Decline</span></label>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="button button-primary" type="submit"><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.2l6.3 2.3 2.3 6.3 8.4-15.3Z"/></svg><span>Send RSVP on WhatsApp</span></button>
+            <p class="action-note rsvp-note">Your reply opens in WhatsApp — tap send there to deliver it.</p>
+          </form>
+        </div>
       </div>
     </section>
 
+    <!-- 9 · Closing in the garden -->
     <footer class="closing" id="closing">
-      <div class="closing-copy reveal reveal-stagger">
-        <img class="flourish" src="assets/webp/gold-flourish.webp" alt="" loading="lazy">
-        <p class="closing-arabic" id="closing-arabic" lang="ar" dir="rtl">جزاك الله خيرًا</p>
-        <p class="body-copy" data-bind="closing">Your presence and prayers are the greatest gifts to us. We await you with open hearts.</p>
-        <p class="closing-names" id="closing-names">Noor Basha &amp; Noor e Ayen</p>
-        <p class="italic closing-family" id="closing-family">With love, from both our families</p>
+      <img class="spray spray-close-left" src="assets/webp/m/rose-spray.webp" width="560" height="560" alt="" loading="lazy" decoding="async" data-parallax="-.06">
+      <img class="spray spray-close-right" src="assets/webp/m/rose-spray.webp" width="560" height="560" alt="" loading="lazy" decoding="async" data-parallax="-.06">
+      <div class="closing-copy">
+        <img class="flourish" src="assets/webp/m/gold-flourish.webp" width="520" height="74" alt="" loading="lazy" data-reveal="draw">
+        <p class="closing-arabic shimmer" id="closing-arabic" lang="ar" dir="rtl" data-reveal="fade">جزاك الله خيرًا</p>
+        <p class="body-copy closing-text" data-bind="closing" data-split="words">Your presence and prayers are the greatest gifts to us. We await you with open hearts.</p>
+        <p class="closing-names" id="closing-names"><span data-ink>Noor Basha</span><span class="closing-amp" data-reveal="zoom">&amp;</span><span data-ink>Noor e Ayen</span></p>
+        <p class="italic closing-family" id="closing-family" data-split="words">With love, from both our families</p>
       </div>
-      <img class="closing-garden reveal" src="assets/webp/closing-garden.webp" width="1774" height="887" alt="An illustrated garden pavilion framed with roses" loading="lazy" decoding="async">
-      <div class="footer-actions"><button type="button" id="share-invitation">Share invitation</button></div>
+      <div class="closing-scene" data-reveal="rise">
+        <img class="closing-garden" src="assets/webp/m/closing-garden.webp" srcset="assets/webp/m/closing-garden.webp 1000w, assets/webp/closing-garden.webp 1774w" sizes="(max-width:560px) 112vw, 630px" width="1000" height="500" alt="An illustrated garden pavilion framed with roses" loading="lazy" decoding="async">
+        <img class="closing-peacock closing-peacock-left" src="assets/webp/m/peacock.webp" width="480" height="444" alt="" loading="lazy" decoding="async">
+        <img class="closing-peacock closing-peacock-right" src="assets/webp/m/peacock.webp" width="480" height="444" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="footer-actions"><button type="button" class="button button-outline share-button" id="share-invitation"><svg class="guest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg><span>Share the invitation</span></button></div>
       <p class="maker">Crafted with love by <a id="brand-link" href="https://invitivals.com/" target="_blank" rel="noopener">Invitivals</a></p>
     </footer>
   </main>
 
+  <div class="desk-ornaments" aria-hidden="true">
+    <img class="desk-spray desk-spray-left" src="assets/webp/m/rose-spray.webp" alt="" loading="lazy" decoding="async">
+    <img class="desk-spray desk-spray-right" src="assets/webp/m/rose-spray.webp" alt="" loading="lazy" decoding="async">
+    <img class="desk-lantern desk-lantern-left" src="assets/webp/m/lantern.webp" alt="" loading="lazy" decoding="async">
+    <img class="desk-lantern desk-lantern-right" src="assets/webp/m/lantern.webp" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
+  <canvas class="petals" id="petals" aria-hidden="true"></canvas>
   <audio id="music" preload="auto" loop playsinline src="assets/music.mp3"></audio>
   <button class="music-control" id="music-control" type="button" aria-label="Pause the music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 5 6 9H3v6h3l4 4V5Z"/><path class="sound-waves" d="M14 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-slash" d="m15 9 6 6m0-6-6 6"/></svg></button>
-  <dialog id="invitation-dialog" class="invitation-dialog"><button type="button" class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-body"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><style>.entrance{display:none}.invitation{opacity:1!important;visibility:visible!important}body{overflow:auto!important}.reveal,.hero-copy,.hero-details{opacity:1!important;transform:none!important}.hero-frame-host{background:url('assets/webp/entrance-frame.webp') center/100% 100% no-repeat}.button,.music-control,#rsvp-form,.countdown-block,.scratch-cover{display:none!important}</style><p class="noscript-message">Enable JavaScript to open the animated invitation, view the live event schedule and use RSVP.</p></noscript>
+  <noscript><style>.entrance{display:none}.invitation{opacity:1!important;visibility:visible!important}body{overflow:auto!important}.hero-copy,.hero-details{opacity:1!important;transform:none!important}.hero-frame-host{background:url('assets/webp/entrance-frame.webp') center/100% 100% no-repeat}.button,.music-control,#rsvp-form,.count-section,.scratch-cover,.scratch-hint{display:none!important}</style><p class="noscript-message">Enable JavaScript to open the animated invitation, view the live event schedule and use RSVP.</p></noscript>
 </body>
 </html>

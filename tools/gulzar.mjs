@@ -6,7 +6,7 @@
  *
  * Without --url it only validates the configuration. With --url it rewrites, in the folder's index.html,
  * the <title>, description, og:title, og:description, og:url, og:image (+ its width/height when the
- * image is a local file) and twitter:card, so WhatsApp shows the right card for that address. The
+ * image is a local file) and twitter:card, and writes celebrations.ics (every event in one file), so WhatsApp shows the right card for that address. The
  * page's scripts later set the title and description again from the same config at runtime; this
  * writes what crawlers see before any script runs. A new couple: copy public/showcase/gulzar to their
  * own folder, edit only invitation-config.js (keep invitationId stable once shared), run this tool,
@@ -104,4 +104,16 @@ for (const [kind, name, value] of fields) {
   html = html.replace(/[ \t]*<title>/i, `  ${tag}\n  <title>`);
 }
 await fs.writeFile(file, html);
+
+// celebrations.ics — every celebration in one calendar file, served as a real file (the page's "Add every
+// celebration" link): in-app browsers such as WhatsApp's refuse script-made downloads, a plain link works.
+const utilsContext = { TextEncoder, URL };
+vm.runInNewContext(await fs.readFile(path.join(home, 'template-utils.js'), 'utf8'), utilsContext, { timeout: 1000 });
+const utils = utilsContext.InvitationUtils;
+const created = new Date();
+const parts = config.events.map((event) => utils.calendar(event, config, created));
+const CRLF = String.fromCharCode(13, 10);
+const head = parts[0].slice(0, parts[0].indexOf('BEGIN:VEVENT' + CRLF));
+const body = parts.map((part) => part.slice(part.indexOf('BEGIN:VEVENT' + CRLF), part.indexOf('END:VEVENT' + CRLF) + ('END:VEVENT' + CRLF).length)).join('');
+await fs.writeFile(path.join(home, 'celebrations.ics'), head + body + 'END:VCALENDAR' + CRLF);
 console.log(`Configuration valid. Link-preview metadata written for ${site.href} (image ${image}${size ? ` ${size.join('×')}` : ''}).`);

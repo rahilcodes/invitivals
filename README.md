@@ -204,21 +204,30 @@ rebuild:
   unlocked by that tap (the `gulzar:unlock` event, played silently) and heard from its first note as the first slide
   docks; the note button pauses and resumes it and the choice is remembered in localStorage; if a browser still blocks
   it, the button pulses and a toast says to tap it
-- the names arrive letter by letter inside the arch; "Scroll to explore" sits under the frame and fades once the guest
-  scrolls; every section reveals in a calm stagger (`.reveal`, `.reveal-stagger`)
-- the second slide: the verse, both families, then the Nikah date under a scratch card (a canvas, the monogram on gold,
-  revealed after about four strokes), Save the Date into Google Calendar, and a countdown to the second (the Nikah has
-  passed, so it reads "Alhamdulillah — the blessed days are here!", as the family's page does)
-- Nikah and Valima on illustrated cards with their Hijri date, the timing lines as printed, each one's own venue, map
-  link and Google Calendar link; "Add all events to calendar" writes one .ics; The Venues lists both halls with
-  Get Directions and Copy Address; Blessings & Du'as lets the guest pick wishes and send them on WhatsApp
-- RSVP is a name and Joyfully Accept / Regretfully Decline; Send opens WhatsApp to +91 7997001900 with the prefilled
-  reply (nothing claims success before the guest sends it); the guest-notes block and "Open the doors again" are gone
-- `experience.css` loads last and holds the whole pass (entrance, spacing, scratch card, du'as, RSVP, reveals);
-  `invitation-config.js` holds every word and fact; `?guest=Name` greets the guest by name; the stylesheet and script
-  links carry `?v=<date>` so phones that cached the old files fetch the new ones
+- 5 Dec 2026 rebuild — one continuous scroll, no slides: a gold thread draws itself between the sections as the guest
+  scrolls (`.thread`, `--p`), a gold progress line runs across the top, a few rose petals drift down (a canvas, burst
+  when the date is revealed or an RSVP sent), and every line of text has its own motion: words rise out of a blur
+  (`data-split="words"`), small capitals arrive letter by letter (`data-split="letters"`), the script names are
+  inked left to right (`data-ink`), flourishes draw from the centre (`data-reveal="draw"`), the Arabic shimmers gold
+  (`.shimmer`, Amiri from `assets/fonts/amiri-*.woff2`), day numbers count up (`data-count`), art drifts with a
+  light parallax (`data-parallax`). Ink and draw elements are watched through their parent: an IntersectionObserver
+  never reports an element its own clip-path hides
+- all 17 pack pieces are used: rose sprays bridge the sections, two floral urns flank "The Celebrations", lanterns hang
+  over the countdown, the medallion holds the ampersand between the families, the mehndi tray crowns the du'as, the
+  arch crown holds "RSVP", two peacocks walk into the closing garden; wide screens add roses and lanterns at the sides.
+  Lighter copies for the scroll live in `assets/webp/m/` (`node tools/gulzar-art.mjs`); the entrance keeps its originals
+- the scratch card reveals after two or three side-to-side rubs (or "tap to reveal"); it is `touch-action: pan-y` and
+  the page has `overscroll-behavior-x: none`, so a vertical swipe on it still scrolls and a rub never becomes Chrome's
+  swipe-back navigation. Save the Date, each card's View Location / Add to Google Calendar, Get Directions and Send
+  your du'a are plain `<a target="_blank">` links (they open on the tap itself); "Add every celebration" links to
+  `celebrations.ics`, a real file written by `tools/gulzar.mjs` (WhatsApp's browser refuses script-made downloads)
+- after the Nikah the countdown counts the time since it ("Alhamdulillah", days/hours/minutes/seconds, "since the
+  Nikah · …"); the time between the celebrations is written between their cards ("Two days later")
+- `invitation.css` loads last and holds the whole pass; `experience.css` and `guest-experience.css` are no longer
+  linked but stay on disk because the live-files list names them. `invitation-config.js` still holds every word and
+  fact; `?guest=Name` greets the guest by name; the links carry `?v=<date>`
 - `node tools/gulzar.mjs showcase/gulzar --url https://invitivals.com/showcase/gulzar/ --image https://invitivals.com/showcase/previews/gulzar.jpg`
-  writes the title, description, Open Graph and Twitter tags; the banner itself is drawn by
+  writes the title, description, Open Graph and Twitter tags and `celebrations.ics`; the banner itself is drawn by
   `node --experimental-websocket tools/gulzar-og.mjs` from `tools/gulzar-og.html` (the doors with the medallion beside
   the names, date and venue, 1200×630); gallery pictures by
   `node --experimental-websocket tools/capture-preview.mjs http://localhost:4321/showcase/gulzar/index.html gulzar --click=#open-invitation --wait=8`
