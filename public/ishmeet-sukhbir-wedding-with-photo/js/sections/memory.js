@@ -1,7 +1,7 @@
 /* "These kids are getting married." (client, 7 Dec 2026: the photo link only). The couple's childhood photo, taken
    from the client's own poster, shown as a mounted print with its words set in the page's type: a script line with a
    heart, then the capitals. As it scrolls into view the print develops — from a pale, warm wash into full colour —
-   while it drops into place at a slight angle; a soft sheen crosses it once, and the photo then breathes very slowly.
+   while it rises straight into place; a soft sheen crosses it once, and the photo then breathes very slowly.
    Guests who prefer less motion see the finished print at once. */
 export const name = 'memory';
 

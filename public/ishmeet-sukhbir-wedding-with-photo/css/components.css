@@ -406,7 +406,7 @@ html.is-lightbox, html.is-lightbox body { overflow: hidden; }
 .mem__line { font-family: var(--font-heading); font-weight: 500; font-size: clamp(.92rem, .82rem + .6vw, 1.15rem); letter-spacing: .2em; text-transform: uppercase; color: var(--charcoal); padding-left: .2em; }
 .mem__stage { width: min(100%, 420px); perspective: 1200px; }
 .mem__print { position: relative; margin: 0; padding: 12px 12px 0; background: #fdfbf6; border-radius: 3px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 18px 36px -14px rgba(var(--charcoal-rgb), .42), 0 3px 10px rgba(var(--charcoal-rgb), .12);
-  transform: rotate(-1.6deg); transform-origin: 50% 0; }
+  transform: none; transform-origin: 50% 0; }
 .mem__photo { position: relative; overflow: hidden; aspect-ratio: 812 / 904; background: #efe6d6; }
 .mem__img { width: 100%; height: 100%; object-fit: cover; }
 .mem__caption { font-family: 'Pinyon Script', 'Great Vibes', cursive; font-size: clamp(1.55rem, 1.3rem + 1.2vw, 1.95rem); line-height: 1; color: var(--olive-deep); padding: 14px 0 16px; }
@@ -422,12 +422,16 @@ html.is-lightbox, html.is-lightbox body { overflow: hidden; }
 .mem__sheen { position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 38%, rgba(255,250,235,.55) 50%, transparent 62%); transform: translateX(-70%); opacity: 0; pointer-events: none; }
 
 /* the effect: the print drops in, then develops from a pale warm wash into colour */
-.mem__print:not(.is-still) { opacity: 0; transform: translateY(46px) rotate(-7deg) scale(.94); transition: opacity .9s var(--ease), transform 1.5s cubic-bezier(.2,.9,.25,1.12); }
+.mem__print:not(.is-still) { opacity: 0; transform: translateY(46px) scale(.94); transition: opacity .9s var(--ease), transform 1.5s cubic-bezier(.2,.9,.25,1); }
 .mem__print:not(.is-still) .mem__img { filter: sepia(.85) saturate(.4) brightness(1.55) contrast(.62) blur(3px); transform: scale(1.08); transition: filter 2.8s ease .5s, transform 3.2s var(--ease) .3s; }
-.mem__print.is-developed { opacity: 1; transform: rotate(-1.6deg); }
+.mem__print.is-developed { opacity: 1; transform: none; }   /* straight and centred (client, 7 Dec) */
 .mem__print.is-developed .mem__img { filter: none; transform: none; }
 .mem__print.is-developed:not(.is-still) .mem__sheen { animation: mem-sheen 1.8s ease 2.4s 1 both; }
 .mem__print.is-developed:not(.is-still) .mem__photo .mem__img { animation: mem-breathe 14s ease-in-out 3.6s infinite alternate; }
 @keyframes mem-sheen { 0% { opacity: 0; transform: translateX(-70%); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(70%); } }
 @keyframes mem-breathe { from { transform: scale(1); } to { transform: scale(1.045); } }
 @media (prefers-reduced-motion: reduce) { .mem__print, .mem__img { transition: none !important; animation: none !important; } }
+
+/* client, 7 Dec 2026: no empty band after the first slide on phones — the slide ends with its last line, and the
+   next chapter follows at the page's usual rhythm (the fixed scroll cue fades once the guest scrolls) */
+@media (max-width: 639px) { .hero__stage { min-height: 0; padding-bottom: calc(var(--frame) + 14px); } }

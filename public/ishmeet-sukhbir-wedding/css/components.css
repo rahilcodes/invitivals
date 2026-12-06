@@ -396,3 +396,7 @@ html.is-lightbox, html.is-lightbox body { overflow: hidden; }
 @media (min-width: 900px) { .hero__emblem.emblem--mono { height: 164px; } }
 @media (max-height: 640px) and (max-width: 899px) { .hero__emblem.emblem--mono { height: 100px; } }
 @media (max-width: 359px) { .hero__emblem.emblem--mono { height: 100px; } .finale__emblem.emblem--mono { height: 104px; } }
+
+/* client, 7 Dec 2026: no empty band after the first slide on phones — the slide ends with its last line, and the
+   next chapter follows at the page's usual rhythm (the fixed scroll cue fades once the guest scrolls) */
+@media (max-width: 639px) { .hero__stage { min-height: 0; padding-bottom: calc(var(--frame) + 14px); } }
