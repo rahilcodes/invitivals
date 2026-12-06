@@ -302,7 +302,7 @@ p, h1, h2, h3 { margin: 0; }
 .names-cover { margin-top: calc(var(--cq) * 2.6); display: flex; flex-direction: column; align-items: center; }
 .names-cover .nm { font-size: calc(var(--cq) * 9.4); white-space: nowrap; }
 .names-cover .amp__and { font-family: var(--names); font-style: italic; font-weight: 700; font-size: calc(var(--cq) * 6.4); color: var(--gold); }
-.fort { display: block; width: calc(var(--cq) * 92); height: auto; aspect-ratio: 1560 / 429; margin: calc(var(--cq) * 3) auto 0; }
+.fort { display: block; flex: none; width: calc(var(--cq) * 92); max-width: none; height: auto; aspect-ratio: 1560 / 429; margin: calc(var(--cq) * 3) 0 0; align-self: center; }
 /* ── the families ── */
 .fam { display: grid; justify-items: center; gap: calc(var(--cq) * .4); }
 .fam .nm { font-size: calc(var(--cq) * 9); margin: calc(var(--cq) * .6) 0 calc(var(--cq) * .4); white-space: nowrap; }
@@ -313,7 +313,8 @@ p, h1, h2, h3 { margin: 0; }
 .ment p { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 5); line-height: 1.2; }
 .ment small { display: block; margin-top: calc(var(--cq) * .6); font-family: var(--caps); font-weight: 600; font-size: calc(var(--cq) * 2.7); letter-spacing: .22em; padding-left: .22em; text-transform: uppercase; color: var(--gold); }
 /* ── each celebration in its own temple niche: the carved top, sides drawn here at the same percentages, the plinth ── */
-.niche { position: relative; width: calc(var(--cq) * 80); margin-top: calc(var(--cq) * 1); filter: drop-shadow(0 calc(var(--cq) * 1.4) calc(var(--cq) * 2.4) rgba(96, 62, 20, .16)); }
+/* the whole niche drawn at .8 of the page's scale (client, 7 Dec: smaller, centred, the flowers on both sides showing) */
+.niche { --cq: calc(1cqw * .8); position: relative; width: calc(var(--cq) * 80); margin-top: calc(var(--cq) * 1); filter: drop-shadow(0 calc(var(--cq) * 1.4) calc(var(--cq) * 2.4) rgba(96, 62, 20, .16)); }
 .niche__top, .niche__base { display: block; width: 100%; height: auto; }
 .niche__top { aspect-ratio: 600 / 236; }
 .niche__base { aspect-ratio: 600 / 46; margin-top: -1px; }
@@ -341,6 +342,17 @@ p, h1, h2, h3 { margin: 0; }
 .hall { margin-top: calc(var(--cq) * 1.2); font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 4.6); }
 .hall span { font-family: var(--caps); font-weight: 600; font-size: .62em; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; color: var(--gold); margin-right: .5em; }
 .acts { display: grid; gap: calc(var(--cq) * 2.2); justify-items: center; margin-top: calc(var(--cq) * 3.6); width: 100%; }
+/* the smallest words inside the niche keep a readable size at its smaller scale */
+.niche .caps--xs { font-size: calc(var(--cq) * 3.2); }
+.niche .datebar { font-size: calc(var(--cq) * 4.4); }
+.niche .ev-time small { font-size: max(.5em, 10px); }
+.niche .hall span { font-size: max(.62em, 10px); }
+.niche .maps { font-size: calc(var(--cq) * 3.9); }
+.niche .gcal { font-size: calc(var(--cq) * 3.6); letter-spacing: .07em; }
+/* both buttons the full width between the pillars, never wider */
+.niche .acts .maps, .niche .gcal { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding-left: calc(var(--cq) * 2.4); padding-right: calc(var(--cq) * 2.4); }
+.niche__body { padding-left: calc(var(--cq) * 6.4); padding-right: calc(var(--cq) * 6.4); }
+.niche .muhurat__k { font-size: calc(var(--cq) * 3.4); }
 .acts .maps { margin: 0; min-width: calc(var(--cq) * 58); justify-content: center; }
 .gcal { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--cq) * 1.6); min-height: 44px; min-width: calc(var(--cq) * 58); padding: calc(var(--cq) * 2.2) calc(var(--cq) * 4);
   border-radius: 999px; background: #fbf1dc; box-shadow: inset 0 0 0 1.5px rgba(160, 110, 40, .65); text-decoration: none;

@@ -34,7 +34,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const REF = path.join(ROOT, 'public/lokesh-akansha-wedding');
 const SRC = path.join(ROOT, 'invites/src/priya-archis-wedding');
 const SLUG = 'priya-archis-wedding', D = path.join(ROOT, 'public', SLUG), URL_ = `https://invitivals.com/${SLUG}/`;
-const V = 1;
+const V = 2;
 const COVER = 'og.jpg';
 const PHOTO = null;   // 'couple-photo-original.jpg' once the client sends it
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -76,7 +76,7 @@ const CSS = `
 .names-cover { margin-top: calc(var(--cq) * 2.6); display: flex; flex-direction: column; align-items: center; }
 .names-cover .nm { font-size: calc(var(--cq) * 9.4); white-space: nowrap; }
 .names-cover .amp__and { font-family: var(--names); font-style: italic; font-weight: 700; font-size: calc(var(--cq) * 6.4); color: var(--gold); }
-.fort { display: block; width: calc(var(--cq) * 92); height: auto; aspect-ratio: 1560 / 429; margin: calc(var(--cq) * 3) auto 0; }
+.fort { display: block; flex: none; width: calc(var(--cq) * 92); max-width: none; height: auto; aspect-ratio: 1560 / 429; margin: calc(var(--cq) * 3) 0 0; align-self: center; }
 /* ── the families ── */
 .fam { display: grid; justify-items: center; gap: calc(var(--cq) * .4); }
 .fam .nm { font-size: calc(var(--cq) * 9); margin: calc(var(--cq) * .6) 0 calc(var(--cq) * .4); white-space: nowrap; }
@@ -87,7 +87,8 @@ const CSS = `
 .ment p { font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 5); line-height: 1.2; }
 .ment small { display: block; margin-top: calc(var(--cq) * .6); font-family: var(--caps); font-weight: 600; font-size: calc(var(--cq) * 2.7); letter-spacing: .22em; padding-left: .22em; text-transform: uppercase; color: var(--gold); }
 /* ── each celebration in its own temple niche: the carved top, sides drawn here at the same percentages, the plinth ── */
-.niche { position: relative; width: calc(var(--cq) * 80); margin-top: calc(var(--cq) * 1); filter: drop-shadow(0 calc(var(--cq) * 1.4) calc(var(--cq) * 2.4) rgba(96, 62, 20, .16)); }
+/* the whole niche drawn at .8 of the page's scale (client, 7 Dec: smaller, centred, the flowers on both sides showing) */
+.niche { --cq: calc(1cqw * .8); position: relative; width: calc(var(--cq) * 80); margin-top: calc(var(--cq) * 1); filter: drop-shadow(0 calc(var(--cq) * 1.4) calc(var(--cq) * 2.4) rgba(96, 62, 20, .16)); }
 .niche__top, .niche__base { display: block; width: 100%; height: auto; }
 .niche__top { aspect-ratio: 600 / 236; }
 .niche__base { aspect-ratio: 600 / 46; margin-top: -1px; }
@@ -115,6 +116,17 @@ const CSS = `
 .hall { margin-top: calc(var(--cq) * 1.2); font-family: var(--serif); font-weight: 700; color: var(--ink); font-size: calc(var(--cq) * 4.6); }
 .hall span { font-family: var(--caps); font-weight: 600; font-size: .62em; letter-spacing: .2em; padding-left: .2em; text-transform: uppercase; color: var(--gold); margin-right: .5em; }
 .acts { display: grid; gap: calc(var(--cq) * 2.2); justify-items: center; margin-top: calc(var(--cq) * 3.6); width: 100%; }
+/* the smallest words inside the niche keep a readable size at its smaller scale */
+.niche .caps--xs { font-size: calc(var(--cq) * 3.2); }
+.niche .datebar { font-size: calc(var(--cq) * 4.4); }
+.niche .ev-time small { font-size: max(.5em, 10px); }
+.niche .hall span { font-size: max(.62em, 10px); }
+.niche .maps { font-size: calc(var(--cq) * 3.9); }
+.niche .gcal { font-size: calc(var(--cq) * 3.6); letter-spacing: .07em; }
+/* both buttons the full width between the pillars, never wider */
+.niche .acts .maps, .niche .gcal { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding-left: calc(var(--cq) * 2.4); padding-right: calc(var(--cq) * 2.4); }
+.niche__body { padding-left: calc(var(--cq) * 6.4); padding-right: calc(var(--cq) * 6.4); }
+.niche .muhurat__k { font-size: calc(var(--cq) * 3.4); }
 .acts .maps { margin: 0; min-width: calc(var(--cq) * 58); justify-content: center; }
 .gcal { display: inline-flex; align-items: center; justify-content: center; gap: calc(var(--cq) * 1.6); min-height: 44px; min-width: calc(var(--cq) * 58); padding: calc(var(--cq) * 2.2) calc(var(--cq) * 4);
   border-radius: 999px; background: #fbf1dc; box-shadow: inset 0 0 0 1.5px rgba(160, 110, 40, .65); text-decoration: none;
@@ -236,20 +248,23 @@ if (process.argv[2] === 'cover') {
 <style>@font-face{font-family:B;src:url(fonts/bonum-bi.woff2) format('woff2');font-weight:700;font-style:italic}
 html,body{margin:0;width:1200px;height:630px;overflow:hidden}
 body{position:relative;background:#e8d6bb url(assets/bg/p4.webp) center 30%/1200px auto no-repeat;font-family:'Cormorant Garamond',serif;color:#4a2a22}
-.wash{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(240,226,200,.86),rgba(232,214,187,.25) 80%)}
-.fort{position:absolute;left:50%;bottom:-2px;width:620px;margin-left:-310px;opacity:.92}
-.mono{position:absolute;left:118px;top:150px;width:220px;filter:drop-shadow(0 6px 12px rgba(80,50,10,.3))}
-.god{position:absolute;right:140px;top:120px;width:170px}
-.t{position:absolute;left:330px;right:330px;top:62px;text-align:center}
-.k{font:600 19px Cinzel,serif;letter-spacing:.3em;color:#a1742a;text-transform:uppercase}
-.n{font:italic 700 56px/1.08 B,serif;color:#6e1630;margin-top:12px;white-space:nowrap}
-.a{font:italic 700 40px/1 B,serif;color:#a1742a;margin:4px 0}
-.d{margin-top:20px;font:600 25px Cinzel,serif;letter-spacing:.12em;color:#6e1630}
-.v{margin-top:6px;font:600 19px Cinzel,serif;letter-spacing:.22em;color:#a1742a}
-.m{margin-top:10px;font:italic 600 24px 'Cormorant Garamond',serif;color:#4a2a22}</style></head><body>
-<div class="wash"></div><img class="fort" src="assets/el/fort.webp"><img class="mono" src="assets/el/pa-logo.webp"><img class="god" src="assets/el/ganesh.webp">
-<div class="t"><div class="k">The Wedding of</div><div class="n">Priya Kumari</div><div class="a">&amp;</div><div class="n">Archis Welankar</div>
-<div class="d">11 &amp; 12 FEBRUARY ${YEAR}</div><div class="v">GCC Hotel · Mira Road</div><div class="m">Wedding Muhurat 11:39 AM</div></div></body></html>`);
+.wash{position:absolute;inset:0;background:radial-gradient(ellipse 46% 78% at 50% 48%,rgba(246,236,214,.92),rgba(240,226,200,.55) 55%,rgba(232,214,187,0) 80%)}
+.c{position:absolute;left:0;right:0;top:50px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.halo{position:absolute;left:50%;top:6px;width:250px;height:250px;margin-left:-125px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.75),rgba(255,236,180,0) 68%)}
+.mono{position:relative;width:178px;height:178px;filter:drop-shadow(0 7px 12px rgba(90,55,10,.32))}
+.k{margin-top:12px;display:flex;align-items:center;gap:16px;font:600 17px Cinzel,serif;letter-spacing:.32em;padding-left:.32em;color:#a1742a;text-transform:uppercase}
+.k i,.a i{display:block;width:70px;height:1px;background:linear-gradient(to right,rgba(161,116,42,0),#c9a24f)}
+.k i:last-child,.a i:last-child{transform:scaleX(-1)}
+.n{font:italic 700 54px/1.06 B,serif;color:#6e1630;margin-top:8px;white-space:nowrap;text-shadow:0 1px 0 rgba(255,248,230,.7)}
+.a{display:flex;align-items:center;gap:18px;font:italic 700 34px/1 B,serif;color:#a1742a;margin:2px 0 -2px}
+.d{margin-top:16px;font:600 25px Cinzel,serif;letter-spacing:.14em;padding-left:.14em;color:#6e1630}
+.v{margin-top:4px;font:600 16px Cinzel,serif;letter-spacing:.3em;padding-left:.3em;color:#a1742a}
+.m{margin-top:14px;padding:8px 26px 9px;border-radius:999px;background:linear-gradient(#80203b,#511023);box-shadow:inset 0 0 0 1.5px #d4af5c,0 4px 10px rgba(81,16,35,.25);font:600 15px Cinzel,serif;letter-spacing:.2em;padding-left:calc(26px + .2em);color:#f3dca2}
+.m b{color:#fff1cf;font-weight:600}</style></head><body>
+<div class="wash"></div>
+<div class="c"><div class="halo"></div><img class="mono" src="assets/el/pa-logo.webp">
+<div class="k"><i></i>The Wedding of<i></i></div><div class="n">Priya Kumari</div><div class="a"><i></i>&amp;<i></i></div><div class="n">Archis Welankar</div>
+<div class="d">11 &amp; 12 FEBRUARY ${YEAR}</div><div class="v">GCC Hotel · Mira Road</div><div class="m">SHUBH MUHURAT · <b>11:39 AM</b></div></div></body></html>`);
   await new Promise((ok, no) => { const p = spawn(CH, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', `--user-data-dir=${fs.mkdtempSync(path.join(os.tmpdir(), 'og-'))}`, '--window-size=1200,630', '--virtual-time-budget=8000', `--screenshot=${png}`, 'file:///' + html.replace(/\\/g, '/')], { stdio: 'ignore' }); p.on('exit', (c) => (c === 0 ? ok() : no(new Error('chrome ' + c)))); });
   const { default: sharp } = await import('sharp');
   await sharp(png).jpeg({ quality: 86, progressive: true, mozjpeg: true }).toFile(path.join(D, 'assets', COVER));
@@ -460,7 +475,6 @@ const venue = `
           <p>${esc(e.name)}<span>${esc(e.hall)}</span></p>`).join('')}
         </div>
         ${mapBtn('Get Directions', '.3s', ' rise')}
-        <img class="fort rise" style="--d:.4s" src="assets/el/fort.webp" alt="" width="1560" height="429" loading="lazy" decoding="async">
       </div>
     </div>
   </section>`;
