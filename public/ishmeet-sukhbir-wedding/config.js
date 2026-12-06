@@ -26,7 +26,7 @@ export const config = {
     themeName: 'SIKH-HERITAGE-SAGE',
     slug: 'ishmeet-sukhbir-wedding',
     siteUrl: 'https://invitivals.com/ishmeet-sukhbir-wedding/',
-    title: 'Ishmeet Kaur & Sukhbir Singh | Sikh Wedding Invitation',
+    title: 'Ishmeet Kaur & Sukhbir Singh | Wedding Invitation',   // client, 7 Dec: no "Sikh" in the link preview
     description: 'With the blessings of Waheguru Ji, you are invited to the Anand Karaj of Ishmeet Kaur and Sukhbir Singh on Sunday, 7 March 2027 at Gurudwara Chhevin Patshahi, Ranjit Avenue, Amritsar, and to the Sagan & Ring Ceremony on Friday, 5 March 2027 at Golden Western Villa, Amritsar.',
     shareText: 'The wedding of Ishmeet Kaur & Sukhbir Singh · Sagan & Ring Ceremony Friday 5 March 2027 · Anand Karaj Sunday 7 March 2027, Amritsar',
     ogLines: ['Sagan & Ring · Friday, 5 March 2027', 'Anand Karaj 11:00 a.m. · Gurudwara Chhevin Patshahi'],   // the link-preview card's lines under the date
@@ -55,7 +55,7 @@ export const config = {
     { key: 'savethedate', enabled: true },
     { key: 'events',      enabled: true },
     { key: 'countdown',   enabled: true },
-    { key: 'rsvp',        enabled: true },
+    { key: 'rsvp',        enabled: false },   // client, 7 Dec: no RSVP section
     { key: 'finale',      enabled: true },
   ],
 
@@ -70,12 +70,11 @@ export const config = {
     loadingLabel: 'Opening',
   },
 
-  /* the design's song (no song supplied). The design's file carries 10.8 s of dead silence after the song fades
-     out (111.7 s → 122.6 s), which guests heard as the music stopping; this page plays a copy cut where the song
-     ends (assets/Audio/rabb-ne-banaiyan-full.mp3, made by the tool), so the whole song plays and loops at once */
+  /* the client's song (7 Dec 2026, Bhai Harjinder Singh), its first 20 s cut away by the tool so the music opens
+     at 0:21 the moment the first slide opens (the opening film keeps its own short soundtrack) */
   music: {
     enabled: true,
-    src: 'assets/Audio/rabb-ne-banaiyan-full.mp3',
+    src: 'assets/Audio/bhai-harjinder-singh.mp3',
     startAt: 0, endAt: null, loop: true, volume: 0.55,
     hint: 'Tap ♪ for music',
   },
@@ -201,7 +200,7 @@ export const config = {
 
     /* RSVP with blessings: stored (rsvp.php → data/), read on the family's private dashboard; no contact was supplied */
     rsvp: {
-      enabled: true,
+      enabled: false,                      // client, 7 Dec: no RSVP
       heading: 'Kindly Respond',
       sub: 'Please let us know if you will be joining us, and share your blessings for the couple',
       contact: null,
@@ -243,7 +242,7 @@ export const config = {
       { what: 'Scratch-card monogram', where: 'saveTheDate.monogram', status: 'the client’s (6 Dec 2026); cream ground made transparent, lines untouched' },
       { what: 'Doli venue', where: 'events doli', status: 'not supplied: none shown' },
       { what: 'RSVP contact', where: 'rsvp.contact', status: 'not supplied: replies are stored and read on the private dashboard' },
-      { what: 'Music', where: 'music.src', status: 'the design’s song (no song supplied), its silent tail cut' },
+      { what: 'Music', where: 'music.src', status: 'the client’s Bhai Harjinder Singh recording (7 Dec 2026), from 0:21' },
     ],
   },
 };

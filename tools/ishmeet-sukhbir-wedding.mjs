@@ -1,11 +1,17 @@
 /* Ishmeet Kaur & Sukhbir Singh on the Sikh Heritage Sage design (public/ishmeet-sukhbir-wedding, client brief 6 Dec 2026).
  *
- *   node tools/ishmeet-sukhbir-wedding.mjs        after any change to config.js or a client picture, before every deploy
+ *   node tools/ishmeet-sukhbir-wedding.mjs [folder]   after any change to config.js or a client picture, before every deploy
+ *     folder: ishmeet-sukhbir-wedding (default; no photo, Bhai Harjinder Singh)
+ *             ishmeet-sukhbir-wedding-with-photo (client, 7 Dec: the same invitation plus their childhood photo, Lakh Khushiyan)
+ *   Neither link has an RSVP (client, 7 Dec 2026); the dashboard keeps the replies received before.
  *
  * Sources in invites/src/ishmeet-sukhbir-wedding/ (not deployed):
  *   hero-couple-original.webp        the client's couple picture → the first slide AND the link preview card
  *   monogram-original.jpg            the client's I S monogram    → every monogram place (hero, closing card, scratch card)
- *   rabb-ne-banaiyan-design.mp3      the design's song, as shipped with the design
+ *   rabb-ne-banaiyan-design.mp3      the design's song, as shipped with the design (no longer used, 7 Dec)
+ *   bhai-harjinder-singh-original.mp3 the client's song for the first link (7 Dec): played from 0:21, as the client asked
+ *   lakh-khushiyan-original.mp3      the client's song for the photo link (7 Dec): Lakh Khushiyan Patshahiyan
+ *   kids-photo-original.jpg          the client's "these kids are getting married" poster (7 Dec): only its photo is used
  *
  * 1. the couple picture, re-encoded only (whole, never cropped or retouched) → assets/Couple/hero-couple.webp;
  * 2. the monogram: the cream paper keyed out into transparency (colour un-mixed from the paper, lines untouched)
@@ -26,9 +32,9 @@ import sharp from 'sharp';
 
 sharp.cache(false);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FOLDER = 'ishmeet-sukhbir-wedding';
+const FOLDER = process.argv[2] || 'ishmeet-sukhbir-wedding';
 const SITE = path.join(ROOT, 'public', FOLDER);
-const SRC = path.join(ROOT, 'invites', 'src', FOLDER);
+const SRC = path.join(ROOT, 'invites', 'src', 'ishmeet-sukhbir-wedding');   // one sources folder for both links
 const { config } = await import(pathToFileURL(path.join(SITE, 'config.js')).href + '?t=' + Date.now());
 const w = config.wedding;
 
@@ -58,21 +64,41 @@ console.log('✓ first-slide picture', path.relative(ROOT, heroOut), hm.width + 
   console.log('✓ monogram (hero, closing card, scratch card)', path.relative(ROOT, mono), mm.width + 'x' + mm.height, mm.hasAlpha ? 'transparent' : 'NO ALPHA');
 }
 
-/* 3. the song, cut where its sound ends */
+/* 3. the client's songs (7 Dec 2026), cut so the page's track starts where the client wants the music to begin.
+      The first link: Bhai Harjinder Singh from 0:21 (the client: "music should start from 0:21"). The photo link:
+      Lakh Khushiyan Patshahiyan from its first sound (0.55 s of leading silence skipped) to where it ends (636.5 s;
+      the file's last 6 s are silent, which would hold up the loop). A short fade at each end so nothing clicks. */
+const SONGS = {
+  'ishmeet-sukhbir-wedding':            { file: 'bhai-harjinder-singh-original.mp3', from: 21, to: null, fadeIn: 0.4, fadeOut: 2.5 },
+  'ishmeet-sukhbir-wedding-with-photo': { file: 'lakh-khushiyan-original.mp3', from: 0.55, to: 636.5, fadeIn: 0.15, fadeOut: 2.5 },
+};
 {
+  const song = SONGS[FOLDER];
+  if (!song) throw new Error('no song set for ' + FOLDER);
   const outMp3 = path.join(SITE, config.music.src);
   const ff = process.env.FFMPEG || 'ffmpeg';
   const probe = spawnSync(ff, ['-version'], { encoding: 'utf8' });
   if (probe.status === 0) {
-    const END = 111.75, FADE = 0.08;                       // the last audible sample is at 111.707 s
-    const r = spawnSync(ff, ['-y', '-v', 'error', '-i', path.join(SRC, 'rabb-ne-banaiyan-design.mp3'), '-t', String(END),
-      '-af', `afade=t=out:st=${(END - FADE).toFixed(2)}:d=${FADE}`, '-map_metadata', '-1', '-c:a', 'libmp3lame', '-b:a', '192k', outMp3], { encoding: 'utf8' });
+    const input = path.join(SRC, song.file);
+    const dur = parseFloat((spawnSync(ff, ['-hide_banner', '-i', input], { encoding: 'utf8' }).stderr.match(/Duration: (\d+):(\d+):([\d.]+)/) || []).slice(1).reduce((a, v) => a * 60 + +v, 0));
+    const end = song.to || dur, len = end - song.from;
+    const r = spawnSync(ff, ['-y', '-v', 'error', '-ss', String(song.from), '-i', input, '-t', len.toFixed(3),
+      '-af', `afade=t=in:st=0:d=${song.fadeIn},afade=t=out:st=${(len - song.fadeOut).toFixed(2)}:d=${song.fadeOut}`,
+      '-map_metadata', '-1', '-vn', '-c:a', 'libmp3lame', '-b:a', '128k', outMp3], { encoding: 'utf8' });
     if (r.status) throw new Error('ffmpeg failed: ' + r.stderr);
-    console.log('✓ song cut at', END, 's (was 122.6 s, the last 10.8 s silent) →', path.relative(ROOT, outMp3));
+    console.log('✓ song', song.file, 'from', song.from + ' s to', end.toFixed(1) + ' s →', path.relative(ROOT, outMp3), (fs.statSync(outMp3).size / 1e6).toFixed(1) + ' MB');
   } else if (fs.existsSync(outMp3)) console.log('• ffmpeg not found: kept the existing', path.relative(ROOT, outMp3));
   else throw new Error('ffmpeg is needed once to make ' + config.music.src + ' (set FFMPEG=<path to ffmpeg>)');
-  const old = path.join(SITE, 'assets', 'Audio', 'rabb-ne-banaiyan.mp3');
-  if (fs.existsSync(old)) fs.rmSync(old);                  // the design's uncut copy is not used by this page
+  for (const f of fs.readdirSync(path.join(SITE, 'assets', 'Audio')))   // older songs are not used by this page
+    if (f !== path.basename(config.music.src) && f !== path.basename(config.intro.soundtrack)) fs.rmSync(path.join(SITE, 'assets', 'Audio', f));
+}
+
+/* 3b. the photo link: the photo from the client's poster, cut exactly at its edges (no retouching) */
+if (w.memory && w.memory.image) {
+  const out = path.join(SITE, w.memory.image);
+  await sharp(fs.readFileSync(path.join(SRC, 'kids-photo-original.jpg'))).extract({ left: 167, top: 283, width: 812, height: 904 })
+    .webp({ quality: 90 }).toFile(out);
+  console.log('✓ childhood photo', path.relative(ROOT, out), '812x904');
 }
 
 /* 4. calendar files */
@@ -108,7 +134,7 @@ const IDX = path.join(SITE, 'index.html');
 let html = fs.readFileSync(IDX, 'utf8');
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const og = config.site.siteUrl + 'assets/og.jpg?v=' + Date.now().toString(36);
-const alt = `${w.couple.bride.full} & ${w.couple.groom.full} — Sikh wedding invitation: Sagan & Ring Ceremony Friday, 5 March 2027; Anand Karaj Sunday, 7 March 2027, Amritsar`;
+const alt = `${w.couple.bride.full} & ${w.couple.groom.full} — wedding invitation: Sagan & Ring Ceremony Friday, 5 March 2027; Anand Karaj Sunday, 7 March 2027, Amritsar`;
 const set = (re, value) => { if (!re.test(html)) throw new Error('tag not found: ' + re); html = html.replace(re, (m, a, b) => a + attr(value) + b); };
 set(/(<title>)[^<]*(<\/title>)/, config.site.title);
 set(/(<meta name="description" content=")[^"]*(")/, config.site.description);
@@ -130,7 +156,8 @@ console.log('✓ title, description, canonical, og + twitter →', config.site.s
 /* 6. checks, then stamps */
 const OTHER = /Gunjot|Kamandeep|Fatehjot|Arshleen|Manbir|Siddhi|Fortune Palace|Jammu|Bhullar|gunjot-kamandeep|hero-anand-karaj/;
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'data' ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
-for (const f of [...walk(SITE), ...walk(path.join(ROOT, 'public', 'admin', 'ishmeet-sukhbir-rsvp'))].filter((f) => /\.(js|html|css|php|ics)$/.test(f))) {
+const ADMIN = path.join(ROOT, 'public', 'admin', 'ishmeet-sukhbir-rsvp');
+for (const f of [...walk(SITE), ...(FOLDER === 'ishmeet-sukhbir-wedding' ? walk(ADMIN) : [])].filter((f) => /\.(js|html|css|php|ics)$/.test(f))) {
   const m = fs.readFileSync(f, 'utf8').match(OTHER);
   if (m) throw new Error(path.relative(ROOT, f) + ' still carries another invitation: ' + m[0]);
 }

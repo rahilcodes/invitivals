@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:20270307T040000Z-reception-of-barat-ishmeet-sukhbir@invitivals.com
+DTSTAMP:20261206T104903Z
+DTSTART:20270307T040000Z
+DTEND:20270307T040000Z
+SUMMARY:Reception of Barat — Ishmeet & Sukhbir
+DESCRIPTION:9:30 a.m. · Ishmeet Kaur & Sukhbir Singh
+LOCATION:Festyn Royale\, Majitha - Verka Bypass\, Amritsar – 143001
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Reception of Barat — Ishmeet & Sukhbir
+END:VALARM
+END:VEVENT
+END:VCALENDAR
