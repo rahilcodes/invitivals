@@ -47,12 +47,15 @@
   }
 
   const critical = [...stage.querySelectorAll('img')];
+  // the cover appears whole and still; a slow picture never keeps it blank for more than 3 s
+  const readyFallback = setTimeout(() => entrance.classList.add('is-ready'), 3000);
   const artworkReady = Promise.allSettled([
     ...critical.map(img => img.decode ? img.decode() : Promise.resolve()),
     document.fonts?.load('1em "Pinyon Script"'),
     document.fonts?.load('italic 1em "Cormorant Garamond"')
   ]).then(() => {
     entrance.classList.add('is-ready');
+    clearTimeout(readyFallback);
     fitNames();
     return critical.every(img => img.complete && img.naturalWidth > 0);
   });

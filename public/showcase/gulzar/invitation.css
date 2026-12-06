@@ -15,16 +15,20 @@ html,body{overscroll-behavior-x:none}
 
 /* ── Entrance: the door is the focus, still until it is tapped ── */
 .entrance-inner{gap:14px;justify-content:center}
-.entrance-heading{margin-bottom:2px;animation:fade-rise 1.2s var(--ease-out) .15s both}
+.entrance-heading{margin-bottom:2px}
+/* The cover is still: it appears whole once every piece is decoded (entrance.js adds .is-ready, 3 s at most),
+   with no fade, pulse or sway, and the doors are the first thing that moves — on the guest's tap. */
+.entrance:not(.is-ready) .entrance-heading,.entrance:not(.is-ready) .gate-berth{visibility:hidden}
+.is-sealed .gate-stage *,.is-sealed .door-tap *{animation:none!important}
+.is-sealed .invitation *,.is-sealed .invitation *::before,.is-sealed .invitation *::after{animation-play-state:paused!important}
 .gate-berth{width:min(94cqw,calc((100svh - 120px)*.61));max-width:430px}
 .is-sealed .gate-stage .gate-canopy,.is-sealed .gate-stage .gate-lantern{animation:none}
 .is-sealed .gate-stage .gate-aura{opacity:.35}
 .door-tap{position:absolute;inset:7% 9% 2%;z-index:30;border:0;background:transparent;padding:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .door-tap:focus-visible{outline:2px solid var(--gold);outline-offset:-6px;border-radius:40% 40% 4px 4px}
 .door-tap-mark{position:absolute;left:50%;top:60.5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46%;height:16%}
-.door-tap-ring{position:absolute;width:38px;height:38px;border:1.5px solid #f0d9a2;border-radius:50%;opacity:0;animation:tap-ring 2.8s ease-out infinite;box-shadow:0 0 14px #f4dd9f80}
-.door-tap-ring-late{animation-delay:1.4s}
-.door-tap-label{position:relative;padding:8px 16px;border-radius:99px;border:1px solid #e7cf98d9;background:#163d3bd1;color:#fbecc6;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,4.7cqw,1.2rem);letter-spacing:.03em;line-height:1;white-space:nowrap;box-shadow:0 2px 12px #0d2a2860,inset 0 0 0 1px #f3deaa33;animation:tap-glow 3.2s ease-in-out infinite}
+.door-tap-ring{display:none}
+.door-tap-label{position:relative;padding:8px 16px;border-radius:99px;border:1px solid #e7cf98d9;background:#163d3bd1;color:#fbecc6;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,4.7cqw,1.2rem);letter-spacing:.03em;line-height:1;white-space:nowrap;box-shadow:0 2px 12px #0d2a2860,0 0 0 3px #efd08c33,inset 0 0 0 1px #f3deaa33}
 .entrance.is-leaving .door-tap{opacity:0;pointer-events:none;transition:opacity .22s ease}
 .door-leaf{transition:transform 2.3s cubic-bezier(.3,.62,.2,1)}
 .door-right{transition-delay:90ms}
@@ -230,16 +234,19 @@ html,body{overscroll-behavior-x:none}
 .closing-names [data-ink]{padding:0 .2em}
 .closing-amp{display:block;font-family:var(--serif);font-style:italic;font-size:.42em;color:var(--gold);margin:4px 0}
 .closing-family{font-size:1.06rem;margin:12px 0 0;color:var(--sage)}
-.closing-scene{position:relative;margin:10px -7% 0}
+.closing-scene{position:relative;margin:6px -7% 0;line-height:0}
 .closing-scene .closing-garden{width:100%;height:auto;margin:0;aspect-ratio:2}
-.closing-peacock{position:absolute;bottom:3%;width:29%;height:auto}
-.closing-peacock-left{left:1%}
-.closing-peacock-right{right:1%;transform:scaleX(-1)}
+.closing-peacock{position:absolute;bottom:4%;width:28%;height:auto}
+.closing-peacock-left{left:3%}
+.closing-peacock-right{right:3%;transform:scaleX(-1)}
 .closing-scene.is-in .closing-peacock-left{animation:walk-left 2.2s var(--ease-out) .2s both}
 .closing-scene.is-in .closing-peacock-right{animation:walk-right 2.2s var(--ease-out) .35s both}
-.footer-actions{padding:14px 30px 0}
+.footer-actions{padding:20px 30px 0}
 .share-button{min-width:0;font-size:1.02rem;min-height:46px;padding:9px 22px}
-.maker{padding:12px 20px max(76px,calc(env(safe-area-inset-bottom) + 70px))}
+.maker{padding:8px 20px 0}
+/* the vines run down into the garden's foliage instead of stopping above it */
+.continuous-border{bottom:24cqw}
+.invitation{padding-bottom:0}
 
 /* ── Fixed layer: scroll progress, petals, nav, music ── */
 .scroll-progress{position:fixed;top:0;left:50%;z-index:22;width:min(100%,560px);height:3px;transform:translateX(-50%);pointer-events:none}
