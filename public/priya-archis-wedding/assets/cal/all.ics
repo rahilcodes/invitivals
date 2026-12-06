@@ -1,0 +1,71 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invitivals//Priya & Archis Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Priya & Archis · Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:priya-archis-wedding-haldi@invitivals.com
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Asia/Kolkata:20270211T180000
+DTEND;TZID=Asia/Kolkata:20270211T230000
+SUMMARY:Haldi Ceremony — Priya & Archis
+LOCATION:GCC Hotel\, Mira Road (Hall: Euphoria - 1)
+DESCRIPTION:Thursday\, 11 February 2027 · 6:00 PM – 11:00 PM\nVenue: G
+ CC Hotel\, Mira Road\nHall: Euphoria - 1\nLocation: https://share.google
+ /l5Jns4GbWooJeKNhW\n\nThe wedding of Priya Kumari & Archis Welankar\nhtt
+ ps://invitivals.com/priya-archis-wedding/
+URL:https://invitivals.com/priya-archis-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Haldi Ceremony — Priya & Archis
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:priya-archis-wedding-wedding@invitivals.com
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Asia/Kolkata:20270212T090000
+DTEND;TZID=Asia/Kolkata:20270212T133000
+SUMMARY:Wedding Ceremony — Priya & Archis
+LOCATION:GCC Hotel\, Mira Road (Hall: Sapphire - 1)
+DESCRIPTION:Friday\, 12 February 2027 · 9:00 AM – 1:30 PM\nMuhurat: 11
+ :39 AM\nVenue: GCC Hotel\, Mira Road\nHall: Sapphire - 1\nLocation: http
+ s://share.google/l5Jns4GbWooJeKNhW\n\nThe wedding of Priya Kumari & Arch
+ is Welankar\nhttps://invitivals.com/priya-archis-wedding/
+URL:https://invitivals.com/priya-archis-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Wedding Ceremony — Priya & Archis
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:priya-archis-wedding-reception@invitivals.com
+DTSTAMP:20261206T000000Z
+DTSTART;TZID=Asia/Kolkata:20270212T180000
+DTEND;TZID=Asia/Kolkata:20270212T230000
+SUMMARY:Wedding Reception — Priya & Archis
+LOCATION:GCC Hotel\, Mira Road (Hall: Sapphire - 1)
+DESCRIPTION:Friday\, 12 February 2027 · 6:00 PM – 11:00 PM\nVenue: GCC
+  Hotel\, Mira Road\nHall: Sapphire - 1\nLocation: https://share.google/l
+ 5Jns4GbWooJeKNhW\n\nThe wedding of Priya Kumari & Archis Welankar\nhttps
+ ://invitivals.com/priya-archis-wedding/
+URL:https://invitivals.com/priya-archis-wedding/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Wedding Reception — Priya & Archis
+END:VALARM
+END:VEVENT
+END:VCALENDAR
