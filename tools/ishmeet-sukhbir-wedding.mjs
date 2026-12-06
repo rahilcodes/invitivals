@@ -3,8 +3,8 @@
  *   node tools/ishmeet-sukhbir-wedding.mjs        after any change to config.js or a client picture, before every deploy
  *
  * Sources in invites/src/ishmeet-sukhbir-wedding/ (not deployed):
- *   hero-couple-original.webp        the client's couple picture → the first slide AND the link preview (only there)
- *   monogram-original.jpg            the client's I S monogram    → the Save the Date scratch card cover (only there)
+ *   hero-couple-original.webp        the client's couple picture → the first slide AND the link preview card
+ *   monogram-original.jpg            the client's I S monogram    → every monogram place (hero, closing card, scratch card)
  *   rabb-ne-banaiyan-design.mp3      the design's song, as shipped with the design
  *
  * 1. the couple picture, re-encoded only (whole, never cropped or retouched) → assets/Couple/hero-couple.webp;
@@ -15,7 +15,8 @@
  *    copy cut where the sound ends → assets/Audio/rabb-ne-banaiyan-full.mp3 (needs ffmpeg: FFMPEG=<path> or ffmpeg on
  *    PATH; skipped with a note when the file is already there and no ffmpeg is found);
  * 4. calendar files (assets/cal/<id>.ics + all.ics): start times only, an entry starts and ends at the stated time;
- * 5. the link preview (1200×630): the couple picture whole, centred, over a soft blurred copy of itself; the share tags;
+ * 5. the link preview (1200×630): the design's drawn card (tools/ishmeet-sukhbir-wedding-og.mjs: names, date, both events,
+ *    the couple picture in the floral arch), then the share tags with a ?v stamp;
  * 6. checks (no other invitation's names, every date in March 2027), then tools/sikh-heritage-sage-version.mjs (last). */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -39,7 +40,7 @@ await sharp(heroIn).webp({ quality: 90 }).toFile(heroOut);
 const hm = await sharp(fs.readFileSync(heroOut)).metadata();
 console.log('✓ first-slide picture', path.relative(ROOT, heroOut), hm.width + 'x' + hm.height);
 
-/* 2. the monogram, keyed */
+/* 2. the monogram, keyed (used wherever the design had a monogram) */
 {
   const { data, info } = await sharp(fs.readFileSync(path.join(SRC, 'monogram-original.jpg'))).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const BG = [253, 246, 227], INK_B = 19;                  // the paper and the ink's blue channel, sampled from the file
@@ -54,7 +55,7 @@ console.log('✓ first-slide picture', path.relative(ROOT, heroOut), hm.width + 
   await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).trim({ threshold: 1 }).resize({ height: 720, withoutEnlargement: true })
     .webp({ quality: 92, alphaQuality: 100 }).toFile(mono);
   const mm = await sharp(fs.readFileSync(mono)).metadata();
-  console.log('✓ monogram (scratch card only)', path.relative(ROOT, mono), mm.width + 'x' + mm.height, mm.hasAlpha ? 'transparent' : 'NO ALPHA');
+  console.log('✓ monogram (hero, closing card, scratch card)', path.relative(ROOT, mono), mm.width + 'x' + mm.height, mm.hasAlpha ? 'transparent' : 'NO ALPHA');
 }
 
 /* 3. the song, cut where its sound ends */
@@ -98,14 +99,10 @@ for (const ev of events) fs.writeFileSync(path.join(dir, ev.id + '.ics'), file([
 fs.writeFileSync(path.join(dir, 'all.ics'), file(events));
 console.log('✓', events.length + 1, 'calendar files (start times only)');
 
-/* 5. the link preview + tags */
+/* 5. the link preview (client, 7 Dec: the design's drawn card, not the bare photo) + tags */
 {
-  const back = await sharp(heroIn).resize(1200, 630, { fit: 'cover', position: 'centre' }).blur(28).modulate({ brightness: 0.78, saturation: 0.9 }).toBuffer();
-  const front = await sharp(heroIn).resize({ height: 630 }).toBuffer();
-  const fm = await sharp(front).metadata();
-  await sharp(back).composite([{ input: front, left: Math.round((1200 - fm.width) / 2), top: 0 }]).jpeg({ quality: 88, mozjpeg: true })
-    .toFile(path.join(SITE, 'assets', 'og.jpg'));
-  console.log('✓ link preview assets/og.jpg 1200x630 (the couple picture whole, ' + fm.width + 'x630, centred)');
+  const r = spawnSync(process.execPath, ['--experimental-websocket', path.join(ROOT, 'tools', 'ishmeet-sukhbir-wedding-og.mjs'), FOLDER], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(r.stdout || ''); if (r.status) { process.stderr.write(r.stderr || ''); throw new Error('ishmeet-sukhbir-wedding-og failed'); }
 }
 const IDX = path.join(SITE, 'index.html');
 let html = fs.readFileSync(IDX, 'utf8');

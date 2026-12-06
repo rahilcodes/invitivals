@@ -7,6 +7,10 @@ import { couple, initials } from '../util.js';
 
 export const name = 'hero';
 
+/* Ishmeet & Sukhbir (client, 7 Dec 2026): the client's own monogram (config couple.monogram) wherever the design drew
+   the initials emblem; the drawn emblem remains only when no monogram is configured */
+const monogram = (el, w, cls, label) => el('img', { class: 'emblem emblem--mono ' + cls, src: w.couple.monogram, alt: label, decoding: 'async', width: 588, height: 720 });
+
 export function mount(root, ctx) {
   const { config, el, when, coupleNames } = ctx;
   const w = config.wedding, h = w.hero || {};
@@ -23,7 +27,7 @@ export function mount(root, ctx) {
     art.floral ? ornament(art.floral, 'hero__crown', { eager: true }) : null,
   ]);
   const words = el('div', { class: 'hero__words' }, [
-    el('div', { class: 'h-in', style: '--h:2' }, [emblem(ia, ib, { cls: 'hero__emblem', label: first + ' and ' + second })]),
+    el('div', { class: 'h-in', style: '--h:2' }, [w.couple.monogram ? monogram(el, w, 'hero__emblem', first + ' and ' + second + ' monogram') : emblem(ia, ib, { cls: 'hero__emblem', label: first + ' and ' + second })]),
     h.motto && h.motto.length ? el('p', { class: 'motto h-in', style: '--h:3', html: h.motto.map(esc).join(' <i>·</i> ') }) : null,
     h.eyebrow ? el('p', { class: 'eyebrow h-in', style: '--h:4', text: h.eyebrow }) : null,
     coupleNames({ first, second, and: 'and', size: 'xl', cls: 'h-in', style: '--h:5' }),

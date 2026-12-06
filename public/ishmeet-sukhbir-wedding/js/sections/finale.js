@@ -6,6 +6,10 @@ import { couple, initials, copyText, toast } from '../util.js';
 
 export const name = 'finale';
 
+/* Ishmeet & Sukhbir (client, 7 Dec 2026): the client's own monogram (config couple.monogram) wherever the design drew
+   the initials emblem; the drawn emblem remains only when no monogram is configured */
+const monogram = (el, w, cls, label) => el('img', { class: 'emblem emblem--mono ' + cls, src: w.couple.monogram, alt: label, decoding: 'async', width: 588, height: 720 });
+
 export function mount(root, ctx) {
   const { config, el, when } = ctx;
   const w = config.wedding, f = w.finale;
@@ -19,7 +23,7 @@ export function mount(root, ctx) {
 
   const scene = el('div', { class: 'finale__arch', 'data-reveal': true }, [el('img', { src: config.assets.backgrounds.finale, alt: '', loading: 'lazy', decoding: 'async' })]);
   const panel = ruled([
-    el('div', { 'data-reveal': true }, [emblem(ia, ib, { cls: 'finale__emblem', label: a + ' and ' + b })]),
+    el('div', { 'data-reveal': true }, [w.couple.monogram ? monogram(el, w, 'finale__emblem', a + ' and ' + b + ' monogram') : emblem(ia, ib, { cls: 'finale__emblem', label: a + ' and ' + b })]),
     el('p', { class: 'finale__names', 'data-reveal': true, html: esc(a) + ' <i>&amp;</i> ' + esc(b) }),
     d ? el('p', { class: 'finale__date', 'data-reveal': true, text: d.day + ' · ' + d.month + ' · ' + d.year }) : null,
     f.title ? el('h2', { id: 'finale-h', 'data-reveal': true, html: [].concat(f.title).map(esc).join('<br>') }) : null,

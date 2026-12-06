@@ -387,3 +387,12 @@ html.is-lightbox, html.is-lightbox body { overflow: hidden; }
 .scroll-cue { transition: opacity .4s, visibility .4s; }
 .scroll-cue.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .scroll-cue, .scroll-cue i { animation: none; } }
+
+/* Ishmeet & Sukhbir (client, 7 Dec 2026): the client's monogram (a tall crest, 588×720) in the emblem's places,
+   whole and centred, never stretched: sized by height, width follows */
+.emblem--mono { display: block; width: auto; margin: 0 auto; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.hero__emblem.emblem--mono { width: auto; height: 120px; margin: 2px auto 4px; }
+.finale__emblem.emblem--mono { width: auto; height: 116px; margin: 0 auto 4px; }
+@media (min-width: 900px) { .hero__emblem.emblem--mono { height: 164px; } }
+@media (max-height: 640px) and (max-width: 899px) { .hero__emblem.emblem--mono { height: 100px; } }
+@media (max-width: 359px) { .hero__emblem.emblem--mono { height: 100px; } .finale__emblem.emblem--mono { height: 104px; } }

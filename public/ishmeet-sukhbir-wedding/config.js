@@ -29,6 +29,7 @@ export const config = {
     title: 'Ishmeet Kaur & Sukhbir Singh | Sikh Wedding Invitation',
     description: 'With the blessings of Waheguru Ji, you are invited to the Anand Karaj of Ishmeet Kaur and Sukhbir Singh on Sunday, 7 March 2027 at Gurudwara Chhevin Patshahi, Ranjit Avenue, Amritsar, and to the Sagan & Ring Ceremony on Friday, 5 March 2027 at Golden Western Villa, Amritsar.',
     shareText: 'The wedding of Ishmeet Kaur & Sukhbir Singh · Sagan & Ring Ceremony Friday 5 March 2027 · Anand Karaj Sunday 7 March 2027, Amritsar',
+    ogLines: ['Sagan & Ring · Friday, 5 March 2027', 'Anand Karaj 11:00 a.m. · Gurudwara Chhevin Patshahi'],   // the link-preview card's lines under the date
     credit: 'Designed by Invitivals',
     creditUrl: 'https://invitivals.com/',
     timeZone: 'Asia/Kolkata',
@@ -86,6 +87,7 @@ export const config = {
       groom: { first: 'Sukhbir', full: 'Sukhbir Singh', short: 'Sukhbir' },
       hostSide: 'bride',                   // the Bal family invites: the bride first everywhere
       initials: null,                      // I · S
+      monogram: 'assets/Elements/monogram-is.webp',   // the client's monogram (7 Dec): hero, closing card and scratch card
       weddingDate: '2027-03-07T11:00:00+05:30',   // the Anand Karaj
       weddingEnd:  null,
       city: 'Amritsar',
