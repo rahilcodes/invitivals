@@ -1,5 +1,5 @@
 <?php
-/* /admin/nikah-lubna-azeem-duas/ — the family's Duas dashboard for /nikah-lubna-azeem/ (Nikah of Lubna Kaiser & Sahebzada
+/* /admin/nikah-lubna-azeem-duas/ — the family's Duas dashboard for /nikah-lubna-azeem/ (Nikah of Lubna Kauser & Sahebzada
  * Mir Azeem Ali Khan, client brief 2026-12-05), with the functions of /admin/lubna-azeem-duas/ (never edited).
  *   /admin/nikah-lubna-azeem-duas/?k=<key>          the dashboard, straight away (no sign-in page: the client's wish)
  *   /admin/nikah-lubna-azeem-duas/export/?k=<key>   CSV of the same Duas

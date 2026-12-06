@@ -1,5 +1,5 @@
 <?php
-/* CSV of the Duas for /nikah-lubna-azeem/ (Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan): the same key link and the
+/* CSV of the Duas for /nikah-lubna-azeem/ (Nikah of Lubna Kauser & Sahebzada Mir Azeem Ali Khan): the same key link and the
    same filters (?q=, ?rel=, ?sort=) as the dashboard; opens in Excel / Google Sheets with Urdu, Arabic and emoji intact
    (UTF-8 BOM). Without the key: a plain 404. */
 define('NL_ADMIN', 1);

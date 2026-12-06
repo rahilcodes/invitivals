@@ -1,5 +1,5 @@
 <?php
-/* Guests' Duas for /nikah-lubna-azeem/ — the Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan (client brief 2026-12-05).
+/* Guests' Duas for /nikah-lubna-azeem/ — the Nikah of Lubna Kauser & Sahebzada Mir Azeem Ali Khan (client brief 2026-12-05).
  *   POST dua.php  JSON {invitation:"nikah-lubna-azeem", name, relation, message, website:""}
  *   → appends one row to data/duas.php and answers {ok:true} only once it is STORED. Nothing else is collected
  *     (no phone, no email). The family reads them in the private dashboard /admin/nikah-lubna-azeem-duas/ (opens directly with its key link; no sign-in).

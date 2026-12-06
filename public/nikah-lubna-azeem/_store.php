@@ -1,5 +1,5 @@
 <?php
-/* /nikah-lubna-azeem/ — Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan (24 December 2026), on the nikah-rayees-2
+/* /nikah-lubna-azeem/ — Nikah of Lubna Kauser & Sahebzada Mir Azeem Ali Khan (24 December 2026), on the nikah-rayees-2
  * design (client brief 2026-12-05) — storage of the guests' Duas. This invitation's OWN store: nothing is shared with
  * /lubna-azeem-nikah/ or any other page.
  *

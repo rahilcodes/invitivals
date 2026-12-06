@@ -1,4 +1,4 @@
-/* /nikah-lubna-azeem/ (Nikah of Lubna Kaiser & Sahebzada Mir Azeem Ali Khan on the nikah-rayees-2 design): link preview + checks.
+/* /nikah-lubna-azeem/ (Nikah of Lubna Kauser & Sahebzada Mir Azeem Ali Khan on the nikah-rayees-2 design): link preview + checks.
  *
  *   node --experimental-websocket tools/nikah-lubna-azeem/build.mjs        after any change to the page
  *
@@ -64,11 +64,11 @@ const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Invitivals//Nikah of L
 fs.writeFileSync(path.join(PAGE, 'save-the-date.ics'), ics);
 console.log(`✓ save-the-date.ics (${day}, all day, ${ics.length} bytes)`);
 
-const must = ['Lubna Kaiser', 'B.Tech in Information Technology', 'Sahebzada Mir<br>Azeem Ali&nbsp;Khan', 'MGBM (London, United Kingdom)',
+const must = ['Lubna Kauser', 'B.Tech in Information Technology', 'Sahebzada Mir<br>Azeem Ali&nbsp;Khan', 'MGBM (London, United Kingdom)',
   'S/o Mr. Sahebzada Mir Hashmat Ali Khan Sahab', 'Late Mrs. &amp; Mr. Mohammed Abdul Aziz Sahab', 'Mrs. &amp; Mr. Mohammed Jahangir Baba',
   'solicit your gracious presence on the auspicious occasion of the marriage ceremony of their daughter',
   '24 December 2026', '14th Rajab-ul-Murajjab 1448 H', 'NIKAH AFTER NAMAZ-E-ASAR', 'Nikah after Namaz-e-Asar', 'Insha Allah', 'Jama Masjid',
-  'Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad', 'RECEPTION / DINNER', 'DINNER AT 9:00 PM', 'Dinner at 9:00 PM', 'Minerva Garden Function Hall',
+  'Hasnabad, Qalandar Nagar, Santosh Nagar, Hyderabad', '<h3 class="ev-name">VENUE</h3>', 'DINNER AT 9:00 PM', 'Dinner at 9:00 PM', 'Minerva Garden Function Hall',
   'Garden Street, Sagar Road, Champapet, Hyderabad', 'https://maps.app.goo.gl/PSKkxSrbiUF6Mc5b6', 'https://maps.app.goo.gl/mULRdSdkRagzCb4x5',
   "pin: '17.344097,78.5046637'", "pin: '17.347754,78.5182599'", 'dir_action=navigate',
   'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', 'In the Name of Allah, the Most Beneficent, the Most Merciful.',

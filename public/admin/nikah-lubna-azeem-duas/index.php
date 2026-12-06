@@ -100,7 +100,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 </style></head><body>
 <header class="top"><div class="in">
   <span class="ar" lang="ar" dir="rtl">بارك الله</span>
-  <h1>Duas &amp; Blessings<small>Nikah of Lubna Kaiser &amp; Sahebzada Mir Azeem Ali Khan · Thursday, 24 December 2026</small></h1>
+  <h1>Duas &amp; Blessings<small>Nikah of Lubna Kauser &amp; Sahebzada Mir Azeem Ali Khan · Thursday, 24 December 2026</small></h1>
   <span class="sp"></span>
   <a class="btn ghost" href="<?= nl_e(NL_BASE . $backQ) ?>">Refresh</a>
   <a class="btn ghost" href="<?= nl_e(NL_BASE . 'export/' . $backQ) ?>">Export CSV</a>
